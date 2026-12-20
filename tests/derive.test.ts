@@ -9,19 +9,10 @@
  *   Eve:  Beta 1970–1975 (same band as Ann)
  */
 import { describe, expect, it } from 'vitest';
-import { SCHEMA, columnNames, type TableName } from '../src/data/schema.ts';
 import type { Row, Tables } from '../src/data/types.ts';
+import { row } from './helpers/rows.ts';
 import { aggregateLinks, edgeKey } from '../src/data/derive/aggregate.ts';
 import { artistsOf, buildLookup, deriveLinks } from '../src/data/derive/links.ts';
-
-/** A row with every column defaulted (null, [] or "confirmed"), then overridden. */
-function row<T extends TableName>(table: T, values: Partial<Row<T>>): Row<T> {
-  const columns = SCHEMA[table].columns as Record<string, { multi?: boolean }>;
-  const base = Object.fromEntries(
-    columnNames(table).map((c) => [c, columns[c]!.multi ? [] : c === 'certainty' ? 'confirmed' : null]),
-  );
-  return { ...base, ...values } as Row<T>;
-}
 
 function fixture(): Tables {
   const artist = (artist_id: string, artist_type: 'band' | 'solo' = 'band') =>

@@ -7,6 +7,7 @@ import '@fontsource-variable/source-sans-3';
 import '@fontsource-variable/source-sans-3/wght-italic.css';
 import './styles/tokens.css';
 import './styles/global.css';
+import './styles/components.css';
 import { App } from './App';
 
 const root = document.getElementById('root');

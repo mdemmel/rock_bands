@@ -252,7 +252,8 @@ export function deriveLinks(tables: Tables): Link[] {
       const r = artistsOf(lookup, id, year);
       return {
         ids: r.affiliations.map((a) => a.artist_id),
-        via: new Map(r.affiliations.map((a) => [a.artist_id, via(id, a, year)])),
+        // A person's own solo career needs no "via" note.
+        via: new Map(r.affiliations.filter((a) => a.membership).map((a) => [a.artist_id, via(id, a, year)])),
         inferred: r.inferred,
       };
     };

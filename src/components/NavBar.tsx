@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
+import { GlobalSearch } from './GlobalSearch';
 import { NAV_LINKS } from './navLinks';
 import './NavBar.css';
 
@@ -44,11 +45,7 @@ export function NavBar() {
           </nav>
 
           <div className="navbar__tools">
-            {/* Placeholder: global search is wired up in M3. */}
-            <label className="navbar__search">
-              <span className="visually-hidden">Search artists, musicians and songs</span>
-              <input type="search" placeholder="Search…" disabled title="Search arrives in a later milestone" />
-            </label>
+            <GlobalSearch />
             {/* Placeholder: random artist discovery arrives in M6. */}
             <button type="button" className="navbar__random" disabled title="Random artist arrives in a later milestone">
               Random artist

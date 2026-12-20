@@ -1,0 +1,264 @@
+.profile__back {
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-5);
+}
+
+.profile__header {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) 1fr;
+  gap: var(--space-7);
+  align-items: start;
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-rule);
+}
+.profile__name {
+  margin-bottom: var(--space-3);
+}
+.profile__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.profile__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-4);
+  margin: 0 0 var(--space-4);
+}
+.profile__facts dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding-top: 0.2rem;
+}
+.profile__facts dd {
+  margin: 0;
+}
+.profile__status {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-focus);
+  background: var(--color-surface-sunk);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.profile__section {
+  max-width: 48rem;
+  padding: var(--space-6) 0 0;
+}
+.profile__section > h2 {
+  font-size: var(--text-xl);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-rule);
+}
+.profile__bio p {
+  font-size: var(--text-lg);
+  line-height: 1.65;
+}
+
+/* Footnotes */
+.cite {
+  font-size: 0.7em;
+  line-height: 0;
+  margin-left: 0.1em;
+}
+.cite a {
+  text-decoration: none;
+}
+.certainty {
+  margin-left: 0.4em;
+  padding: 0 0.35em;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: 0.72rem;
+  font-style: italic;
+  vertical-align: 0.1em;
+  color: var(--color-ink-muted);
+  cursor: help;
+}
+.certainty--uncertain {
+  color: #8a5a2b;
+}
+
+/* Members */
+.member-list,
+.song-list,
+.fact-list,
+.band-list,
+.source-list {
+  margin: 0;
+  padding: 0;
+}
+.member-list,
+.song-list,
+.band-list {
+  list-style: none;
+}
+.member {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px dotted var(--color-rule);
+}
+.member__photo {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.member__photo--empty {
+  display: block;
+  background: var(--color-surface-sunk);
+  border: 1px solid var(--color-rule);
+}
+.member__body p {
+  margin: 0;
+}
+.member__name {
+  font-weight: 600;
+}
+.member__life {
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+.member__tag,
+.song__tag {
+  margin-left: var(--space-2);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.member__meta,
+.member__notes,
+.member__also {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+.member__notes {
+  font-style: italic;
+}
+
+.band-list li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px dotted var(--color-rule);
+}
+
+/* Songs */
+.song {
+  padding: var(--space-3) 0;
+  border-bottom: 1px dotted var(--color-rule);
+}
+.song p {
+  margin: 0;
+}
+.song__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.song__title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.song__meta,
+.song__credit,
+.song__notes {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+.song__notes {
+  font-style: italic;
+}
+
+/* Facts */
+.fact-list {
+  padding-left: 1.2rem;
+}
+.fact-list li {
+  margin-bottom: var(--space-3);
+}
+.fact-list li::marker {
+  color: var(--color-accent);
+}
+
+/* Connections */
+.related {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.related__item {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px dotted var(--color-rule);
+}
+.related__item > .artist-card {
+  height: auto;
+}
+.related__link + .related__link {
+  margin-top: var(--space-3);
+}
+.related__type {
+  margin: 0 0 var(--space-1);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.related__evidence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+.related__evidence li {
+  margin-bottom: var(--space-1);
+}
+.related__via,
+.related__inferred,
+.related__more {
+  color: var(--color-ink-muted);
+}
+.related__inferred {
+  font-style: italic;
+  cursor: help;
+}
+
+/* Sources */
+.source-list {
+  padding-left: 1.6rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+.source-list li {
+  margin-bottom: var(--space-1);
+  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+}
+.source-list li:focus {
+  outline: none;
+  background: #f3e7c9;
+}
+
+@media (max-width: 760px) {
+  .profile__header {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .related__item {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
