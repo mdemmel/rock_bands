@@ -13,14 +13,15 @@ const NAV = '#30382F';
 const FONT = '"Source Sans 3 Variable", "Helvetica Neue", Arial, sans-serif';
 
 export const NODE_SIZE = 46;
+export const UNCONNECTED_SIZE = 30;
 
 export function networkStyle(): StylesheetJson {
   return [
     {
       selector: 'node',
       style: {
-        width: NODE_SIZE,
-        height: NODE_SIZE,
+        width: 'data(size)',
+        height: 'data(size)',
         'background-color': 'data(color)',
         'border-width': 2,
         'border-color': IVORY,
@@ -55,7 +56,7 @@ export function networkStyle(): StylesheetJson {
     },
     {
       selector: 'node.unconnected',
-      style: { width: 30, height: 30, 'font-size': 10, 'font-weight': 400 },
+      style: { 'font-size': 10, 'font-weight': 400 },
     },
     {
       selector: 'node.hover',
@@ -97,6 +98,8 @@ export function networkStyle(): StylesheetJson {
       selector: 'edge.selected',
       style: { opacity: 1, 'z-index': 30, 'underlay-color': NAV, 'underlay-opacity': 0.15, 'underlay-padding': 4 },
     },
+    { selector: 'node.path', style: { 'border-color': NAV, 'border-width': 4, 'z-index': 25 } },
+    { selector: 'edge.path', style: { opacity: 1, 'z-index': 25, 'underlay-color': NAV, 'underlay-opacity': 0.18, 'underlay-padding': 5 } },
     { selector: '.faded', style: { opacity: 0.1 } },
     { selector: 'node.faded', style: { 'text-opacity': 0.35 } },
     { selector: '.hidden', style: { display: 'none' } },

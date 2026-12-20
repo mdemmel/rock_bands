@@ -122,3 +122,48 @@ describe('firstSentences', () => {
     expect(firstSentences('Only one.', 2)).toBe('Only one.');
   });
 });
+
+describe('NetworkPanel: neighbourhood and path', () => {
+  const renderWith = (props: Partial<Parameters<typeof NetworkPanel>[0]>) =>
+    render(
+      <DataProvider index={index}>
+        <MemoryRouter>
+          <NetworkPanel selection={null} onSelect={vi.fn()} visibleTypes={new Set(LINK_TYPE_IDS)} {...props} />
+        </MemoryRouter>
+      </DataProvider>,
+    );
+
+  it('offers a neighbourhood and a path from an artist with connections', () => {
+    const onFocus = vi.fn();
+    const onPathFrom = vi.fn();
+    renderWith({ selection: { kind: 'node', id: 'byrds' }, onFocus, onPathFrom });
+    fireEvent.click(screen.getByRole('button', { name: 'Show only its neighbourhood' }));
+    expect(onFocus).toHaveBeenCalledWith('byrds', 1);
+    fireEvent.click(screen.getByRole('button', { name: 'Find a path from here' }));
+    expect(onPathFrom).toHaveBeenCalledWith('byrds');
+  });
+
+  it('offers neither for an artist without connections', () => {
+    renderWith({ selection: { kind: 'node', id: 'blue-oyster-cult' }, onFocus: vi.fn(), onPathFrom: vi.fn() });
+    expect(screen.queryByRole('button', { name: 'Show only its neighbourhood' })).toBeNull();
+  });
+
+  it('lists the steps of a path, each opening its evidence', async () => {
+    const { buildAdjacency, shortestPath } = await import('../src/graph/explore');
+    const steps = shortestPath(buildAdjacency(index.dataset.edges, new Set(LINK_TYPE_IDS)), 'byrds', 'joni-mitchell')!;
+    const onSelect = vi.fn();
+    renderWith({ path: { ends: ['byrds', 'joni-mitchell'], steps }, onSelect });
+    expect(screen.getByText(/^2 steps\./)).toBeTruthy();
+    const items = screen.getAllByRole('listitem').map((li) => li.textContent);
+    expect(items[0]).toBe('The Byrds');
+    expect(items[1]).toContain('Shared member');
+    expect(items[2]).toMatch(/^(Cover version|Songwriting) and 1 more/);
+    fireEvent.click(screen.getByRole('button', { name: 'Shared member' }));
+    expect(onSelect).toHaveBeenCalledWith({ kind: 'edge', id: steps[0]!.edge.id });
+  });
+
+  it('says so when there is no path', () => {
+    renderWith({ path: { ends: ['byrds', 'cream'], steps: null } });
+    expect(screen.getByText(/aren’t connected through the connection types switched on/)).toBeTruthy();
+  });
+});

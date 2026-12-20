@@ -3,21 +3,34 @@
 .network-page {
   display: flex;
   flex-direction: column;
-  padding: var(--space-5) var(--space-5) var(--space-5);
+  height: calc(100vh - var(--nav-height));
+  min-height: 40rem;
+  padding: var(--space-4) var(--space-5);
   max-width: 1600px;
   margin: 0 auto;
   width: 100%;
 }
 
 .network-page__header {
-  margin-bottom: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-5);
+  margin-bottom: var(--space-3);
+}
+.network-page__header .page-eyebrow {
+  display: none;
 }
 .network-page__header h1 {
   margin: 0;
+  font-size: var(--text-2xl);
 }
 .network-page__lede {
-  max-width: var(--prose-width);
-  margin: var(--space-2) 0 0;
+  flex: 1;
+  min-width: 20rem;
+  max-width: 52rem;
+  margin: 0;
+  font-size: var(--text-sm);
   color: var(--color-ink-muted);
 }
 .network-page__loading {
@@ -27,10 +40,11 @@
 }
 
 .network-page__body {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: 15.5rem minmax(0, 1fr);
   gap: var(--space-4);
-  height: max(36rem, calc(100vh - var(--nav-height) - 3rem));
 }
 .network-page__body.has-panel {
   grid-template-columns: 15.5rem minmax(0, 1fr) 22rem;
@@ -120,14 +134,14 @@
   vertical-align: middle;
   border-top: 2px dashed var(--color-ink-muted);
 }
-.network-controls__unconnected {
+.network-controls__check {
   display: flex;
   gap: var(--space-2);
   align-items: flex-start;
   line-height: 1.35;
   cursor: pointer;
 }
-.network-controls__unconnected input {
+.network-controls__check input {
   margin: 0.15rem 0 0;
   accent-color: var(--color-nav);
 }
@@ -272,15 +286,202 @@
   font-size: var(--text-sm);
 }
 
-/* ---- Narrow screens (the full phone layout comes in M5) ------------------ */
+/* ---- Stage: banner + canvas ------------------------------------------------ */
+
+.network-page__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  min-width: 0;
+}
+.network-page__stage .network-canvas {
+  flex: 1;
+}
+.network-page__controls {
+  min-height: 0;
+  overflow-y: auto;
+}
+.network-page__controls .network-controls {
+  overflow: visible;
+}
+.network-page__controls-toggle {
+  display: none;
+}
+
+.view-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-rule);
+  border-left: 4px solid var(--color-nav);
+  border-radius: var(--radius);
+  background: var(--color-surface-sunk);
+  font-size: var(--text-sm);
+}
+.view-banner p {
+  margin: 0;
+}
+.view-banner__depth {
+  display: inline-flex;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.view-banner__step {
+  padding: 0.2rem 0.7rem;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.view-banner__step + .view-banner__step {
+  border-left: 1px solid var(--color-rule);
+}
+.view-banner__step.is-active {
+  background: var(--color-nav);
+  color: var(--color-nav-ink);
+}
+
+/* ---- Path finder ----------------------------------------------------------- */
+
+.network-controls__note--first {
+  margin: 0 0 var(--space-2);
+}
+.network-controls__path {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.network-controls__path select {
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font: inherit;
+  color: var(--color-ink);
+}
+
+.network-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.path-steps {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+.path-steps__artist {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+.path-steps__artist .link-button {
+  text-decoration: none;
+  color: var(--color-ink);
+}
+.path-steps__artist .link-button:hover {
+  text-decoration: underline;
+}
+.path-steps__link {
+  margin: var(--space-1) 0 var(--space-1) 0.45rem;
+  padding: var(--space-1) 0 var(--space-2) var(--space-4);
+  border-left: 3px solid var(--color-nav);
+}
+.path-steps__link p {
+  margin: 0.15rem 0 0;
+  color: var(--color-ink-muted);
+  line-height: 1.4;
+}
+.path-steps__type {
+  font-weight: 600;
+}
+
+/* ---- Tablets: one column ------------------------------------------------- */
 
 @media (max-width: 960px) {
+  .network-page {
+    height: auto;
+    min-height: 0;
+  }
   .network-page__body,
   .network-page__body.has-panel {
     grid-template-columns: 1fr;
     height: auto;
   }
-  .network-canvas {
-    height: 70vh;
+  .network-page__controls {
+    overflow: visible;
+  }
+  .network-page__controls-toggle {
+    display: inline-flex;
+    width: 100%;
+  }
+  .network-page__controls .network-controls {
+    display: none;
+    margin-top: var(--space-3);
+  }
+  .network-page__controls.is-open .network-controls {
+    display: flex;
+  }
+  .network-page__stage .network-canvas {
+    flex: none;
+    height: 62vh;
+    min-height: 22rem;
+  }
+}
+
+/* ---- Phones: the panel becomes a sheet over the bottom of the screen ----- */
+
+@media (max-width: 640px) {
+  .network-page {
+    padding: var(--space-4) var(--space-3);
+  }
+  .network-page__header h1 {
+    font-size: var(--text-2xl);
+  }
+  .network-page__lede {
+    font-size: var(--text-sm);
+  }
+  .network-panel {
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 58vh;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 0;
+    box-shadow: 0 -6px 24px rgb(38 42 36 / 0.18);
+    padding-top: var(--space-6);
+  }
+  .network-panel::before {
+    content: '';
+    position: absolute;
+    top: var(--space-2);
+    left: 50%;
+    width: 2.5rem;
+    height: 4px;
+    margin-left: -1.25rem;
+    border-radius: 2px;
+    background: var(--color-rule);
+  }
+  .network-panel {
+    max-height: 44vh;
+  }
+  /* The photo is on the full profile; here the graph needs the room. */
+  .network-panel__body .artist-photo {
+    display: none;
+  }
+  .network-page__lede {
+    display: none;
   }
 }

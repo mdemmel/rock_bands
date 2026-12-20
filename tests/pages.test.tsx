@@ -42,6 +42,8 @@ describe('artist profile', () => {
     expect(within(connections).getByText('Shared member')).toBeTruthy();
     expect(within(connections).getByText(/David Crosby: The Byrds \(1964–1967\)/)).toBeTruthy();
 
+    expect(screen.getByRole('link', { name: 'See its connections in the network' }).getAttribute('href')).toBe('/network?focus=byrds');
+
     const sources = screen.getByRole('heading', { name: 'Sources' }).parentElement!;
     expect(within(sources).getByRole('link', { name: 'Source A' })).toBeTruthy();
   });
@@ -55,6 +57,7 @@ describe('artist profile', () => {
     expect(screen.getByText('Year not yet sourced')).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Members' })).toBeNull();
     expect(screen.queryByRole('link', { name: 'Listen on Spotify' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'See its connections in the network' })).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Sources' })).toBeNull();
   });
 

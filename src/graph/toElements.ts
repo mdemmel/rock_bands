@@ -6,6 +6,7 @@
 import type { ElementDefinition } from 'cytoscape';
 import type { DataIndex } from '../data/index';
 import type { LinkType } from '../data/linkTypes';
+import { NODE_SIZE, UNCONNECTED_SIZE } from './style';
 
 export interface NodeData {
   id: string;
@@ -16,6 +17,8 @@ export interface NodeData {
   image: string | null;
   /** True when the artist has no connections of any type. */
   unconnected: boolean;
+  /** Diameter in pixels (changed when sizing by connections). */
+  size: number;
 }
 
 export interface EdgeData {
@@ -45,6 +48,7 @@ export function toElements(index: DataIndex, imageBase = '/'): ElementDefinition
       color: index.category(artist.category_id)?.color ?? UNCATEGORIZED,
       image: image ? `${imageBase}images/${image.file}` : null,
       unconnected: !connected.has(artist.artist_id),
+      size: connected.has(artist.artist_id) ? NODE_SIZE : UNCONNECTED_SIZE,
     };
     const classes = [image ? 'has-image' : '', data.unconnected ? 'unconnected' : ''].filter(Boolean).join(' ');
     return { group: 'nodes', data, classes };

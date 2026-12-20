@@ -1,6 +1,6 @@
 /**
- * The side panel: a short summary of the selected artist, or the evidence
- * behind the selected connection.
+ * The side panel: a short summary of the selected artist, the evidence
+ * behind the selected connection, or the steps of a path.
  */
 import { Link } from 'react-router';
 import { useData } from '../../context/DataContext';
@@ -8,6 +8,8 @@ import { formatYears } from '../../data/index';
 import { LINK_TYPES } from '../../data/linkTypes';
 import type { NetworkEdge } from '../../data/derive/aggregate';
 import { ARTIST_TYPE_LABEL } from '../../data/search';
+import type { PathStep } from '../../graph/explore';
+import type { Depth } from '../../graph/viewState';
 import { ArtistPhoto } from '../ArtistPhoto';
 import { CategoryBadge } from '../CategoryBadge';
 import { SpotifyLink } from '../SpotifyLink';
@@ -15,28 +17,35 @@ import { CertaintyNote } from '../profile/Citations';
 import type { Selection } from './NetworkCanvas';
 
 interface NetworkPanelProps {
-  selection: Selection;
+  selection: Selection | null;
+  /** Shown when nothing is selected and a path is active. */
+  path?: { ends: [string, string]; steps: PathStep[] | null } | null;
   onSelect: (selection: Selection | null) => void;
+  onClosePath?: () => void;
   /** Link types currently shown, to count visible connections. */
   visibleTypes: ReadonlySet<string>;
+  /** The artist whose neighbourhood is shown, if any. */
+  focus?: string | null;
+  onFocus?: (id: string, depth: Depth) => void;
+  onPathFrom?: (id: string) => void;
 }
 
-export function NetworkPanel({ selection, onSelect, visibleTypes }: NetworkPanelProps) {
+export function NetworkPanel(props: NetworkPanelProps) {
+  const { selection, path, onSelect } = props;
+  const close = selection ? () => onSelect(null) : props.onClosePath;
   return (
     <aside className="network-panel" aria-live="polite">
-      <button type="button" className="network-panel__close" onClick={() => onSelect(null)} aria-label="Close panel">
+      <button type="button" className="network-panel__close" onClick={close} aria-label="Close panel">
         ×
       </button>
-      {selection.kind === 'node' ? (
-        <ArtistSummary id={selection.id} onSelect={onSelect} visibleTypes={visibleTypes} />
-      ) : (
-        <EdgeEvidence id={selection.id} onSelect={onSelect} />
-      )}
+      {selection?.kind === 'node' && <ArtistSummary id={selection.id} {...props} />}
+      {selection?.kind === 'edge' && <EdgeEvidence id={selection.id} onSelect={onSelect} />}
+      {!selection && path && <PathSteps ends={path.ends} steps={path.steps} onSelect={onSelect} />}
     </aside>
   );
 }
 
-function ArtistSummary({ id, onSelect, visibleTypes }: { id: string; onSelect: NetworkPanelProps['onSelect']; visibleTypes: ReadonlySet<string> }) {
+function ArtistSummary({ id, onSelect, visibleTypes, focus, onFocus, onPathFrom }: NetworkPanelProps & { id: string }) {
   const data = useData();
   const artist = data.artist(id);
   if (!artist) return null;
@@ -62,6 +71,20 @@ function ArtistSummary({ id, onSelect, visibleTypes }: { id: string; onSelect: N
       <Link className="button button--primary network-panel__profile" to={`/artists/${artist.artist_id}`}>
         Open full profile
       </Link>
+      {neighbours.length > 0 && (onFocus || onPathFrom) && (
+        <div className="network-panel__actions">
+          {onFocus && focus !== id && (
+            <button type="button" className="button" onClick={() => onFocus(id, 1)}>
+              Show only its neighbourhood
+            </button>
+          )}
+          {onPathFrom && (
+            <button type="button" className="button" onClick={() => onPathFrom(id)}>
+              Find a path from here
+            </button>
+          )}
+        </div>
+      )}
 
       <h3 className="network-panel__heading">
         {neighbours.length === 0 ? 'No connections shown' : `Connected to ${neighbours.length}`}
@@ -157,6 +180,55 @@ function EdgeEvidence({ id, onSelect }: { id: string; onSelect: NetworkPanelProp
                     (s?.title ?? sid)
                   )}
                   {s?.publisher && <span className="source-list__publisher"> — {s.publisher}</span>}
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      )}
+    </div>
+  );
+}
+
+function PathSteps({ ends, steps, onSelect }: { ends: [string, string]; steps: PathStep[] | null; onSelect: NetworkPanelProps['onSelect'] }) {
+  const data = useData();
+  const name = (id: string) => data.artist(id)?.name ?? id;
+  const artistButton = (id: string) => (
+    <button type="button" className="link-button" onClick={() => onSelect({ kind: 'node', id })}>
+      {name(id)}
+    </button>
+  );
+
+  return (
+    <div className="network-panel__body">
+      <p className="page-eyebrow">Path</p>
+      <h2 className="network-panel__title network-panel__title--edge">
+        {name(ends[0])} <span className="network-panel__joiner">to</span> {name(ends[1])}
+      </h2>
+      {steps === null ? (
+        <p className="network-panel__muted">
+          These two aren’t connected through the connection types switched on. Try switching on more types, such as Collaboration.
+        </p>
+      ) : (
+        <>
+          <p className="network-panel__meta">
+            {steps.length} {steps.length === 1 ? 'step' : 'steps'}. Click a step’s type to see all its evidence.
+          </p>
+          <ol className="path-steps">
+            <li className="path-steps__artist">{artistButton(ends[0])}</li>
+            {steps.map((step) => {
+              const spec = LINK_TYPES[step.edge.type];
+              const more = step.edges.length - 1;
+              return (
+                <li key={`${step.from}>${step.to}`} className="path-steps__step">
+                  <div className="path-steps__link">
+                    <button type="button" className="link-button path-steps__type" onClick={() => onSelect({ kind: 'edge', id: step.edge.id })}>
+                      {spec.label}
+                    </button>
+                    {more > 0 && <span className="network-panel__muted"> and {more} more</span>}
+                    <p>{step.edge.evidence[0]?.summary}</p>
+                  </div>
+                  <div className="path-steps__artist">{artistButton(step.to)}</div>
                 </li>
               );
             })}

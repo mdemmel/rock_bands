@@ -6,8 +6,22 @@ history, and explore the documented connections between them.
 Built with React, TypeScript and Vite. It is a fully static site with no
 backend, hosted on GitHub Pages.
 
-> **Status:** M4. The Artist Explorer and the core Network Explorer work;
+> **Status:** M5. The Artist Explorer and Network Explorer are complete;
 > the timeline, songs, playlists and quiz pages are still placeholders.
+
+
+## Sharing a network view
+
+Everything the Network page shows is kept in its address, so a view can be
+bookmarked or sent. For example:
+
+- `#/network?focus=eagles&depth=2`: the Eagles and everyone within two steps
+- `#/network?path=joni-mitchell,journey`: the shortest path between two artists
+- `#/network?types=shared_member,covered&size=connections`: only shared members
+  and covers, with artists sized by how many others they connect to
+
+Settings left at their defaults don't appear in the address. Which connection
+types start switched off is set by `INITIALLY_HIDDEN` in `src/graph/linkStyles.ts`.
 
 ## Requirements
 

@@ -79,7 +79,14 @@ export function ArtistProfilePage() {
                 </>
               )}
             </dl>
-            <SpotifyLink url={artist.spotify_url} />
+            <div className="profile__links">
+              <SpotifyLink url={artist.spotify_url} />
+              {data.edgesOf(artist.artist_id).length > 0 && (
+                <Link className="profile__network-link" to={`/network?focus=${encodeURIComponent(artist.artist_id)}`}>
+                  See its connections in the network
+                </Link>
+              )}
+            </div>
             {artist.profile_status !== 'complete' && (
               <p className="profile__status">
                 {artist.profile_status === 'stub'

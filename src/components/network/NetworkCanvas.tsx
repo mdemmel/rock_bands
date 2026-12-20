@@ -2,31 +2,43 @@
  * The one component that owns the Cytoscape instance.
  *
  * The graph is created once with every node and edge. Props are applied
- * imperatively by small effects: switching a link type off adds a `hidden`
- * class to its edges, and nothing is laid out again, so nodes never move. The
- * layout runs once at start (deterministic, so the same data gives the same
- * picture) and again only when `rearrangeToken` changes.
+ * imperatively by small effects that only change classes and node sizes:
+ * switching a link type off, focusing on a neighbourhood or highlighting a
+ * path never moves a node. The layout runs once at start (deterministic, so
+ * the same data gives the same picture) and again only when `rearrangeToken`
+ * changes.
  */
 import { useEffect, useRef } from 'react';
 import cytoscape, { type Core, type ElementDefinition, type NodeSingular } from 'cytoscape';
 import fcose from 'cytoscape-fcose';
 import type { LinkType } from '../../data/linkTypes';
-import { networkStyle } from '../../graph/style';
+import { NODE_SIZE, UNCONNECTED_SIZE, networkStyle } from '../../graph/style';
 
 cytoscape.use(fcose);
 
 export type Selection = { kind: 'node' | 'edge'; id: string };
 
+export interface Highlight {
+  nodes: ReadonlySet<string>;
+  edges: ReadonlySet<string>;
+}
+
 interface NetworkCanvasProps {
   elements: ElementDefinition[];
   visibleTypes: ReadonlySet<LinkType>;
   showUnconnected: boolean;
+  /** When set, only these artists are shown (a neighbourhood). */
+  scope: ReadonlySet<string> | null;
+  /** When set, these are emphasised and everything else is faded (a path). */
+  highlight: Highlight | null;
+  /** Node diameters by artist id; null for equal sizes. */
+  sizes: ReadonlyMap<string, number> | null;
   selection: Selection | null;
   onSelect: (selection: Selection | null) => void;
   /** Increment to re-run the layout on the visible graph. */
   rearrangeToken: number;
-  /** Increment to zoom to fit everything visible. */
-  fitToken: number;
+  /** Change to zoom to fit the highlighted or visible part of the graph. */
+  fitKey: string;
   /** Category order, used to seed the initial layout so categories start near each other. */
   categoryOrder: string[];
 }
@@ -34,9 +46,10 @@ interface NetworkCanvasProps {
 const PARK_COLUMNS = 8;
 const PARK_GAP_X = 120;
 const PARK_GAP_Y = 80;
+const FIT_PADDING = 40;
 
 export function NetworkCanvas(props: NetworkCanvasProps) {
-  const { elements, visibleTypes, showUnconnected, selection, onSelect, rearrangeToken, fitToken, categoryOrder } = props;
+  const { elements, visibleTypes, showUnconnected, scope, highlight, sizes, selection, onSelect, rearrangeToken, fitKey, categoryOrder } = props;
   const container = useRef<HTMLDivElement>(null);
   const cyRef = useRef<Core | null>(null);
   const onSelectRef = useRef(onSelect);
@@ -70,11 +83,10 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
       container.current?.classList.remove('is-pointing');
     });
 
-    cy.nodes('.unconnected').toggleClass('hidden', !showUnconnected);
     initialLayout(cy, categoryOrder);
 
-    // The canvas narrows when the side panel opens: keep Cytoscape's idea of
-    // its size in step, and keep the same point of the graph in the middle.
+    // The canvas changes size when the side panel opens: keep Cytoscape's
+    // idea of its size in step, and keep the same point of the graph in the middle.
     let last = { w: container.current!.clientWidth, h: container.current!.clientHeight };
     const observer = new ResizeObserver(() => {
       const el = container.current;
@@ -98,6 +110,18 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
     // later prop changes are applied by the effects below.
   }, []);
 
+  // Node sizes.
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (!cy) return;
+    cy.batch(() => {
+      cy.nodes().forEach((node) => {
+        const base = node.hasClass('unconnected') ? UNCONNECTED_SIZE : NODE_SIZE;
+        node.data('size', sizes ? (sizes.get(node.id()) ?? base) : base);
+      });
+    });
+  }, [sizes]);
+
   // Visibility and highlighting. Classes only: positions are never touched.
   useEffect(() => {
     const cy = cyRef.current;
@@ -106,13 +130,27 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
       cy.edges().forEach((edge) => {
         edge.toggleClass('hidden', !visibleTypes.has(edge.data('type') as LinkType));
       });
-      cy.nodes('.unconnected').toggleClass('hidden', !showUnconnected);
+      cy.nodes().forEach((node) => {
+        const outOfScope = scope ? !scope.has(node.id()) : node.hasClass('unconnected') && !showUnconnected;
+        node.toggleClass('hidden', outOfScope);
+      });
+      // An edge to a hidden node is hidden too.
+      cy.nodes('.hidden').connectedEdges().addClass('hidden');
 
-      cy.elements().removeClass('faded selected');
+      cy.elements().removeClass('faded selected path');
+      if (highlight) {
+        cy.nodes().forEach((n) => {
+          n.addClass(highlight.nodes.has(n.id()) ? 'path' : 'faded');
+        });
+        cy.edges().forEach((e) => {
+          e.addClass(highlight.edges.has(e.id()) ? 'path' : 'faded');
+        });
+      }
       if (!selection) return;
       const target = cy.getElementById(selection.id);
       if (target.empty() || target.hasClass('hidden')) return;
-      target.addClass('selected');
+      target.addClass('selected').removeClass('faded');
+      if (highlight) return; // keep the path in view; only mark the selection
       let keep = target.union(target.connectedNodes());
       if (selection.kind === 'node') {
         const edges = (target as NodeSingular).connectedEdges().not('.hidden');
@@ -124,19 +162,25 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
     if (!selection) return;
     const timer = window.setTimeout(() => bringIntoView(cy, selection.id), 80);
     return () => window.clearTimeout(timer);
-  }, [visibleTypes, showUnconnected, selection]);
+  }, [visibleTypes, showUnconnected, scope, highlight, selection]);
 
-  // Showing or hiding the parked artists changes what should be in view.
-  const firstUnconnected = useRef(true);
+  // Zoom to what matters when the view changes (or on request).
+  const firstFit = useRef(true);
   useEffect(() => {
     const cy = cyRef.current;
     if (!cy) return;
-    if (firstUnconnected.current) {
-      firstUnconnected.current = false;
-      return;
-    }
-    cy.animate({ fit: { eles: cy.elements().not('.hidden'), padding: 40 }, duration: 300 });
-  }, [showUnconnected]);
+    const target = highlight ? cy.nodes('.path') : cy.elements().not('.hidden');
+    if (target.empty()) return;
+    const duration = firstFit.current ? 0 : 350;
+    firstFit.current = false;
+    // After the panel has opened and the canvas has its final size.
+    const timer = window.setTimeout(() => {
+      cy.stop();
+      cy.animate({ ...fitView(cy, target, highlight || scope ? 70 : FIT_PADDING), duration });
+    }, 90);
+    return () => window.clearTimeout(timer);
+    // Runs when the fit key changes; the other values are read as they are then.
+  }, [fitKey]);
 
   // Rearrange on request.
   useEffect(() => {
@@ -144,12 +188,6 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
     if (!cy || rearrangeToken === 0) return;
     runLayout(cy, { randomize: true, animate: true });
   }, [rearrangeToken]);
-
-  useEffect(() => {
-    const cy = cyRef.current;
-    if (!cy || fitToken === 0) return;
-    cy.animate({ fit: { eles: cy.elements().not('.hidden'), padding: 40 }, duration: 300 });
-  }, [fitToken]);
 
   return <div ref={container} className="network-canvas" role="img" aria-label="Network of artists and their connections" />;
 }
@@ -162,7 +200,7 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
 function initialLayout(cy: Core, categoryOrder: string[]) {
   const connected = cy.nodes().not('.unconnected');
   const rank = (n: { data: (key: string) => unknown }) => {
-    const i = categoryOrder.indexOf(String(n.data("category")));
+    const i = categoryOrder.indexOf(String(n.data('category')));
     return i < 0 ? categoryOrder.length : i;
   };
   const ordered = connected.sort((a, b) => rank(a) - rank(b) || String(a.data('label')).localeCompare(String(b.data('label'))));
@@ -171,11 +209,17 @@ function initialLayout(cy: Core, categoryOrder: string[]) {
     const angle = (2 * Math.PI * i) / ordered.length;
     node.position({ x: radius * Math.cos(angle), y: radius * Math.sin(angle) });
   });
-  runLayout(cy, { randomize: false, animate: false });
+  runLayout(cy, { randomize: false, animate: false, all: true });
 }
 
-function runLayout(cy: Core, { randomize, animate }: { randomize: boolean; animate: boolean }) {
-  const nodes = cy.nodes().not('.unconnected');
+/**
+ * Force layout of the connected artists. "Rearrange" lays out only what is
+ * on screen (e.g. just a neighbourhood); hidden artists keep their places.
+ */
+function runLayout(cy: Core, { randomize, animate, all = false }: { randomize: boolean; animate: boolean; all?: boolean }) {
+  let nodes = cy.nodes().not('.unconnected');
+  if (!all) nodes = nodes.not('.hidden');
+  if (nodes.empty()) return;
   const eles = nodes.union(nodes.edgesWith(nodes).not('.hidden'));
   const layout = eles.layout({
     name: 'fcose',
@@ -193,7 +237,7 @@ function runLayout(cy: Core, { randomize, animate }: { randomize: boolean; anima
   } as cytoscape.LayoutOptions);
   layout.one('layoutstop', () => {
     parkUnconnected(cy);
-    cy.fit(cy.elements().not('.hidden'), 40);
+    cy.animate({ fit: { eles: cy.elements().not('.hidden'), padding: FIT_PADDING }, duration: animate ? 300 : 0 });
   });
   layout.run();
 }
@@ -208,6 +252,22 @@ function parkUnconnected(cy: Core) {
   parked.forEach((node, i) => {
     node.position({ x: left + (i % PARK_COLUMNS) * PARK_GAP_X, y: top + Math.floor(i / PARK_COLUMNS) * PARK_GAP_Y });
   });
+}
+
+/**
+ * Zoom and pan that fit `eles` in the canvas, but never zoom in past
+ * MAX_FIT_ZOOM (a small neighbourhood shouldn't fill the screen with one photo).
+ */
+const MAX_FIT_ZOOM = 1.4;
+function fitView(cy: Core, eles: cytoscape.NodeCollection | cytoscape.CollectionReturnValue, padding: number) {
+  const box = eles.boundingBox({});
+  const w = cy.width();
+  const h = cy.height();
+  const zoom = Math.max(
+    cy.minZoom(),
+    Math.min(MAX_FIT_ZOOM, (w - 2 * padding) / Math.max(box.w, 1), (h - 2 * padding) / Math.max(box.h, 1)),
+  );
+  return { zoom, pan: { x: w / 2 - zoom * (box.x1 + box.w / 2), y: h / 2 - zoom * (box.y1 + box.h / 2) } };
 }
 
 /** Pan (not zoom) so the element is on screen, if it isn't already. */
