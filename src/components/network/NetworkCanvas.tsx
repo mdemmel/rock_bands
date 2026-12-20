@@ -16,7 +16,8 @@ import { NODE_SIZE, UNCONNECTED_SIZE, networkStyle } from '../../graph/style';
 
 cytoscape.use(fcose);
 
-export type Selection = { kind: 'node' | 'edge'; id: string };
+/** What is clicked: an artist, a connection, or (in the matrix) a pair of artists with several connections ("a|b"). */
+export type Selection = { kind: 'node' | 'edge' | 'pair'; id: string };
 
 export interface Highlight {
   nodes: ReadonlySet<string>;
@@ -41,6 +42,8 @@ interface NetworkCanvasProps {
   fitKey: string;
   /** Category order, used to seed the initial layout so categories start near each other. */
   categoryOrder: string[];
+  /** Kept mounted (so positions survive) but not shown, e.g. while the matrix is on screen. */
+  hidden?: boolean;
 }
 
 const PARK_COLUMNS = 8;
@@ -49,7 +52,7 @@ const PARK_GAP_Y = 80;
 const FIT_PADDING = 40;
 
 export function NetworkCanvas(props: NetworkCanvasProps) {
-  const { elements, visibleTypes, showUnconnected, scope, highlight, sizes, selection, onSelect, rearrangeToken, fitKey, categoryOrder } = props;
+  const { elements, visibleTypes, showUnconnected, scope, highlight, sizes, selection, onSelect, rearrangeToken, fitKey, categoryOrder, hidden = false } = props;
   const container = useRef<HTMLDivElement>(null);
   const cyRef = useRef<Core | null>(null);
   const onSelectRef = useRef(onSelect);
@@ -93,9 +96,12 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
       if (!el) return;
       const { clientWidth: w, clientHeight: h } = el;
       if (w === last.w && h === last.h) return;
+      const wasHidden = last.w === 0 || last.h === 0;
       const pan = cy.pan();
       cy.resize();
-      cy.pan({ x: pan.x + (w - last.w) / 2, y: pan.y + (h - last.h) / 2 });
+      // Coming back from hidden (the matrix view), the page asks for a fresh
+      // fit; otherwise keep the same point of the graph in the middle.
+      if (!wasHidden) cy.pan({ x: pan.x + (w - last.w) / 2, y: pan.y + (h - last.h) / 2 });
       last = { w, h };
     });
     observer.observe(container.current!);
@@ -147,6 +153,14 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
         });
       }
       if (!selection) return;
+      if (selection.kind === 'pair') {
+        const [a, b] = selection.id.split('|') as [string, string];
+        const ends = cy.getElementById(a).union(cy.getElementById(b));
+        const pair = ends.union(ends.edgesWith(ends).not('.hidden'));
+        pair.addClass('selected').removeClass('faded');
+        if (!highlight) cy.elements().not(pair).addClass('faded');
+        return;
+      }
       const target = cy.getElementById(selection.id);
       if (target.empty() || target.hasClass('hidden')) return;
       target.addClass('selected').removeClass('faded');
@@ -160,7 +174,8 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
     });
     // Wait for the panel to open and the canvas to resize before checking.
     if (!selection) return;
-    const timer = window.setTimeout(() => bringIntoView(cy, selection.id), 80);
+    const focusId = selection.kind === 'pair' ? selection.id.split('|')[0]! : selection.id;
+    const timer = window.setTimeout(() => bringIntoView(cy, focusId), 80);
     return () => window.clearTimeout(timer);
   }, [visibleTypes, showUnconnected, scope, highlight, selection]);
 
@@ -168,7 +183,7 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
   const firstFit = useRef(true);
   useEffect(() => {
     const cy = cyRef.current;
-    if (!cy) return;
+    if (!cy || hidden) return;
     const target = highlight ? cy.nodes('.path') : cy.elements().not('.hidden');
     if (target.empty()) return;
     const duration = firstFit.current ? 0 : 350;
@@ -179,8 +194,8 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
       cy.animate({ ...fitView(cy, target, highlight || scope ? 70 : FIT_PADDING), duration });
     }, 90);
     return () => window.clearTimeout(timer);
-    // Runs when the fit key changes; the other values are read as they are then.
-  }, [fitKey]);
+    // Runs when the fit key changes or the canvas is shown again; the other values are read as they are then.
+  }, [fitKey, hidden]);
 
   // Rearrange on request.
   useEffect(() => {
@@ -189,7 +204,15 @@ export function NetworkCanvas(props: NetworkCanvasProps) {
     runLayout(cy, { randomize: true, animate: true });
   }, [rearrangeToken]);
 
-  return <div ref={container} className="network-canvas" role="img" aria-label="Network of artists and their connections" />;
+  return (
+    <div
+      ref={container}
+      className="network-canvas"
+      hidden={hidden}
+      role="img"
+      aria-label="Network of artists and their connections"
+    />
+  );
 }
 
 /**

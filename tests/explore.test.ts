@@ -90,6 +90,12 @@ describe('view in the address', () => {
     expect(roundTrip('types=none')).toBe('types=none');
   });
 
+  it('keeps the matrix view and its order', () => {
+    expect(roundTrip('view=matrix&order=connections')).toBe('view=matrix&order=connections');
+    expect(roundTrip('view=graph&order=category')).toBe('');
+    expect(roundTrip('view=bogus&order=bogus')).toBe('');
+  });
+
   it('ignores unknown artists and types, and a path wins over a focus', () => {
     expect(roundTrip('focus=nobody&types=shared_member,bogus')).toBe('types=shared_member');
     expect(roundTrip('path=eagles,nobody')).toBe('');

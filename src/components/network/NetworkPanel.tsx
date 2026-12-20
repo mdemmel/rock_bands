@@ -5,7 +5,7 @@
 import { Link } from 'react-router';
 import { useData } from '../../context/DataContext';
 import { formatYears } from '../../data/index';
-import { LINK_TYPES } from '../../data/linkTypes';
+import { LINK_TYPES, LINK_TYPE_IDS } from '../../data/linkTypes';
 import type { NetworkEdge } from '../../data/derive/aggregate';
 import { ARTIST_TYPE_LABEL } from '../../data/search';
 import type { PathStep } from '../../graph/explore';
@@ -40,6 +40,7 @@ export function NetworkPanel(props: NetworkPanelProps) {
       </button>
       {selection?.kind === 'node' && <ArtistSummary id={selection.id} {...props} />}
       {selection?.kind === 'edge' && <EdgeEvidence id={selection.id} onSelect={onSelect} />}
+      {selection?.kind === 'pair' && <PairEvidence id={selection.id} onSelect={onSelect} visibleTypes={props.visibleTypes} />}
       {!selection && path && <PathSteps ends={path.ends} steps={path.steps} onSelect={onSelect} />}
     </aside>
   );
@@ -119,28 +120,81 @@ function EdgeEvidence({ id, onSelect }: { id: string; onSelect: NetworkPanelProp
   const edge = data.dataset.edges.find((e) => e.id === id);
   if (!edge) return null;
   const spec = LINK_TYPES[edge.type];
-  const source = data.artist(edge.source)!;
-  const target = data.artist(edge.target)!;
-  const sourceIds = [...new Set(edge.evidence.flatMap((e) => e.source_ids))];
-
-  const artistButton = (artistId: string, name: string) => (
-    <button type="button" className="link-button" onClick={() => onSelect({ kind: 'node', id: artistId })}>
-      {name}
-    </button>
-  );
-
   return (
     <div className="network-panel__body">
       <p className="page-eyebrow">{spec.label}</p>
       <h2 className="network-panel__title network-panel__title--edge">
-        {artistButton(source.artist_id, source.name)}
-        <span className="network-panel__joiner">{edge.directed ? ` ${spec.verb ?? '→'} ` : ' and '}</span>
-        {artistButton(target.artist_id, target.name)}
+        <EdgeReading edge={edge} onSelect={onSelect} />
       </h2>
+      <EdgeDetails edge={edge} />
+    </div>
+  );
+}
+
+/** Every visible connection between two artists (a matrix cell with more than one kind). */
+function PairEvidence({ id, onSelect, visibleTypes }: { id: string; onSelect: NetworkPanelProps['onSelect']; visibleTypes: ReadonlySet<string> }) {
+  const data = useData();
+  const [a, b] = id.split('|') as [string, string];
+  const edges = data.dataset.edges
+    .filter((e) => visibleTypes.has(e.type) && ((e.source === a && e.target === b) || (e.source === b && e.target === a)))
+    .sort((x, y) => LINK_TYPE_IDS.indexOf(x.type) - LINK_TYPE_IDS.indexOf(y.type));
+  const name = (artistId: string) => (
+    <button type="button" className="link-button" onClick={() => onSelect({ kind: 'node', id: artistId })}>
+      {data.artist(artistId)?.name ?? artistId}
+    </button>
+  );
+  return (
+    <div className="network-panel__body">
+      <p className="page-eyebrow">{edges.length} kinds of connection</p>
+      <h2 className="network-panel__title network-panel__title--edge">
+        {name(a)} <span className="network-panel__joiner">and</span> {name(b)}
+      </h2>
+      {edges.map((edge) => (
+        <section key={edge.id} className="network-panel__pair-link">
+          <h3 className="network-panel__heading">{LINK_TYPES[edge.type].label}</h3>
+          {edge.directed && (
+            <p className="network-panel__reading">
+              <EdgeReading edge={edge} onSelect={onSelect} />
+            </p>
+          )}
+          <EdgeDetails edge={edge} compact />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/** "Crosby, Stills, Nash & Young covered Joni Mitchell", with clickable names. */
+function EdgeReading({ edge, onSelect }: { edge: NetworkEdge; onSelect: NetworkPanelProps['onSelect'] }) {
+  const data = useData();
+  const spec = LINK_TYPES[edge.type];
+  const artistButton = (artistId: string) => (
+    <button type="button" className="link-button" onClick={() => onSelect({ kind: 'node', id: artistId })}>
+      {data.artist(artistId)?.name ?? artistId}
+    </button>
+  );
+  return (
+    <>
+      {artistButton(edge.source)}
+      <span className="network-panel__joiner">{edge.directed ? ` ${spec.verb ?? '→'} ` : ' and '}</span>
+      {artistButton(edge.target)}
+    </>
+  );
+}
+
+/** The type's description, the evidence and its sources. */
+function EdgeDetails({ edge, compact = false }: { edge: NetworkEdge; compact?: boolean }) {
+  const data = useData();
+  const spec = LINK_TYPES[edge.type];
+  const sourceIds = [...new Set(edge.evidence.flatMap((e) => e.source_ids))];
+  const Heading = compact ? 'h4' : 'h3';
+  const headingClass = compact ? 'network-panel__subheading' : 'network-panel__heading';
+  return (
+    <>
       <p className="network-panel__description">{spec.description}</p>
       <p className="network-panel__meta">{edgeMeta(edge)}</p>
 
-      <h3 className="network-panel__heading">Evidence</h3>
+      {!compact && <Heading className={headingClass}>Evidence</Heading>}
       <ol className="network-panel__evidence">
         {edge.evidence.map((ev, i) => (
           <li key={i}>
@@ -166,7 +220,7 @@ function EdgeEvidence({ id, onSelect }: { id: string; onSelect: NetworkPanelProp
 
       {sourceIds.length > 0 && (
         <>
-          <h3 className="network-panel__heading">Sources</h3>
+          <Heading className={headingClass}>Sources</Heading>
           <ol className="source-list network-panel__sources">
             {sourceIds.map((sid) => {
               const s = data.source(sid);
@@ -186,7 +240,7 @@ function EdgeEvidence({ id, onSelect }: { id: string; onSelect: NetworkPanelProp
           </ol>
         </>
       )}
-    </div>
+    </>
   );
 }
 

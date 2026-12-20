@@ -167,3 +167,54 @@ describe('NetworkPanel: neighbourhood and path', () => {
     expect(screen.getByText(/aren’t connected through the connection types switched on/)).toBeTruthy();
   });
 });
+
+describe('matrix', () => {
+  it('orders artists by category, name or connections', async () => {
+    const { buildAdjacency } = await import('../src/graph/explore');
+    const { orderArtists, connectedPairs, cellEdges, pairKey } = await import('../src/graph/matrix');
+    const adj = buildAdjacency(index.dataset.edges, new Set(LINK_TYPE_IDS));
+    const ids = new Set(index.artists.map((a) => a.artist_id));
+    const order = (o: 'category' | 'name' | 'connections') => orderArtists(index, adj, ids, o).map((a) => a.artist_id);
+    expect(order('name')).toEqual(['blue-oyster-cult', 'byrds', 'cream', 'crosby-stills-nash-young', 'joni-mitchell']);
+    expect(order('category')).toEqual(['byrds', 'crosby-stills-nash-young', 'joni-mitchell', 'cream', 'blue-oyster-cult']);
+    expect(order('connections').slice(0, 1)).toEqual(['crosby-stills-nash-young']); // linked to both the Byrds and Joni
+    expect(connectedPairs(adj, ids)).toBe(2);
+    expect(cellEdges(adj, 'joni-mitchell', 'crosby-stills-nash-young').map((e) => e.type)).toEqual(['songwriting', 'covered']);
+    expect(pairKey('b', 'a')).toBe(pairKey('a', 'b'));
+  });
+
+  it('draws a stripe per kind of connection; a cell with several opens the pair', async () => {
+    const { buildAdjacency } = await import('../src/graph/explore');
+    const { orderArtists } = await import('../src/graph/matrix');
+    const { NetworkMatrix } = await import('../src/components/network/NetworkMatrix');
+    const adj = buildAdjacency(index.dataset.edges, new Set(LINK_TYPE_IDS));
+    const artists = orderArtists(index, adj, new Set(index.artists.map((a) => a.artist_id)), 'name');
+    const onSelect = vi.fn();
+    render(
+      <DataProvider index={index}>
+        <NetworkMatrix artists={artists} adjacency={adj} order="name" highlight={null} selection={null} onSelect={onSelect} />
+      </DataProvider>,
+    );
+    expect(screen.getAllByRole('row')).toHaveLength(6); // header + 5 artists
+    const cell = screen.getAllByRole('button', { name: 'Joni Mitchell and Crosby, Stills, Nash & Young: songwriting, cover version' })[0]!;
+    expect(cell.querySelectorAll('span')).toHaveLength(2);
+    fireEvent.click(cell);
+    expect(onSelect).toHaveBeenCalledWith({ kind: 'pair', id: 'crosby-stills-nash-young|joni-mitchell' });
+    fireEvent.click(screen.getAllByRole('button', { name: 'The Byrds and Crosby, Stills, Nash & Young: shared member' })[0]!);
+    expect(onSelect).toHaveBeenLastCalledWith({ kind: 'edge', id: index.dataset.edges.find((e) => e.type === 'shared_member')!.id });
+    fireEvent.click(screen.getAllByRole('button', { name: /Cream/ })[0]!);
+    expect(onSelect).toHaveBeenLastCalledWith({ kind: 'node', id: 'cream' });
+  });
+
+  it('lists every kind of connection for a pair in the panel', () => {
+    render(
+      <DataProvider index={index}>
+        <MemoryRouter>
+          <NetworkPanel selection={{ kind: 'pair', id: 'crosby-stills-nash-young|joni-mitchell' }} onSelect={vi.fn()} visibleTypes={new Set(LINK_TYPE_IDS)} />
+        </MemoryRouter>
+      </DataProvider>,
+    );
+    expect(screen.getByText('2 kinds of connection')).toBeTruthy();
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Songwriting', 'Cover version']);
+  });
+});

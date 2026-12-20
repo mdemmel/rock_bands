@@ -346,6 +346,203 @@
   color: var(--color-nav-ink);
 }
 
+/* ---- Graph | Matrix switch ---------------------------------------------- */
+
+.view-switch {
+  display: inline-flex;
+  align-self: center;
+  border: 1px solid var(--color-nav);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.view-switch__option {
+  padding: 0.3rem 1rem;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-nav);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.view-switch__option + .view-switch__option {
+  border-left: 1px solid var(--color-nav);
+}
+.view-switch__option.is-active {
+  background: var(--color-nav);
+  color: var(--color-nav-ink);
+}
+.network-canvas[hidden] {
+  display: none;
+}
+
+/* ---- Matrix ---------------------------------------------------------------- */
+
+.network-matrix {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.network-matrix--empty {
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+}
+.matrix {
+  --grid: #ebe5d6;
+  --mark: rgb(48 56 47 / 0.09);
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.75rem;
+}
+.matrix td {
+  width: var(--cell);
+  min-width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border-right: 1px solid var(--grid);
+  border-bottom: 1px solid var(--grid);
+}
+.matrix col.is-hover,
+.matrix col.is-marked,
+.matrix tr.is-marked > td {
+  background: var(--mark);
+}
+.matrix tbody tr:hover > td {
+  background: var(--mark);
+}
+.matrix .is-group-start {
+  border-left: 2px solid var(--color-rule);
+}
+.matrix tr.is-group-start > * {
+  border-top: 2px solid var(--color-rule);
+}
+.matrix__self {
+  background: repeating-linear-gradient(45deg, var(--grid) 0 2px, transparent 2px 5px);
+}
+
+/* Names: pinned to the top and left while the grid scrolls. */
+.matrix__corner,
+.matrix__col-head,
+.matrix__row-head {
+  position: sticky;
+  background: var(--color-surface);
+  font-weight: 400;
+}
+.matrix__corner {
+  top: 0;
+  left: 0;
+  z-index: 3;
+}
+.matrix__col-head {
+  top: 0;
+  z-index: 2;
+  height: 11rem;
+  padding: 0 0 var(--space-1);
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--color-rule);
+}
+.matrix__row-head {
+  left: 0;
+  z-index: 1;
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border-right: 1px solid var(--color-rule);
+  text-align: right;
+  white-space: nowrap;
+}
+.matrix__col-head button,
+.matrix__row-head button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.matrix__col-head button {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  width: var(--cell);
+}
+.matrix__row-head button {
+  flex-direction: row-reverse;
+}
+.matrix__col-head button:hover,
+.matrix__row-head button:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.matrix__col-head.is-marked button,
+.matrix__col-head.is-hover button,
+.matrix tr.is-marked .matrix__row-head button,
+.matrix tbody tr:hover .matrix__row-head button {
+  font-weight: 700;
+}
+.matrix__dot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+
+/* A connected cell: one stripe per kind of connection. */
+.matrix__link button {
+  display: flex;
+  gap: 1px;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.matrix__link button span {
+  flex: 1;
+  border-radius: 1px;
+}
+.matrix__link button span.is-dotted {
+  -webkit-mask: repeating-linear-gradient(to bottom, #000 0 2px, transparent 2px 4px);
+  mask: repeating-linear-gradient(to bottom, #000 0 2px, transparent 2px 4px);
+}
+.matrix__link button:hover,
+.matrix__link button:focus-visible {
+  outline: 2px solid var(--color-nav);
+  outline-offset: -1px;
+}
+.matrix__link.is-selected button {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
+}
+.matrix.has-highlight .matrix__link:not(.is-path) button {
+  opacity: 0.18;
+}
+.matrix__link.is-path button {
+  outline: 2px solid var(--color-nav);
+  outline-offset: -1px;
+}
+
+.network-panel__subheading {
+  margin: var(--space-3) 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+.network-panel__reading {
+  margin: 0 0 var(--space-2);
+  font-weight: 600;
+}
+.network-panel__pair-link .network-panel__evidence {
+  margin-top: var(--space-2);
+}
+
 /* ---- Path finder ----------------------------------------------------------- */
 
 .network-controls__note--first {

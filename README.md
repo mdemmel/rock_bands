@@ -19,6 +19,9 @@ bookmarked or sent. For example:
 - `#/network?path=joni-mitchell,journey`: the shortest path between two artists
 - `#/network?types=shared_member,covered&size=connections`: only shared members
   and covers, with artists sized by how many others they connect to
+- `#/network?view=matrix&order=connections`: the same connections as a matrix
+  (one row and column per artist, a coloured stripe per kind of connection),
+  most-connected artists first
 
 Settings left at their defaults don't appear in the address. Which connection
 types start switched off is set by `INITIALLY_HIDDEN` in `src/graph/linkStyles.ts`.

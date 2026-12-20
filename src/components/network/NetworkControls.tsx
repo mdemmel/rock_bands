@@ -7,6 +7,8 @@ import { useData } from '../../context/DataContext';
 import { LINK_TYPES, type LinkType } from '../../data/linkTypes';
 import type { Artist } from '../../data/types';
 import { LINK_STYLES } from '../../graph/linkStyles';
+import { MATRIX_ORDERS, type MatrixOrder } from '../../graph/matrix';
+import type { ViewMode } from '../../graph/viewState';
 
 /** The two ends of a path while they are being chosen. */
 export type PathDraft = [string | null, string | null];
@@ -26,6 +28,9 @@ interface NetworkControlsProps {
   onPathDraftChange: (draft: PathDraft) => void;
   onRearrange: () => void;
   onFit: () => void;
+  mode: ViewMode;
+  order: MatrixOrder;
+  onOrderChange: (order: MatrixOrder) => void;
 }
 
 export function NetworkControls(props: NetworkControlsProps) {
@@ -82,10 +87,23 @@ export function NetworkControls(props: NetworkControlsProps) {
         )}
       </fieldset>
 
-      <label className="network-controls__check">
-        <input type="checkbox" checked={props.sizeByConnections} onChange={(e) => props.onSizeByConnectionsChange(e.target.checked)} />
-        Size artists by number of connections
-      </label>
+      {props.mode === 'graph' ? (
+        <label className="network-controls__check">
+          <input type="checkbox" checked={props.sizeByConnections} onChange={(e) => props.onSizeByConnectionsChange(e.target.checked)} />
+          Size artists by number of connections
+        </label>
+      ) : (
+        <div className="network-controls__path">
+          <label htmlFor="matrix-order">Order</label>
+          <select id="matrix-order" value={props.order} onChange={(e) => props.onOrderChange(e.target.value as MatrixOrder)}>
+            {Object.entries(MATRIX_ORDERS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       {unconnectedCount > 0 && (
         <label className="network-controls__check">
@@ -94,6 +112,7 @@ export function NetworkControls(props: NetworkControlsProps) {
         </label>
       )}
 
+      {props.mode === 'graph' && (
       <div className="network-controls__buttons">
         <button type="button" className="button" onClick={props.onFit}>
           Fit to screen
@@ -102,6 +121,7 @@ export function NetworkControls(props: NetworkControlsProps) {
           Rearrange
         </button>
       </div>
+      )}
 
       <fieldset className="network-controls__group">
         <legend>Categories</legend>

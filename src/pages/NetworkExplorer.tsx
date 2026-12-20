@@ -12,6 +12,8 @@ import { useData } from '../context/DataContext';
 import { LINK_TYPE_IDS } from '../data/linkTypes';
 import { NetworkCanvas, type Highlight, type Selection } from '../components/network/NetworkCanvas';
 import { NetworkControls, type PathDraft } from '../components/network/NetworkControls';
+import { NetworkMatrix } from '../components/network/NetworkMatrix';
+import { orderArtists } from '../graph/matrix';
 import { NetworkPanel } from '../components/network/NetworkPanel';
 import { ViewBanner } from '../components/network/ViewBanner';
 import { buildAdjacency, connectionCounts, edgesWithin, neighbourhood, shortestPath, sizeForCount } from '../graph/explore';
@@ -102,9 +104,20 @@ export default function NetworkExplorer() {
       const edge = data.dataset.edges.find((e) => e.id === selection.id);
       if (!edge || !view.types.has(edge.type)) return null;
       if (scope && !(scope.has(edge.source) && scope.has(edge.target))) return null;
+    } else if (selection.kind === 'pair') {
+      if (scope && !selection.id.split('|').every((id) => scope.has(id))) return null;
     } else if (scope && !scope.has(selection.id)) return null;
     return selection;
   }, [selection, view.types, scope, data]);
+
+  // The matrix shows the same artists as the graph: the neighbourhood when
+  // focused, otherwise everyone (artists without connections only when shown).
+  const matrixArtists = useMemo(() => {
+    if (view.mode !== 'matrix') return [];
+    const connected = new Set(connectedArtists.map((a) => a.artist_id));
+    const ids = scope ?? new Set(data.artists.map((a) => a.artist_id).filter((id) => connected.has(id) || view.showUnconnected));
+    return orderArtists(data, adjacency, ids, view.order);
+  }, [view.mode, view.order, view.showUnconnected, scope, connectedArtists, data, adjacency]);
 
   const fitKey = `${view.focus}|${view.depth}|${pathKey}|${fitRequests}`;
   const showPathPanel = Boolean(view.path) && !shownSelection;
@@ -115,9 +128,23 @@ export default function NetworkExplorer() {
       <header className="network-page__header">
         <p className="page-eyebrow">Network Explorer</p>
         <h1>Network</h1>
+        <div className="view-switch" role="group" aria-label="View">
+          {(['graph', 'matrix'] as const).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              className={`view-switch__option${view.mode === mode ? ' is-active' : ''}`}
+              aria-pressed={view.mode === mode}
+              onClick={() => updateView({ mode })}
+            >
+              {mode === 'graph' ? 'Graph' : 'Matrix'}
+            </button>
+          ))}
+        </div>
         <p className="network-page__lede">
-          Each circle is an artist; each line is a documented connection. Click an artist for a summary, or a line for the evidence
-          behind it. Drag to rearrange, scroll or pinch to zoom.
+          {view.mode === 'graph'
+            ? 'Each circle is an artist; each line is a documented connection. Click an artist for a summary, or a line for the evidence behind it. Drag to rearrange, scroll or pinch to zoom.'
+            : 'Each row and column is an artist; each coloured stripe in a cell is one kind of connection between them. Click a name for a summary, or a cell for the evidence.'}
         </p>
       </header>
       <div className={`network-page__body${panelOpen ? ' has-panel' : ''}`}>
@@ -144,6 +171,9 @@ export default function NetworkExplorer() {
             onPathDraftChange={changePathDraft}
             onRearrange={() => setRearrangeToken((n) => n + 1)}
             onFit={() => setFitRequests((n) => n + 1)}
+            mode={view.mode}
+            order={view.order}
+            onOrderChange={(order) => updateView({ order })}
           />
         </div>
         <div className="network-page__stage">
@@ -158,7 +188,18 @@ export default function NetworkExplorer() {
             onClearFocus={() => updateView({ focus: null, depth: 1 }, { push: true })}
             onClearPath={() => changePathDraft([null, null])}
           />
+          {view.mode === 'matrix' && (
+            <NetworkMatrix
+              artists={matrixArtists}
+              adjacency={adjacency}
+              order={view.order}
+              highlight={highlight}
+              selection={shownSelection}
+              onSelect={setSelection}
+            />
+          )}
           <NetworkCanvas
+            hidden={view.mode !== 'graph'}
             elements={elements}
             visibleTypes={view.types}
             showUnconnected={view.showUnconnected}
