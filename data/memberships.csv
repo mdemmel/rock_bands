@@ -8,7 +8,12 @@ mem-0006,gram-parsons,byrds,"rhythm guitar, piano, organ, vocals",1968,1968,fals
 mem-0007,david-crosby,crosby-stills-nash-young,"vocals, rhythm guitar",1968,2015,true,Active 1968–1970 and 1973–2015.,,src-wp-csny; src-wp-david-crosby
 mem-0008,stephen-stills,crosby-stills-nash-young,"vocals, guitar, bass, keyboards",1968,2015,true,Active 1968–1970 and 1973–2015.,,src-wp-csny; src-wp-stephen-stills
 mem-0009,graham-nash,crosby-stills-nash-young,"vocals, keyboards, rhythm guitar",1968,2015,true,Active 1968–1970 and 1973–2015.,,src-wp-csny; src-wp-graham-nash
-mem-0010,neil-young,crosby-stills-nash-young,"vocals, guitar, keyboards, harmonica",1969,2013,false,"Intermittent member: 1969–1970, 1973–1974, 1985–1988, 1991, 1999–2006 and 2013. Not part of the CSN trio periods.",,src-wp-csny; src-wp-neil-young
+mem-0010,neil-young,crosby-stills-nash-young,"vocals, guitar, keyboards, harmonica",1969,1970,false,"One of his intermittent stints with the group (1969–1970, 1973–1974, 1985–1988, 1991, 1999–2006, 2013).",,src-wp-csny; src-wp-neil-young
+mem-0091,neil-young,crosby-stills-nash-young,"vocals, guitar, keyboards, harmonica",1973,1974,false,"One of his intermittent stints with the group (1969–1970, 1973–1974, 1985–1988, 1991, 1999–2006, 2013).",,src-wp-csny; src-wp-neil-young
+mem-0092,neil-young,crosby-stills-nash-young,"vocals, guitar, keyboards, harmonica",1985,1988,false,"One of his intermittent stints with the group (1969–1970, 1973–1974, 1985–1988, 1991, 1999–2006, 2013).",,src-wp-csny; src-wp-neil-young
+mem-0093,neil-young,crosby-stills-nash-young,"vocals, guitar, keyboards, harmonica",1991,1991,false,"One of his intermittent stints with the group (1969–1970, 1973–1974, 1985–1988, 1991, 1999–2006, 2013).",,src-wp-csny; src-wp-neil-young
+mem-0094,neil-young,crosby-stills-nash-young,"vocals, guitar, keyboards, harmonica",1999,2006,false,"One of his intermittent stints with the group (1969–1970, 1973–1974, 1985–1988, 1991, 1999–2006, 2013).",,src-wp-csny; src-wp-neil-young
+mem-0095,neil-young,crosby-stills-nash-young,"vocals, guitar, keyboards, harmonica",2013,2013,false,"One of his intermittent stints with the group (1969–1970, 1973–1974, 1985–1988, 1991, 1999–2006, 2013).",,src-wp-csny; src-wp-neil-young
 mem-0011,stephen-stills,buffalo-springfield,"vocals, guitar",1966,1968,true,Band reunited 2010–2012.,,src-wp-buffalo-springfield; src-wp-stephen-stills
 mem-0012,neil-young,buffalo-springfield,"vocals, guitar",1966,1968,true,Band reunited 2010–2012.,,src-wp-buffalo-springfield; src-wp-neil-young
 mem-0013,graham-nash,hollies,"rhythm guitar, vocals",1962,1968,true,Co-founder with Allan Clarke; left in December 1968; briefly rejoined in 1983.,,src-wp-hollies; src-wp-graham-nash
@@ -75,13 +80,19 @@ mem-0073,tom-petty,tom-petty-and-the-heartbreakers,"lead vocals, rhythm guitar",
 mem-0074,mike-campbell,tom-petty-and-the-heartbreakers,lead guitar,1976,2017,true,,,src-wp-tphb
 mem-0075,benmont-tench,tom-petty-and-the-heartbreakers,keyboards,1976,2017,true,,,src-wp-tphb
 mem-0076,stan-lynch,tom-petty-and-the-heartbreakers,drums,1976,1994,true,,,src-wp-tphb; src-wp-stan-lynch
-mem-0077,ron-blair,tom-petty-and-the-heartbreakers,bass guitar,1976,2017,true,Left in 1981/1982 (sources differ) and returned in 2002.,,src-wp-tphb; src-wp-ron-blair
+mem-0077,ron-blair,tom-petty-and-the-heartbreakers,bass guitar,1976,1982,true,Left in 1981 or 1982 (sources differ).,,src-wp-tphb; src-wp-ron-blair
+mem-0096,ron-blair,tom-petty-and-the-heartbreakers,bass guitar,2002,2017,false,Returned in 2002.,,src-wp-tphb; src-wp-ron-blair
 mem-0078,howie-epstein,tom-petty-and-the-heartbreakers,"bass guitar, vocals",1981,2002,false,Joined late 1981 to replace Ron Blair; dismissed in 2002.,,src-wp-howie-epstein
-mem-0079,tom-petty,mudcrutch,"bass, vocals, later rhythm guitar",1970,2017,true,Original run 1970-1975; reunion 2007-2017.,,src-wp-mudcrutch
-mem-0080,tom-leadon,mudcrutch,"guitar, vocals",1970,2017,true,Left in 1972; rejoined for the 2007 reunion.,,src-wp-mudcrutch
-mem-0081,mike-campbell,mudcrutch,guitar,1970,2017,false,"Wikipedia lists him in the first lineup, but the Heartbreakers article says he formed the band with Petty in 1970; founding status per sources is ambiguous. Original run to 1975; reunion 2007-2017.",uncertain,src-wp-mudcrutch; src-wp-tphb
-mem-0082,randall-marsh,mudcrutch,drums,1970,2017,false,In the first lineup; original run to 1975; reunion 2007-2017.,,src-wp-mudcrutch
-mem-0083,benmont-tench,mudcrutch,keyboards,1972,2017,false,Joined 1972; original run to 1975; reunion 2007-2017.,,src-wp-mudcrutch; src-wp-tphb
+mem-0079,tom-petty,mudcrutch,"bass, vocals, later rhythm guitar",1970,1975,true,Original run.,,src-wp-mudcrutch
+mem-0097,tom-petty,mudcrutch,"bass, vocals, later rhythm guitar",2007,2017,false,Reunion.,,src-wp-mudcrutch
+mem-0080,tom-leadon,mudcrutch,"guitar, vocals",1970,1972,true,Left in 1972.,,src-wp-mudcrutch
+mem-0098,tom-leadon,mudcrutch,"guitar, vocals",2007,2017,false,Rejoined for the 2007 reunion.,,src-wp-mudcrutch
+mem-0081,mike-campbell,mudcrutch,guitar,1970,1975,false,"Wikipedia lists him in the first lineup, but the Heartbreakers article says he formed the band with Petty in 1970; founding status is ambiguous.",uncertain,src-wp-mudcrutch; src-wp-tphb
+mem-0099,mike-campbell,mudcrutch,guitar,2007,2017,false,Reunion.,uncertain,src-wp-mudcrutch; src-wp-tphb
+mem-0082,randall-marsh,mudcrutch,drums,1970,1975,false,Original run.,,src-wp-mudcrutch
+mem-0100,randall-marsh,mudcrutch,drums,2007,2017,false,Reunion.,,src-wp-mudcrutch
+mem-0083,benmont-tench,mudcrutch,keyboards,1972,1975,false,Joined 1972.,,src-wp-mudcrutch; src-wp-tphb
+mem-0101,benmont-tench,mudcrutch,keyboards,2007,2017,false,Reunion.,,src-wp-mudcrutch; src-wp-tphb
 mem-0084,george-harrison,traveling-wilburys,"guitar, vocals (as Nelson/Spike Wilbury)",1988,1991,true,,,src-wp-wilburys
 mem-0085,jeff-lynne,traveling-wilburys,"guitar, vocals (as Otis/Clayton Wilbury)",1988,1991,true,,,src-wp-wilburys; src-wp-jeff-lynne
 mem-0086,bob-dylan,traveling-wilburys,"guitar, vocals (as Lucky/Boo Wilbury)",1988,1991,true,,,src-wp-wilburys

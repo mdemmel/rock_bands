@@ -7,6 +7,7 @@
  * blank) and blank `certainty` becomes "confirmed".
  */
 import type { SCHEMA, TableName, Certainty } from './schema.ts';
+import type { NetworkEdge } from './derive/aggregate.ts';
 
 type BaseValue<C> = C extends { type: 'year' | 'int' }
   ? number
@@ -50,4 +51,6 @@ export type TimelineEvent = Row<'timeline_events'>;
 /** Shape of src/generated/dataset.json. */
 export interface Dataset {
   tables: Tables;
+  /** Artist-to-artist network edges derived at build time (see derive/). */
+  edges: NetworkEdge[];
 }

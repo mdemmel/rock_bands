@@ -6,8 +6,8 @@ history, and explore the documented connections between them.
 Built with React, TypeScript and Vite. It is a fully static site with no
 backend, hosted on GitHub Pages.
 
-> **Status:** M1 (data pipeline and first data batch). The pages are still
-> placeholders; the artist explorer comes in M3.
+> **Status:** M2 (data pipeline, first data batch, network connections). The
+> pages are still placeholders; the artist explorer comes in M3.
 
 ## Requirements
 
@@ -91,6 +91,25 @@ Rules the checker enforces:
   columns to text.
 - `profile_status` is `complete`, `partial` or `stub`. Every artist except a
   stub needs a `category_id`.
+
+### How connections between artists are worked out
+
+You never enter artist-to-artist connections by hand, except for the
+documented ones in `relationships.csv`. `npm run data` derives the rest
+(code in `src/data/derive/`):
+
+| Connection | Comes from |
+|---|---|
+| Shared member | a person with memberships in both artists (a solo career counts: `people.solo_artist_id`) |
+| Recording credit | a performer, guest, producer or engineer credit on a song, by someone who was in another band *at the time* (by the song's `year` and the membership years) |
+| Songwriting | the same, for songwriter credits |
+| Cover version | a song whose `original_song_id` points to another artist's recording |
+| Relationships | rows in `relationships.csv`; a row about a *person* connects the artists that person belonged to at the time (`start_year`) |
+
+So **membership years matter**: if someone left a band and came back, enter
+one membership row per stint. When no band of a person matches the year,
+all of their bands are used and the connection is marked as inferred
+("Alan Parsons, later of The Alan Parsons Project, engineered…").
 
 ### Adding a photo
 
