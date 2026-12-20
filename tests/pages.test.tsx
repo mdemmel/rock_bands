@@ -142,3 +142,31 @@ describe('member notes', () => {
     expect(screen.getByText(/1968–2015, 1973–1974/)).toBeTruthy();
   });
 });
+
+describe('timeline page', () => {
+  it('lists derived events by decade and year', () => {
+    renderAt('/timeline');
+    expect(screen.getByRole('heading', { level: 1, name: 'A timeline of classic rock' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: '1960s' })).toBeTruthy();
+    expect(screen.getByText('David Crosby leaves The Byrds')).toBeTruthy();
+    expect(screen.getByText('12 events')).toBeTruthy();
+  });
+
+  it('filters by artist from the address, and links profiles to it', () => {
+    renderAt('/timeline?artist=byrds');
+    expect(screen.getByRole('heading', { level: 1, name: 'The Byrds: a timeline' })).toBeTruthy();
+    expect(screen.getByText('4 events of 12')).toBeTruthy();
+    cleanup();
+    renderAt('/artists/byrds');
+    expect(screen.getByRole('link', { name: 'See its timeline' }).getAttribute('href')).toBe('/timeline?artist=byrds');
+  });
+
+  it('switches kinds of event on and off', () => {
+    renderAt('/timeline');
+    fireEvent.click(screen.getByRole('button', { name: 'Song releases' }));
+    expect(screen.getByRole('button', { name: 'Song releases' }).getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByText('8 events of 12')).toBeTruthy();
+    for (const name of ['Beginnings', 'Lineup changes', 'Milestones', 'Endings']) fireEvent.click(screen.getByRole('button', { name }));
+    expect(screen.getByText('No events match.')).toBeTruthy();
+  });
+});

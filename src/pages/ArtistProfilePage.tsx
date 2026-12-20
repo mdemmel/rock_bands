@@ -86,6 +86,11 @@ export function ArtistProfilePage() {
                   See its connections in the network
                 </Link>
               )}
+              {artist.profile_status !== 'stub' && artist.active_start && (
+                <Link className="profile__network-link" to={`/timeline?artist=${encodeURIComponent(artist.artist_id)}`}>
+                  See its timeline
+                </Link>
+              )}
             </div>
             {artist.profile_status !== 'complete' && (
               <p className="profile__status">

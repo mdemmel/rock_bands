@@ -6,8 +6,8 @@ history, and explore the documented connections between them.
 Built with React, TypeScript and Vite. It is a fully static site with no
 backend, hosted on GitHub Pages.
 
-> **Status:** M5. The Artist Explorer and Network Explorer are complete;
-> the timeline, songs, playlists and quiz pages are still placeholders.
+> **Status:** M7. The Artist Explorer, Network Explorer and Timeline work;
+> the playlists and quiz pages are still placeholders.
 
 
 ## Sharing a network view
@@ -129,6 +129,25 @@ So **membership years matter**: if someone left a band and came back, enter
 one membership row per stint. When no band of a person matches the year,
 all of their bands are used and the connection is marked as inferred
 ("Alan Parsons, later of The Alan Parsons Project, engineered…").
+
+### The timeline
+
+Most timeline events are generated from data you already edit, so nothing is
+entered twice:
+
+| Event | Comes from |
+|---|---|
+| A band forms, a solo career begins | `active_start` in `artists.csv` |
+| A band's final year | `active_end` in `artists.csv` |
+| Members join, rejoin or leave | `memberships.csv` (one row per stint); changes to one band in one year are grouped |
+| Song releases | songs in `songs.csv` with a `year` |
+
+Everything else (landmark albums, concerts, deaths, honours) goes in
+`timeline_events.csv`, one row per event: `year` (required), `month` and `day`
+(only when a source gives them), a short `title`, a one- or two-sentence
+`description`, the `artist_ids` involved (separated by `;`), `certainty` and
+`source_ids`. Don't add an event for something already generated above.
+Stub artists don't appear on the timeline until their profile is filled in.
 
 ### Adding a photo
 
