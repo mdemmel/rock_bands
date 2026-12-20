@@ -1,0 +1,63 @@
+/*
+ * Design tokens — the single place for colors, type and spacing.
+ * Components use these variables, never raw values.
+ *
+ * Category colors are mirrored here for styling only; from M1 the
+ * authoritative list lives in data/categories.csv.
+ */
+:root {
+  /* Surfaces & ink */
+  --color-bg: #f8f5ed;            /* warm ivory */
+  --color-surface: #fffdf7;       /* cards, panels */
+  --color-surface-sunk: #efeadd;  /* wells, table stripes */
+  --color-nav: #30382f;           /* charcoal-green */
+  --color-nav-hover: #3d473b;
+  --color-nav-ink: #f3efe3;
+  --color-nav-ink-muted: #b9bfb2;
+  --color-ink: #262a24;           /* body text */
+  --color-ink-muted: #5d6358;     /* secondary text */
+  --color-rule: #d9d2c0;          /* hairlines and borders */
+  --color-accent: #9a5b3c;        /* links: a deeper shade of the blues-rock tone, AA on ivory */
+  --color-accent-hover: #7a4329;
+  --color-focus: #c8a65d;
+
+  /* Musical categories */
+  --cat-british-blues-rock: #b77d60;
+  --cat-british-invasion: #c8a65d;
+  --cat-california-folk-rock: #8c9d7c;
+  --cat-psychedelia-progressive: #9b8dae;
+  --cat-southern-american-roots: #ba9b78;
+  --cat-hard-arena-rock: #7797a6;
+  --cat-fm-soft-rock: #b98b96;
+
+  /* Type */
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3 Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.125rem;
+  --text-3xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+
+  --leading-tight: 1.15;
+  --leading-body: 1.6;
+
+  /* Spacing (generous, 4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Layout */
+  --content-width: 72rem;
+  --prose-width: 40rem;
+  --nav-height: 4rem;
+  --radius: 3px;
+  --shadow-card: 0 1px 2px rgb(38 42 36 / 0.06), 0 2px 8px rgb(38 42 36 / 0.05);
+}
