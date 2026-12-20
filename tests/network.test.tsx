@@ -1,0 +1,116 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { DataProvider } from '../src/context/DataContext';
+import { LINK_TYPES, LINK_TYPE_IDS } from '../src/data/linkTypes';
+import { NetworkPanel, firstSentences } from '../src/components/network/NetworkPanel';
+import { edgeWidth, linkTypeCounts, toElements } from '../src/graph/toElements';
+import { LINK_STYLES } from '../src/graph/linkStyles';
+import { explorerIndex } from './helpers/explorerFixture.ts';
+
+afterEach(cleanup);
+const index = explorerIndex();
+
+describe('link types', () => {
+  it('lists derived types first, and the derived "covered" wins over the hand-entered one', () => {
+    expect(LINK_TYPE_IDS.slice(0, 4)).toEqual(['shared_member', 'recording_credit', 'songwriting', 'covered']);
+    expect(LINK_TYPES.covered).toMatchObject({ label: 'Cover version', derived: true, verb: 'covered' });
+    expect(new Set(LINK_TYPE_IDS).size).toBe(LINK_TYPE_IDS.length);
+  });
+
+  it('has a drawing style for every type', () => {
+    for (const type of LINK_TYPE_IDS) expect(LINK_STYLES[type]).toBeDefined();
+  });
+});
+
+describe('toElements', () => {
+  const elements = toElements(index, '/base/');
+  const nodes = elements.filter((e) => e.group === 'nodes');
+  const edges = elements.filter((e) => e.group === 'edges');
+
+  it('makes one node per artist with category color and photo', () => {
+    expect(nodes).toHaveLength(index.artists.length);
+    const byrds = nodes.find((n) => n.data.id === 'byrds')!;
+    expect(byrds.data).toMatchObject({ label: 'The Byrds', category: 'california-folk-rock', color: '#8C9D7C', image: '/base/images/artists/byrds.jpg', unconnected: false });
+    expect(byrds.classes).toBe('has-image');
+  });
+
+  it('marks artists without connections and gives uncategorized ones a neutral color', () => {
+    const stub = nodes.find((n) => n.data.id === 'blue-oyster-cult')!;
+    expect(stub.data).toMatchObject({ unconnected: true, image: null });
+    expect(stub.classes).toBe('unconnected');
+  });
+
+  it('makes one edge per network edge, classed by type and direction', () => {
+    expect(edges).toHaveLength(index.dataset.edges.length);
+    const cover = edges.find((e) => e.data.type === 'covered')!;
+    expect(cover.data).toMatchObject({ source: 'crosby-stills-nash-young', target: 'joni-mitchell' });
+    expect(cover.classes).toBe('type-covered directed');
+    expect(edges.find((e) => e.data.type === 'shared_member')!.classes).toBe('type-shared_member');
+  });
+
+  it('counts edges per type', () => {
+    expect(Object.fromEntries(linkTypeCounts(index))).toEqual({ shared_member: 1, covered: 1, songwriting: 1 });
+  });
+
+  it('widens edges gently with evidence, up to a limit', () => {
+    expect(edgeWidth(1)).toBeCloseTo(1.6);
+    expect(edgeWidth(4)).toBeGreaterThan(edgeWidth(2));
+    expect(edgeWidth(1000)).toBe(6);
+  });
+});
+
+describe('NetworkPanel', () => {
+  const renderPanel = (selection: { kind: 'node' | 'edge'; id: string }, visible = LINK_TYPE_IDS) => {
+    const onSelect = vi.fn();
+    render(
+      <DataProvider index={index}>
+        <MemoryRouter>
+          <NetworkPanel selection={selection} onSelect={onSelect} visibleTypes={new Set(visible)} />
+        </MemoryRouter>
+      </DataProvider>,
+    );
+    return onSelect;
+  };
+
+  it('summarises an artist and lists its visible neighbours', () => {
+    const onSelect = renderPanel({ kind: 'node', id: 'joni-mitchell' });
+    expect(screen.getByRole('heading', { name: 'Joni Mitchell' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Open full profile' }).getAttribute('href')).toBe('/artists/joni-mitchell');
+    expect(screen.getByText('Connected to 1')).toBeTruthy();
+    expect(screen.getByText(/cover version, songwriting/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Crosby, Stills, Nash & Young' }));
+    expect(onSelect).toHaveBeenCalledWith({ kind: 'node', id: 'crosby-stills-nash-young' });
+  });
+
+  it('explains when connections are hidden, and when there are none', () => {
+    renderPanel({ kind: 'node', id: 'joni-mitchell' }, ['shared_member']);
+    expect(screen.getByText('Its connections are of types that are switched off.')).toBeTruthy();
+    cleanup();
+    renderPanel({ kind: 'node', id: 'blue-oyster-cult' });
+    expect(screen.getByText('No documented connections yet.')).toBeTruthy();
+  });
+
+  it('shows the evidence and sources for a connection', () => {
+    const edge = index.dataset.edges.find((e) => e.type === 'shared_member')!;
+    renderPanel({ kind: 'edge', id: edge.id });
+    expect(screen.getByText('Shared member')).toBeTruthy();
+    expect(screen.getByText(/David Crosby: The Byrds \(1964–1967\)/)).toBeTruthy();
+    expect(screen.getByText(/^1 piece of evidence · from 1964$/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Source A' }).getAttribute('href')).toBe('https://example.org/a');
+  });
+
+  it('reads a directed connection with its verb', () => {
+    const edge = index.dataset.edges.find((e) => e.type === 'covered')!;
+    renderPanel({ kind: 'edge', id: edge.id });
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Crosby, Stills, Nash & Young covered Joni Mitchell');
+  });
+});
+
+describe('firstSentences', () => {
+  it('keeps the first n sentences, including closing quotes', () => {
+    expect(firstSentences('One. Two "quoted." Three!', 2)).toBe('One. Two "quoted."');
+    expect(firstSentences('Only one.', 2)).toBe('Only one.');
+  });
+});

@@ -36,14 +36,16 @@ export const DERIVED_LINK_TYPES = {
 export type DerivedLinkType = keyof typeof DERIVED_LINK_TYPES;
 export type LinkType = DerivedLinkType | RelationshipType;
 
+// Derived types come first: they are the backbone of the network and lead every list.
+// They also win over a hand-entered type of the same name ("covered"), whose
+// rows are turned into the derived kind anyway.
 export const LINK_TYPES: Record<LinkType, LinkTypeSpec> = {
-  ...Object.fromEntries(
-    Object.entries(RELATIONSHIP_TYPES).map(([id, spec]) => [
-      id,
-      { label: spec.label, directed: spec.directed, derived: false },
-    ]),
-  ),
   ...DERIVED_LINK_TYPES,
+  ...Object.fromEntries(
+    Object.entries(RELATIONSHIP_TYPES)
+      .filter(([id]) => !(id in DERIVED_LINK_TYPES))
+      .map(([id, spec]) => [id, { label: spec.label, directed: spec.directed, derived: false }]),
+  ),
 } as Record<LinkType, LinkTypeSpec>;
 
 export const LINK_TYPE_IDS = Object.keys(LINK_TYPES) as LinkType[];

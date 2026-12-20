@@ -1,0 +1,279 @@
+/* Network Explorer: controls | canvas | panel, filling the window below the nav. */
+
+.network-page {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-5) var(--space-5);
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.network-page__header {
+  margin-bottom: var(--space-4);
+}
+.network-page__header h1 {
+  margin: 0;
+}
+.network-page__lede {
+  max-width: var(--prose-width);
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-muted);
+}
+.network-page__loading {
+  padding: var(--space-7) var(--space-5);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.network-page__body {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  height: max(36rem, calc(100vh - var(--nav-height) - 3rem));
+}
+.network-page__body.has-panel {
+  grid-template-columns: 15.5rem minmax(0, 1fr) 22rem;
+}
+
+/* ---- Canvas ------------------------------------------------------------- */
+
+.network-canvas {
+  position: relative;
+  min-height: 0;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 1px 1px, rgb(48 56 47 / 0.09) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--color-surface);
+  overflow: hidden;
+}
+.network-canvas.is-pointing {
+  cursor: pointer;
+}
+
+/* ---- Controls ----------------------------------------------------------- */
+
+.network-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: var(--space-1);
+  font-size: var(--text-sm);
+}
+.network-controls__group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.network-controls__group legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.network-controls__quick {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+.network-controls__types,
+.network-controls__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.network-controls__types label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.2rem 0;
+  cursor: pointer;
+}
+.network-controls__types input {
+  margin: 0;
+  accent-color: var(--color-nav);
+}
+.network-controls__swatch {
+  flex: none;
+}
+.network-controls__label {
+  flex: 1;
+}
+.network-controls__count {
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.network-controls__note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-muted);
+  line-height: 1.4;
+}
+.network-controls__dash {
+  display: inline-block;
+  width: 1.4rem;
+  vertical-align: middle;
+  border-top: 2px dashed var(--color-ink-muted);
+}
+.network-controls__unconnected {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.network-controls__unconnected input {
+  margin: 0.15rem 0 0;
+  accent-color: var(--color-nav);
+}
+.network-controls__buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+.network-controls__buttons .button {
+  flex: 1;
+  padding-inline: var(--space-2);
+}
+.network-controls__legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.15rem 0;
+}
+.network-controls__dot {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+/* ---- Side panel ---------------------------------------------------------- */
+
+.network-panel {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}
+.network-panel__close {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-2);
+  right: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  color: var(--color-ink-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.network-panel__close:hover {
+  color: var(--color-ink);
+}
+.network-panel__body .artist-photo {
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-3);
+}
+.network-panel__body .artist-photo img {
+  height: 13rem;
+}
+.network-panel__body .artist-photo--monogram {
+  height: 7rem;
+  font-size: 2.75rem;
+}
+.network-panel__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+  line-height: 1.15;
+}
+.network-panel__title--edge {
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+.network-panel__title .link-button {
+  font-weight: inherit;
+}
+.network-panel__joiner {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+.network-panel__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+.network-panel__meta,
+.network-panel__muted {
+  color: var(--color-ink-muted);
+}
+.network-panel__meta {
+  margin: 0 0 var(--space-2);
+}
+.network-panel__bio {
+  margin: var(--space-3) 0;
+  line-height: 1.5;
+}
+.network-panel__profile {
+  margin-top: var(--space-2);
+}
+.network-panel__heading {
+  margin: var(--space-5) 0 var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-rule);
+  font-size: var(--text-base);
+}
+.network-panel__neighbours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.network-panel__neighbours li {
+  padding: 0.2rem 0;
+}
+.network-panel__evidence {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.network-panel__evidence li {
+  margin-bottom: var(--space-3);
+  line-height: 1.45;
+}
+.network-panel__evidence p {
+  margin: 0 0 0.2rem;
+}
+.network-panel__cites {
+  color: var(--color-accent);
+}
+.network-panel__sources {
+  font-size: var(--text-sm);
+}
+
+/* ---- Narrow screens (the full phone layout comes in M5) ------------------ */
+
+@media (max-width: 960px) {
+  .network-page__body,
+  .network-page__body.has-panel {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .network-canvas {
+    height: 70vh;
+  }
+}

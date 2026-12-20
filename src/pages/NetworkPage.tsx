@@ -1,12 +1,12 @@
-import { PlaceholderPage } from '../components/PlaceholderPage';
+import { lazy, Suspense } from 'react';
+
+// Cytoscape is large, so the explorer (and the library) load only when this page opens.
+const NetworkExplorer = lazy(() => import('./NetworkExplorer'));
 
 export function NetworkPage() {
   return (
-    <PlaceholderPage
-      eyebrow="Network Explorer"
-      title="Network"
-      lede="Artists as nodes, documented relationships as edges. Click a connection to see the evidence behind it."
-      comingIn="M4 and M5"
-    />
+    <Suspense fallback={<p className="network-page__loading">Loading the network…</p>}>
+      <NetworkExplorer />
+    </Suspense>
   );
 }

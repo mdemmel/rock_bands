@@ -6,8 +6,8 @@ history, and explore the documented connections between them.
 Built with React, TypeScript and Vite. It is a fully static site with no
 backend, hosted on GitHub Pages.
 
-> **Status:** M3. The Artist Explorer (list, search, filters, profiles) works;
-> the network, timeline, songs, playlists and quiz pages are still placeholders.
+> **Status:** M4. The Artist Explorer and the core Network Explorer work;
+> the timeline, songs, playlists and quiz pages are still placeholders.
 
 ## Requirements
 
@@ -43,6 +43,8 @@ src/data/schema.ts    the table definitions (columns, types, links between table
 src/data/derive/      artist-to-artist connections, worked out from the tables
 src/data/index.ts     lookups the pages use (members, songs, related artists…)
 src/data/search.ts    search and filtering
+src/graph/            turning the data into the network graph, and how it is drawn
+                      (linkStyles.ts sets each connection type's line color)
 src/generated/        dataset.json built from data/ (not committed)
 tests/                unit tests and small fixture datasets
 src/
