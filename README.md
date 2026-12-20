@@ -114,9 +114,11 @@ all of their bands are used and the connection is marked as inferred
 ### Adding a photo
 
 Put the file in `public/images/artists/` (or `people/`), add a row to
-`images.csv` with the creator, license and source page (photos from
-[Wikimedia Commons](https://commons.wikimedia.org) list all three), and put
-its `image_id` on the artist. Artists without a photo get a lettered tile in
+`images.csv`, and put its `image_id` on the artist. Only `image_id`, `file`,
+`alt_text` and `creator` are required. `license` and `source_url` are
+optional (you'll see a warning when they're blank); fill them in when you
+know them, since photos from
+[Wikimedia Commons](https://commons.wikimedia.org) list both. Artists without a photo get a lettered tile in
 their category color.
 
 ### Updating from the Spotify playlist

@@ -275,6 +275,13 @@ export function validate(raw: RawTables, options: ValidateOptions = {}): Validat
     if (typeof d === 'number' && m === null) add('error', 'bad-value', 'timeline_events', 'a day needs a month', row, 'day');
   }
 
+  for (const row of tables.images) {
+    const missing = (['license', 'source_url'] as const).filter((c) => row[c] === null);
+    if (missing.length) {
+      add('warning', 'image-no-credit', 'images', `${String(row.image_id)} has no ${missing.join(' or ')}`, row, missing[0]);
+    }
+  }
+
   if (options.imageExists) {
     for (const row of tables.images) {
       const file = row.file as string | null;

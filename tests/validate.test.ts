@@ -168,3 +168,13 @@ describe('validate', () => {
     expect(warnings).toContain('song-no-year');
   });
 });
+
+describe('image credits', () => {
+  it('allows a photo without license or source, with a warning', () => {
+    const raw = fixture();
+    Object.assign(rows(raw, 'images')[0]!, { license: '', license_url: '', source_url: '' });
+    const result = validate(raw, { imageExists: allImagesExist });
+    expect(result.errorCount).toBe(0);
+    expect(result.issues.find((i) => i.code === 'image-no-credit')!.message).toBe('cream-photo has no license or source_url');
+  });
+});
