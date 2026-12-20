@@ -1,1 +1,98 @@
 credit_id,song_id,person_id,credit_type,detail,certainty,source_ids
+cr-0001,eight-miles-high-byrds,gene-clark,songwriter,,,src-wp-eight-miles-high
+cr-0002,eight-miles-high-byrds,roger-mcguinn,songwriter,credited at the time as Jim McGuinn,,src-wp-eight-miles-high
+cr-0003,eight-miles-high-byrds,david-crosby,songwriter,,,src-wp-eight-miles-high
+cr-0004,mr-tambourine-man-bob-dylan,bob-dylan,songwriter,,,src-wp-mr-tambourine-man
+cr-0005,mr-tambourine-man-byrds,bob-dylan,songwriter,,,src-wp-mr-tambourine-man
+cr-0006,mr-tambourine-man-byrds,roger-mcguinn,performer,Only Byrd to play on the record; backing track by the Wrecking Crew session players.,,src-wp-mr-tambourine-man
+cr-0007,woodstock-crosby-stills-nash-young,joni-mitchell,songwriter,,,src-wp-woodstock-song; src-wp-deja-vu
+cr-0008,woodstock-crosby-stills-nash-young,stephen-stills,performer,lead vocal,,src-wp-deja-vu
+cr-0009,woodstock-joni-mitchell,joni-mitchell,songwriter,,,src-wp-woodstock-song
+cr-0010,teach-your-children-crosby-stills-nash-young,graham-nash,songwriter,Written in 1968 while Nash was still in the Hollies.,,src-wp-teach-your-children
+cr-0011,our-house-crosby-stills-nash-young,graham-nash,songwriter,,,src-wp-our-house
+cr-0012,ohio-crosby-stills-nash-young,neil-young,songwriter,,,src-wp-ohio
+cr-0013,suite-judy-blue-eyes-crosby-stills-nash-young,stephen-stills,songwriter,,,src-wp-suite-judy-blue-eyes
+cr-0014,big-yellow-taxi-joni-mitchell,joni-mitchell,songwriter,,,src-wp-big-yellow-taxi
+cr-0015,both-sides-now-joni-mitchell,joni-mitchell,songwriter,,,src-wp-both-sides-now
+cr-0016,help-me-joni-mitchell,joni-mitchell,songwriter,,,src-wp-help-me
+cr-0017,hotel-california-eagles,don-felder,songwriter,,,src-wp-hotel-california; src-wp-eagles
+cr-0018,hotel-california-eagles,don-henley,songwriter,,,src-wp-hotel-california; src-wp-eagles
+cr-0019,hotel-california-eagles,glenn-frey,songwriter,,,src-wp-hotel-california; src-wp-eagles
+cr-0020,hotel-california-eagles,don-henley,performer,lead vocals,,src-wp-eagles
+cr-0021,hotel-california-eagles,joe-walsh,performer,guitar duet with Don Felder,,src-wp-eagles
+cr-0022,take-it-easy-eagles,glenn-frey,songwriter,co-written with Jackson Browne,,src-wp-take-it-easy; src-wp-eagles
+cr-0023,desperado-eagles,glenn-frey,songwriter,,,src-wp-desperado
+cr-0024,desperado-eagles,don-henley,songwriter,,,src-wp-desperado
+cr-0025,life-in-the-fast-lane-eagles,joe-walsh,songwriter,,,src-wp-fast-lane
+cr-0026,life-in-the-fast-lane-eagles,glenn-frey,songwriter,,,src-wp-fast-lane
+cr-0027,life-in-the-fast-lane-eagles,don-henley,songwriter,,,src-wp-fast-lane
+cr-0028,heartache-tonight-eagles,bob-seger,songwriter,co-writer,,src-wp-eagles
+cr-0029,you-can-close-your-eyes-linda-ronstadt,timothy-b-schmit,guest_performer,bass,,src-wp-schmit
+cr-0030,you-can-close-your-eyes-linda-ronstadt,glenn-frey,guest_performer,guitar,,src-wp-schmit
+cr-0031,you-can-close-your-eyes-linda-ronstadt,don-henley,guest_performer,drums,,src-wp-schmit
+cr-0032,simple-man-lynyrd-skynyrd,ronnie-van-zant,songwriter,,,src-wp-simple-man
+cr-0033,simple-man-lynyrd-skynyrd,gary-rossington,songwriter,,,src-wp-simple-man
+cr-0034,simple-man-lynyrd-skynyrd,gary-rossington,performer,guitar solo,,src-wp-simple-man
+cr-0035,sweet-home-alabama-lynyrd-skynyrd,ed-king,songwriter,also wrote and played the signature intro riff,,src-wp-sweet-home
+cr-0036,sweet-home-alabama-lynyrd-skynyrd,gary-rossington,songwriter,,,src-wp-sweet-home
+cr-0037,sweet-home-alabama-lynyrd-skynyrd,ronnie-van-zant,songwriter,lyrics,,src-wp-sweet-home
+cr-0038,free-bird-lynyrd-skynyrd,allen-collins,songwriter,,,src-wp-free-bird
+cr-0039,free-bird-lynyrd-skynyrd,ronnie-van-zant,songwriter,,,src-wp-free-bird
+cr-0040,smooth-santana,rob-thomas,guest_performer,lead vocals,,src-wp-smooth
+cr-0041,smooth-santana,rob-thomas,songwriter,co-writer with Itaal Shur; rewrote Shur's melody and lyrics,,src-wp-smooth
+cr-0042,black-magic-woman-fleetwood-mac,peter-green,songwriter,,,src-wp-black-magic-woman
+cr-0043,black-magic-woman-fleetwood-mac,peter-green,performer,"lead and rhythm guitars, vocals",,src-wp-black-magic-woman
+cr-0044,black-magic-woman-santana,peter-green,songwriter,"""Black Magic Woman"" section of the medley",,src-wp-black-magic-woman
+cr-0045,black-magic-woman-santana,gregg-rolie,performer,lead vocals,,src-wp-black-magic-woman
+cr-0046,black-magic-woman-santana,carlos-santana,producer,co-producer with Fred Catero,,src-wp-black-magic-woman
+cr-0047,samba-pa-ti-santana,carlos-santana,songwriter,,,src-wp-samba-pa-ti
+cr-0048,soul-sacrifice-santana,michael-shrieve,performer,drum solo,,src-wp-soul-sacrifice
+cr-0049,wheel-in-the-sky-journey,neal-schon,songwriter,with Robert Fleischman and Diane Valory,,src-wp-wheel-in-the-sky
+cr-0050,wheel-in-the-sky-journey,steve-perry,performer,lead vocals,,src-wp-wheel-in-the-sky
+cr-0051,wheel-in-the-sky-journey,gregg-rolie,performer,"piano, organ, backing vocals",,src-wp-wheel-in-the-sky
+cr-0052,wheel-in-the-sky-journey,aynsley-dunbar,performer,drums,,src-wp-wheel-in-the-sky
+cr-0053,dont-stop-believin-journey,steve-perry,songwriter,,,src-wp-dont-stop-believin
+cr-0054,dont-stop-believin-journey,neal-schon,songwriter,,,src-wp-dont-stop-believin
+cr-0055,dont-stop-believin-journey,jonathan-cain,songwriter,,,src-wp-dont-stop-believin
+cr-0056,any-way-you-want-it-journey,steve-perry,songwriter,,,src-wp-any-way-you-want-it
+cr-0057,any-way-you-want-it-journey,neal-schon,songwriter,,,src-wp-any-way-you-want-it
+cr-0058,lights-journey,steve-perry,songwriter,,,src-wp-lights
+cr-0059,lights-journey,neal-schon,songwriter,,,src-wp-lights
+cr-0060,free-ride-edgar-winter-group,dan-hartman,songwriter,written before he joined the group,,src-wp-free-ride; src-wp-they-only-come-out
+cr-0061,free-ride-edgar-winter-group,dan-hartman,performer,"lead vocals, rhythm guitar (plays the opening chords)",,src-wp-free-ride; src-wp-they-only-come-out
+cr-0062,free-ride-edgar-winter-group,ronnie-montrose,performer,lead guitar (album version),,src-wp-free-ride; src-wp-they-only-come-out
+cr-0063,free-ride-edgar-winter-group,rick-derringer,producer,,,src-wp-free-ride
+cr-0064,free-ride-edgar-winter-group,rick-derringer,performer,"rhythm guitar, backing vocals",,src-wp-free-ride
+cr-0065,free-ride-edgar-winter-group,edgar-winter,performer,"clavinet, electric piano, ARP 2600 synthesizer, backing vocals",,src-wp-free-ride
+cr-0066,frankenstein-edgar-winter-group,edgar-winter,songwriter,,,src-wp-frankenstein
+cr-0067,frankenstein-edgar-winter-group,rick-derringer,producer,,,src-wp-frankenstein
+cr-0068,frankenstein-edgar-winter-group,ronnie-montrose,performer,guitar,,src-wp-montrose
+cr-0069,rivers-risin-edgar-winter-group,dan-hartman,songwriter,,,src-wp-dan-hartman
+cr-0070,rivers-risin-edgar-winter-group,dan-hartman,performer,lead vocals,,src-wp-edgar-winter
+cr-0071,rock-candy-montrose,sammy-hagar,songwriter,,,src-wp-rock-candy
+cr-0072,rock-candy-montrose,ronnie-montrose,songwriter,,,src-wp-rock-candy
+cr-0073,rock-candy-montrose,bill-church,songwriter,,,src-wp-rock-candy
+cr-0074,rock-candy-montrose,denny-carmassi,songwriter,,,src-wp-rock-candy
+cr-0075,rock-candy-montrose,denny-carmassi,performer,drum intro,,src-wp-rock-candy
+cr-0076,bad-motor-scooter-montrose,sammy-hagar,songwriter,,,src-wp-bad-motor-scooter
+cr-0077,bad-motor-scooter-montrose,ronnie-montrose,performer,slide-guitar motorcycle intro,,src-wp-bad-motor-scooter
+cr-0078,space-station-5-montrose,sammy-hagar,songwriter,,,src-wp-montrose-album
+cr-0079,space-station-5-montrose,ronnie-montrose,songwriter,,,src-wp-montrose-album
+cr-0080,money-pink-floyd,alan-parsons,engineer,Engineer on The Dark Side of the Moon,,src-wp-money; src-wp-dsotm
+cr-0081,money-pink-floyd,roger-waters,songwriter,,,src-wp-money
+cr-0082,time-pink-floyd,alan-parsons,engineer,Engineer; the opening clock sounds came from his earlier quadraphonic test recordings,,src-wp-time; src-wp-dsotm
+cr-0083,time-pink-floyd,roger-waters,songwriter,Lyrics; music credited to the band,,src-wp-time
+cr-0084,wish-you-were-here-pink-floyd,david-gilmour,songwriter,,,src-wp-wywh-song
+cr-0085,wish-you-were-here-pink-floyd,roger-waters,songwriter,,,src-wp-wywh-song
+cr-0086,comfortably-numb-pink-floyd,david-gilmour,songwriter,,,src-wp-comfortably-numb
+cr-0087,comfortably-numb-pink-floyd,roger-waters,songwriter,,,src-wp-comfortably-numb
+cr-0088,eye-in-the-sky-alan-parsons-project,alan-parsons,songwriter,Also producer,,src-wp-eye-in-the-sky
+cr-0089,eye-in-the-sky-alan-parsons-project,eric-woolfson,songwriter,Also producer,,src-wp-eye-in-the-sky
+cr-0090,eye-in-the-sky-alan-parsons-project,eric-woolfson,performer,Lead vocals,,src-wp-eye-in-the-sky
+cr-0091,i-wouldnt-want-to-be-like-you-alan-parsons-project,alan-parsons,songwriter,,,src-wp-iwwtbly
+cr-0092,i-wouldnt-want-to-be-like-you-alan-parsons-project,eric-woolfson,songwriter,,,src-wp-iwwtbly
+cr-0093,hurricane-bob-dylan,bob-dylan,songwriter,Co-written with Jacques Levy,,src-wp-hurricane
+cr-0094,like-a-rolling-stone-bob-dylan,bob-dylan,songwriter,,,src-wp-lars
+cr-0095,american-girl-tom-petty-and-the-heartbreakers,tom-petty,songwriter,,,src-wp-american-girl
+cr-0096,refugee-tom-petty-and-the-heartbreakers,tom-petty,songwriter,,,src-wp-refugee
+cr-0097,refugee-tom-petty-and-the-heartbreakers,mike-campbell,songwriter,,,src-wp-refugee; src-wp-mike-campbell

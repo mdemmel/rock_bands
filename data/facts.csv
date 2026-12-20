@@ -1,1 +1,59 @@
 fact_id,artist_id,text,certainty,source_ids
+fact-0001,byrds,"Roger McGuinn was the only Byrd to play on the hit recording of ""Mr. Tambourine Man""; producer Terry Melcher used the Wrecking Crew session players for the rest of the backing track.",,src-wp-mr-tambourine-man
+fact-0002,byrds,"Many US radio stations banned ""Eight Miles High"" after a trade newsletter claimed its lyrics referred to drugs.",,src-wp-eight-miles-high; src-wp-byrds
+fact-0003,byrds,"""Eight Miles High"" drew on the sitar music of Ravi Shankar and the saxophone playing of John Coltrane.",,src-wp-eight-miles-high
+fact-0004,byrds,The Byrds were inducted into the Rock and Roll Hall of Fame in 1991.,,src-wp-byrds
+fact-0005,crosby-stills-nash-young,"Each of the original trio came from a well-known band: Crosby from the Byrds, Stills from Buffalo Springfield and Nash from the Hollies.",,src-wp-csny
+fact-0006,crosby-stills-nash-young,"Neil Young wrote ""Ohio"" in response to the killing of four students at Kent State University in May 1970.",,src-wp-ohio; src-wp-csny
+fact-0007,crosby-stills-nash-young,"On the night Crosby, Stills & Nash entered the Rock and Roll Hall of Fame in 1997, Stephen Stills became the first person inducted twice on the same night.",,src-wp-stephen-stills; src-wp-csny
+fact-0008,crosby-stills-nash-young,CSNY was the first band whose members had all been inducted into the Rock and Roll Hall of Fame twice.,,src-wp-csny
+fact-0009,joni-mitchell,"Joni Mitchell wrote ""Woodstock"" without attending the festival: her manager thought a booking on The Dick Cavett Show was more important, and Graham Nash described the event to her.",,src-wp-woodstock-song
+fact-0010,joni-mitchell,"She wrote ""Big Yellow Taxi"" on her first trip to Hawaii after looking out of her hotel window at a huge parking lot.",,src-wp-big-yellow-taxi
+fact-0011,joni-mitchell,She caught polio at age nine and spent weeks in hospital.,,src-wp-joni-mitchell
+fact-0012,joni-mitchell,"""Help Me"" (1974) was her only US Top 10 single.",,src-wp-joni-mitchell; src-wp-help-me
+fact-0013,eagles,"Their Greatest Hits (1971–1975) became the best-selling album in United States history, with about 40 million copies sold there.",,src-wp-eagles
+fact-0014,eagles,"Bernie Leadon's instrumental ""Journey of the Sorcerer"" was later used as the theme for the BBC's Hitchhiker's Guide to the Galaxy radio and TV series.",,src-wp-eagles
+fact-0015,eagles,"Before naming themselves, the four founders played their first show in Aspen in October 1971 as Teen King and the Emergencies.",,src-wp-eagles
+fact-0016,eagles,Timothy B. Schmit replaced Randy Meisner twice: first in Poco and later in the Eagles.,,src-wp-schmit; src-wp-eagles
+fact-0017,linda-ronstadt,"""You're No Good"" was Ronstadt's only single to reach number one on the Billboard Hot 100.",,src-wp-ronstadt
+fact-0018,linda-ronstadt,"Her first hit, the Stone Poneys' ""Different Drum"", was written by Michael Nesmith before he joined the Monkees.",,src-wp-ronstadt
+fact-0019,linda-ronstadt,"Ronstadt first played ""You're No Good"" live as a set closer while opening for Neil Young in 1973, at the suggestion of bandmate Kenny Edwards.",,src-wp-youre-no-good
+fact-0020,linda-ronstadt,"Paul Simon's ""Under African Skies"", on which she sings, includes a verse about a child from Tucson, Arizona, as a tribute to her.",,src-wp-ronstadt
+fact-0021,lynyrd-skynyrd,"The band's name mocks Leonard Skinner, a gym teacher at Robert E. Lee High School who enforced the rule against long hair on boys.",,src-wp-skynyrd
+fact-0022,lynyrd-skynyrd,"On October 20, 1977, their chartered Convair CV-240 ran out of fuel and crashed near Gillsburg, Mississippi, killing Ronnie Van Zant, Steve Gaines, Cassie Gaines and three others, three days after Street Survivors was released.",,src-wp-crash; src-wp-skynyrd
+fact-0023,lynyrd-skynyrd,"Neil Young, whose songs ""Sweet Home Alabama"" answered, wrote ""Powderfinger"" for the band, though they never recorded it.",,src-wp-skynyrd
+fact-0024,lynyrd-skynyrd,"Guitarist Ed King joined from the psychedelic band Strawberry Alarm Clock, whose ""Incense and Peppermints"" had been a number-one hit.",,src-wp-ed-king; src-wp-skynyrd
+fact-0025,santana,"Santana played a 45-minute afternoon set at Woodstock on August 16, 1969, for a fee of $2,500, and the performance made them internationally famous.",,src-wp-santana
+fact-0026,santana,"Carlos Santana refused to audition for Atlantic Records because he wanted to be on Columbia, the label of Miles Davis and Bob Dylan.",,src-wp-santana
+fact-0027,santana,"""Smooth"" was the last Billboard Hot 100 number one of the 1990s and the first of the 2000s, and it was Carlos Santana's first chart-topper, thirty years after his first Hot 100 entry.",,src-wp-smooth
+fact-0028,santana,"The classic lineup reunited (without David Brown and José Areas) for the album Santana IV in 2016, the first time in 45 years that those players had recorded together.",,src-wp-santana
+fact-0029,journey,"Journey began as the Golden Gate Rhythm Section, a planned backing band for Bay Area artists, and a roadie, John Villanueva, came up with the name Journey.",,src-wp-journey
+fact-0030,journey,"""Wheel in the Sky"" grew out of a poem called ""Wheels in My Mind"" written by Diane Valory, the wife of bassist Ross Valory.",,src-wp-wheel-in-the-sky
+fact-0031,journey,"To produce Infinity, Steve Perry's first album with the band, manager Herbie Herbert hired Roy Thomas Baker, who had produced Queen.",,src-wp-journey
+fact-0032,journey,"Gregg Rolie is in the Rock and Roll Hall of Fame twice, as a member of Santana (1998) and of Journey (2017).",,src-wp-gregg-rolie
+fact-0033,edgar-winter-group,"The main riff of ""Frankenstein"" dates back to Edgar Winter's late-1960s jams with his brother Johnny, and the track was originally known simply as ""The Instrumental"".",,src-wp-they-only-come-out
+fact-0034,edgar-winter-group,"Ronnie Montrose played two guitar solos at the same time on ""Free Ride"" to get an Eric Clapton-style sound.",,src-wp-they-only-come-out
+fact-0035,edgar-winter-group,Edgar Winter invented the keyboard body strap so he could move around the stage while playing keyboards.,,src-wp-edgar-winter
+fact-0036,edgar-winter-group,They Only Come Out at Night reached No. 3 on the Billboard album chart and stayed on the chart for 80 weeks.,,src-wp-edgar-winter; src-wp-they-only-come-out
+fact-0037,montrose,"The ""Rock Candy"" drum intro came from Denny Carmassi trying out alternatives to John Bonham's intro to Led Zeppelin's ""When the Levee Breaks"".",,src-wp-rock-candy
+fact-0038,montrose,"The revving-motorcycle sound that opens ""Bad Motor Scooter"" was improvised by Ronnie Montrose with a slide and a fuzz box in open D tuning.",,src-wp-bad-motor-scooter
+fact-0039,montrose,The 1973 debut album peaked at only No. 133 but kept selling for decades and reached platinum status in 1986.,,src-wp-montrose
+fact-0040,montrose,"Eddie Van Halen told Sammy Hagar that Montrose was his favourite band, and Van Halen later used the same producer, Ted Templeman.",,src-wp-sammy-hagar; src-wp-ronnie-montrose
+fact-0041,pink-floyd,"The band's name combines the first names of two Piedmont blues musicians in Syd Barrett's record collection, Pink Anderson and Floyd Council.",,src-wp-pink-floyd
+fact-0042,pink-floyd,"The ticking and chiming clocks at the start of ""Time"" were recorded by engineer Alan Parsons in an antique shop as a quadraphonic test, before the album was planned.",,src-wp-time
+fact-0043,pink-floyd,"Profits from The Dark Side of the Moon helped fund the film Monty Python and the Holy Grail, as the band were fans of the comedy troupe.",,src-wp-dsotm
+fact-0044,pink-floyd,Pink Floyd have sold more than 250 million records and were inducted into the Rock and Roll Hall of Fame in 1996.,,src-wp-pink-floyd
+fact-0045,alan-parsons-project,Alan Parsons and Eric Woolfson first met in the canteen at Abbey Road Studios in the summer of 1974.,,src-wp-app
+fact-0046,alan-parsons-project,"Before the Project, Alan Parsons had worked on the Beatles' Abbey Road and Let It Be and engineered Pink Floyd's The Dark Side of the Moon.",,src-wp-app; src-wp-alan-parsons
+fact-0047,alan-parsons-project,"Despite their success abroad, the Project never had a UK Top 40 single.",,src-wp-app
+fact-0048,alan-parsons-project,"In 1979 the duo recorded an instrumental album, The Sicilian Defence, named after a chess opening, mainly as leverage in contract talks with Arista, which declined to release it.",reported,src-wp-app
+fact-0049,bob-dylan,Dylan was awarded the 2016 Nobel Prize in Literature.,,src-wp-bob-dylan
+fact-0050,bob-dylan,"Rolling Stone ranked ""Like a Rolling Stone"" first on its 500 Greatest Songs of All Time lists in 2004 and 2010.",,src-wp-lars
+fact-0051,bob-dylan,"""Hurricane"" protested the imprisonment of boxer Rubin ""Hurricane"" Carter, whose murder conviction was later overturned.",,src-wp-hurricane
+fact-0052,bob-dylan,"The Traveling Wilburys recorded their first song, ""Handle with Care"", in Dylan's garage studio in Malibu, naming it after a label on a box there.",,src-wp-wilburys
+fact-0053,tom-petty-and-the-heartbreakers,"The band found success in Britain before America; ""Breakdown"" only became a US Top 40 hit in 1978.",,src-wp-tphb
+fact-0054,tom-petty-and-the-heartbreakers,"Petty publicly fought MCA's plan to raise the list price of Hard Promises (1981) to $9.98, and the label backed down.",,src-wp-tphb
+fact-0055,tom-petty-and-the-heartbreakers,"""American Girl"" sounded so much like the Byrds that Roger McGuinn reportedly asked when he had written it, and he recorded his own version in 1977.",reported,src-wp-american-girl
+fact-0056,tom-petty-and-the-heartbreakers,"The band was inducted into the Rock and Roll Hall of Fame in 2002, its first year of eligibility.",,src-wp-tphb
+fact-0057,traveling-wilburys,"The name came from a studio joke by Harrison about burying recording errors in the mix: ""we'll bury 'em"".",,src-wp-wilburys
+fact-0058,mudcrutch,"The reunited Mudcrutch's 2008 debut album reached number 8 on the Billboard 200, more than three decades after the band first formed.",,src-wp-mudcrutch

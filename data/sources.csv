@@ -1,1 +1,168 @@
 source_id,title,publisher,url,source_type,accessed_date
+src-wp-byrds,The Byrds,Wikipedia,https://en.wikipedia.org/wiki/The_Byrds,website,2026-12-20
+src-wp-roger-mcguinn,Roger McGuinn,Wikipedia,https://en.wikipedia.org/wiki/Roger_McGuinn,website,2026-12-20
+src-wd-byrds,The Byrds (Q211526),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q211526.json,website,2026-12-20
+src-wp-csny,"Crosby, Stills, Nash & Young",Wikipedia,"https://en.wikipedia.org/wiki/Crosby,_Stills,_Nash_%26_Young",website,2026-12-20
+src-wp-deja-vu,"Déjà Vu (Crosby, Stills, Nash & Young album)",Wikipedia,"https://en.wikipedia.org/wiki/D%C3%A9j%C3%A0_Vu_(Crosby,_Stills,_Nash_%26_Young_album)",website,2026-12-20
+src-wd-csny,"Crosby, Stills, Nash & Young (Q10461933)",Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q10461933.json,website,2026-12-20
+src-wp-joni-mitchell,Joni Mitchell,Wikipedia,https://en.wikipedia.org/wiki/Joni_Mitchell,website,2026-12-20
+src-wp-song-to-a-seagull,Song to a Seagull,Wikipedia,https://en.wikipedia.org/wiki/Song_to_a_Seagull,website,2026-12-20
+src-wp-both-sides-now,"Both Sides, Now",Wikipedia,"https://en.wikipedia.org/wiki/Both_Sides,_Now",website,2026-12-20
+src-wp-woodstock-song,Woodstock (song),Wikipedia,https://en.wikipedia.org/wiki/Woodstock_(song),website,2026-12-20
+src-wd-joni-mitchell,Joni Mitchell (Q205721),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q205721.json,website,2026-12-20
+src-wp-buffalo-springfield,Buffalo Springfield,Wikipedia,https://en.wikipedia.org/wiki/Buffalo_Springfield,website,2026-12-20
+src-wd-buffalo-springfield,Buffalo Springfield (Q48992),Wikidata,https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/Buffalo_Springfield,website,2026-12-20
+src-wp-hollies,The Hollies,Wikipedia,https://en.wikipedia.org/wiki/The_Hollies,website,2026-12-20
+src-wp-graham-nash,Graham Nash,Wikipedia,https://en.wikipedia.org/wiki/Graham_Nash,website,2026-12-20
+src-wd-hollies,The Hollies (Q282925),Wikidata,https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/The_Hollies,website,2026-12-20
+src-wp-flying-burrito-brothers,The Flying Burrito Brothers,Wikipedia,https://en.wikipedia.org/wiki/The_Flying_Burrito_Brothers,website,2026-12-20
+src-wd-flying-burrito-brothers,The Flying Burrito Brothers (Q200769),Wikidata,https://www.wikidata.org/wiki/Special:ItemByTitle/enwiki/The_Flying_Burrito_Brothers,website,2026-12-20
+src-wp-gene-clark,Gene Clark,Wikipedia,https://en.wikipedia.org/wiki/Gene_Clark,website,2026-12-20
+src-wp-david-crosby,David Crosby,Wikipedia,https://en.wikipedia.org/wiki/David_Crosby,website,2026-12-20
+src-wp-chris-hillman,Chris Hillman,Wikipedia,https://en.wikipedia.org/wiki/Chris_Hillman,website,2026-12-20
+src-wp-michael-clarke,Michael Clarke (musician),Wikipedia,https://en.wikipedia.org/wiki/Michael_Clarke_(musician),website,2026-12-20
+src-wp-gram-parsons,Gram Parsons,Wikipedia,https://en.wikipedia.org/wiki/Gram_Parsons,website,2026-12-20
+src-wp-stephen-stills,Stephen Stills,Wikipedia,https://en.wikipedia.org/wiki/Stephen_Stills,website,2026-12-20
+src-wp-neil-young,Neil Young,Wikipedia,https://en.wikipedia.org/wiki/Neil_Young,website,2026-12-20
+src-wp-bob-dylan,Bob Dylan,Wikipedia,https://en.wikipedia.org/wiki/Bob_Dylan,website,2026-12-20
+src-wp-eight-miles-high,Eight Miles High,Wikipedia,https://en.wikipedia.org/wiki/Eight_Miles_High,website,2026-12-20
+src-wp-mr-tambourine-man,Mr. Tambourine Man,Wikipedia,https://en.wikipedia.org/wiki/Mr._Tambourine_Man,website,2026-12-20
+src-wp-turn-turn-turn,Turn! Turn! Turn!,Wikipedia,https://en.wikipedia.org/wiki/Turn!_Turn!_Turn!,website,2026-12-20
+src-wp-teach-your-children,Teach Your Children,Wikipedia,https://en.wikipedia.org/wiki/Teach_Your_Children,website,2026-12-20
+src-wp-our-house,"Our House (Crosby, Stills, Nash & Young song)",Wikipedia,"https://en.wikipedia.org/wiki/Our_House_(Crosby,_Stills,_Nash_%26_Young_song)",website,2026-12-20
+src-wp-suite-judy-blue-eyes,Suite: Judy Blue Eyes,Wikipedia,https://en.wikipedia.org/wiki/Suite:_Judy_Blue_Eyes,website,2026-12-20
+src-wp-ohio,"Ohio (Crosby, Stills, Nash & Young song)",Wikipedia,"https://en.wikipedia.org/wiki/Ohio_(Crosby,_Stills,_Nash_%26_Young_song)",website,2026-12-20
+src-wp-big-yellow-taxi,Big Yellow Taxi,Wikipedia,https://en.wikipedia.org/wiki/Big_Yellow_Taxi,website,2026-12-20
+src-wp-help-me,Help Me (Joni Mitchell song),Wikipedia,https://en.wikipedia.org/wiki/Help_Me_(Joni_Mitchell_song),website,2026-12-20
+src-wp-eagles,Eagles (band) (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Eagles_(band),website,2026-12-20
+src-wd-eagles,Eagles (Wikidata Q189635),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q189635.json,website,2026-12-20
+src-wp-ronstadt,Linda Ronstadt (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Linda_Ronstadt,website,2026-12-20
+src-wd-ronstadt,Linda Ronstadt (Wikidata Q229375),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q229375.json,website,2026-12-20
+src-wp-skynyrd,Lynyrd Skynyrd (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Lynyrd_Skynyrd,website,2026-12-20
+src-wd-skynyrd,Lynyrd Skynyrd (Wikidata Q158462),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q158462.json,website,2026-12-20
+src-wp-crash,Lynyrd Skynyrd plane crash (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Lynyrd_Skynyrd_plane_crash,website,2026-12-20
+src-wd-fbb,The Flying Burrito Brothers (Wikidata Q200769),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q200769.json,website,2026-12-20
+src-wp-leadon,Bernie Leadon (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Bernie_Leadon,website,2026-12-20
+src-wp-poco,Poco (band) (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Poco_(band),website,2026-12-20
+src-wd-poco,Poco (Wikidata Q548990),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q548990.json,website,2026-12-20
+src-wp-james-gang,James Gang (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/James_Gang,website,2026-12-20
+src-wd-james-gang,James Gang (Wikidata Q1680440),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q1680440.json,website,2026-12-20
+src-wp-dee-dee,Dee Dee Warwick (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Dee_Dee_Warwick,website,2026-12-20
+src-wp-youre-no-good,You're No Good (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/You%27re_No_Good,website,2026-12-20
+src-wd-dee-dee,Dee Dee Warwick (Wikidata Q267597),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q267597.json,website,2026-12-20
+src-wp-frey,Glenn Frey (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Glenn_Frey,website,2026-12-20
+src-wp-henley,Don Henley (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Don_Henley,website,2026-12-20
+src-wp-meisner,Randy Meisner (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Randy_Meisner,website,2026-12-20
+src-wp-felder,Don Felder (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Don_Felder,website,2026-12-20
+src-wp-walsh,Joe Walsh (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Joe_Walsh,website,2026-12-20
+src-wp-schmit,Timothy B. Schmit (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Timothy_B._Schmit,website,2026-12-20
+src-wp-van-zant,Ronnie Van Zant (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Ronnie_Van_Zant,website,2026-12-20
+src-wp-rossington,Gary Rossington (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Gary_Rossington,website,2026-12-20
+src-wp-collins,Allen Collins (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Allen_Collins,website,2026-12-20
+src-wp-burns,Bob Burns (drummer) (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Bob_Burns_(drummer),website,2026-12-20
+src-wp-wilkeson,Leon Wilkeson (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Leon_Wilkeson,website,2026-12-20
+src-wp-powell,Billy Powell (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Billy_Powell,website,2026-12-20
+src-wp-ed-king,Ed King (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Ed_King,website,2026-12-20
+src-wp-pyle,Artimus Pyle (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Artimus_Pyle,website,2026-12-20
+src-wp-gaines,Steve Gaines (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Steve_Gaines,website,2026-12-20
+src-wp-hotel-california,Hotel California (song) (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Hotel_California_(song),website,2026-12-20
+src-wp-take-it-easy,Take It Easy (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Take_It_Easy,website,2026-12-20
+src-wp-desperado,Desperado (Eagles song) (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Desperado_(Eagles_song),website,2026-12-20
+src-wp-fast-lane,Life in the Fast Lane (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Life_in_the_Fast_Lane,website,2026-12-20
+src-wp-when-will,When Will I Be Loved (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/When_Will_I_Be_Loved,website,2026-12-20
+src-wp-blue-bayou,Blue Bayou (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Blue_Bayou,website,2026-12-20
+src-wp-simple-man,Simple Man (Lynyrd Skynyrd song) (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Simple_Man_(Lynyrd_Skynyrd_song),website,2026-12-20
+src-wp-sweet-home,Sweet Home Alabama (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Sweet_Home_Alabama,website,2026-12-20
+src-wp-free-bird,Free Bird (Wikipedia),Wikipedia,https://en.wikipedia.org/wiki/Free_Bird,website,2026-12-20
+src-wp-santana,Santana (band),Wikipedia,https://en.wikipedia.org/wiki/Santana_(band),website,2026-12-20
+src-wp-carlos-santana,Carlos Santana,Wikipedia,https://en.wikipedia.org/wiki/Carlos_Santana,website,2026-12-20
+src-wd-santana,Santana (Q873384),Wikidata,https://www.wikidata.org/wiki/Q873384,website,2026-12-20
+src-wp-journey,Journey (band),Wikipedia,https://en.wikipedia.org/wiki/Journey_(band),website,2026-12-20
+src-wd-journey,Journey (Q464749),Wikidata,https://www.wikidata.org/wiki/Q464749,website,2026-12-20
+src-wp-edgar-winter,Edgar Winter,Wikipedia,https://en.wikipedia.org/wiki/Edgar_Winter,website,2026-12-20
+src-wp-they-only-come-out,They Only Come Out at Night,Wikipedia,https://en.wikipedia.org/wiki/They_Only_Come_Out_at_Night,website,2026-12-20
+src-wp-shock-treatment,Shock Treatment (Edgar Winter album),Wikipedia,https://en.wikipedia.org/wiki/Shock_Treatment_(Edgar_Winter_album),website,2026-12-20
+src-wd-edgar-winter-group,The Edgar Winter Group (Q115440199),Wikidata,https://www.wikidata.org/wiki/Q115440199,website,2026-12-20
+src-wp-montrose,Montrose (band),Wikipedia,https://en.wikipedia.org/wiki/Montrose_(band),website,2026-12-20
+src-wp-ronnie-montrose,Ronnie Montrose,Wikipedia,https://en.wikipedia.org/wiki/Ronnie_Montrose,website,2026-12-20
+src-wd-montrose,Montrose (Q1934859),Wikidata,https://www.wikidata.org/wiki/Q1934859,website,2026-12-20
+src-wp-gregg-rolie,Gregg Rolie,Wikipedia,https://en.wikipedia.org/wiki/Gregg_Rolie,website,2026-12-20
+src-wp-neal-schon,Neal Schon,Wikipedia,https://en.wikipedia.org/wiki/Neal_Schon,website,2026-12-20
+src-wp-michael-carabello,Michael Carabello,Wikipedia,https://en.wikipedia.org/wiki/Michael_Carabello,website,2026-12-20
+src-wp-david-brown,David Brown (American musician),Wikipedia,https://en.wikipedia.org/wiki/David_Brown_(American_musician),website,2026-12-20
+src-wp-michael-shrieve,Michael Shrieve,Wikipedia,https://en.wikipedia.org/wiki/Michael_Shrieve,website,2026-12-20
+src-wp-jose-areas,José Areas,Wikipedia,https://en.wikipedia.org/wiki/Jos%C3%A9_Areas,website,2026-12-20
+src-wp-rob-thomas,Rob Thomas (musician),Wikipedia,https://en.wikipedia.org/wiki/Rob_Thomas_(musician),website,2026-12-20
+src-wp-peter-green,Peter Green (musician),Wikipedia,https://en.wikipedia.org/wiki/Peter_Green_(musician),website,2026-12-20
+src-wp-steve-perry,Steve Perry,Wikipedia,https://en.wikipedia.org/wiki/Steve_Perry,website,2026-12-20
+src-wp-ross-valory,Ross Valory,Wikipedia,https://en.wikipedia.org/wiki/Ross_Valory,website,2026-12-20
+src-wp-george-tickner,George Tickner,Wikipedia,https://en.wikipedia.org/wiki/George_Tickner,website,2026-12-20
+src-wp-aynsley-dunbar,Aynsley Dunbar,Wikipedia,https://en.wikipedia.org/wiki/Aynsley_Dunbar,website,2026-12-20
+src-wp-steve-smith,Steve Smith (drummer),Wikipedia,https://en.wikipedia.org/wiki/Steve_Smith_(drummer),website,2026-12-20
+src-wp-jonathan-cain,Jonathan Cain,Wikipedia,https://en.wikipedia.org/wiki/Jonathan_Cain,website,2026-12-20
+src-wp-dan-hartman,Dan Hartman,Wikipedia,https://en.wikipedia.org/wiki/Dan_Hartman,website,2026-12-20
+src-wp-chuck-ruff,Chuck Ruff (musician),Wikipedia,https://en.wikipedia.org/wiki/Chuck_Ruff_(musician),website,2026-12-20
+src-wp-rick-derringer,Rick Derringer,Wikipedia,https://en.wikipedia.org/wiki/Rick_Derringer,website,2026-12-20
+src-wp-johnny-winter,Johnny Winter,Wikipedia,https://en.wikipedia.org/wiki/Johnny_Winter,website,2026-12-20
+src-wp-sammy-hagar,Sammy Hagar,Wikipedia,https://en.wikipedia.org/wiki/Sammy_Hagar,website,2026-12-20
+src-wp-denny-carmassi,Denny Carmassi,Wikipedia,https://en.wikipedia.org/wiki/Denny_Carmassi,website,2026-12-20
+src-wp-smooth,Smooth (song),Wikipedia,https://en.wikipedia.org/wiki/Smooth_(song),website,2026-12-20
+src-wp-black-magic-woman,Black Magic Woman,Wikipedia,https://en.wikipedia.org/wiki/Black_Magic_Woman,website,2026-12-20
+src-wp-abraxas,Abraxas (album),Wikipedia,https://en.wikipedia.org/wiki/Abraxas_(album),website,2026-12-20
+src-wp-samba-pa-ti,Samba Pa Ti,Wikipedia,https://en.wikipedia.org/wiki/Samba_Pa_Ti,website,2026-12-20
+src-wp-soul-sacrifice,Soul Sacrifice (song),Wikipedia,https://en.wikipedia.org/wiki/Soul_Sacrifice_(song),website,2026-12-20
+src-wp-wheel-in-the-sky,Wheel in the Sky,Wikipedia,https://en.wikipedia.org/wiki/Wheel_in_the_Sky,website,2026-12-20
+src-wp-dont-stop-believin,Don't Stop Believin',Wikipedia,https://en.wikipedia.org/wiki/Don%27t_Stop_Believin%27,website,2026-12-20
+src-wp-any-way-you-want-it,Any Way You Want It,Wikipedia,https://en.wikipedia.org/wiki/Any_Way_You_Want_It,website,2026-12-20
+src-wp-lights,Lights (Journey song),Wikipedia,https://en.wikipedia.org/wiki/Lights_(Journey_song),website,2026-12-20
+src-wp-free-ride,Free Ride (song),Wikipedia,https://en.wikipedia.org/wiki/Free_Ride_(song),website,2026-12-20
+src-wp-frankenstein,Frankenstein (instrumental),Wikipedia,https://en.wikipedia.org/wiki/Frankenstein_(instrumental),website,2026-12-20
+src-wp-rock-candy,Rock Candy (song),Wikipedia,https://en.wikipedia.org/wiki/Rock_Candy_(song),website,2026-12-20
+src-wp-montrose-album,Montrose (album),Wikipedia,https://en.wikipedia.org/wiki/Montrose_(album),website,2026-12-20
+src-wp-bad-motor-scooter,Bad Motor Scooter,Wikipedia,https://en.wikipedia.org/wiki/Bad_Motor_Scooter,website,2026-12-20
+src-wp-hsas,Hagar Schon Aaronson Shrieve,Wikipedia,https://en.wikipedia.org/wiki/Hagar_Schon_Aaronson_Shrieve,website,2026-12-20
+src-wp-pink-floyd,Pink Floyd,Wikipedia,https://en.wikipedia.org/wiki/Pink_Floyd,website,2026-12-20
+src-wd-q2306,Wikidata entity Q2306 (Pink Floyd),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q2306.json,website,2026-12-20
+src-wp-app,The Alan Parsons Project,Wikipedia,https://en.wikipedia.org/wiki/The_Alan_Parsons_Project,website,2026-12-20
+src-wd-q533478,Wikidata entity Q533478 (The Alan Parsons Project),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q533478.json,website,2026-12-20
+src-wd-q392,Wikidata entity Q392 (Bob Dylan),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q392.json,website,2026-12-20
+src-wp-tphb,Tom Petty and the Heartbreakers,Wikipedia,https://en.wikipedia.org/wiki/Tom_Petty_and_the_Heartbreakers,website,2026-12-20
+src-wp-mudcrutch,Mudcrutch,Wikipedia,https://en.wikipedia.org/wiki/Mudcrutch,website,2026-12-20
+src-wp-american-girl,American Girl (Tom Petty and the Heartbreakers song),Wikipedia,https://en.wikipedia.org/wiki/American_Girl_(Tom_Petty_and_the_Heartbreakers_song),website,2026-12-20
+src-wp-true-confessions,True Confessions Tour,Wikipedia,https://en.wikipedia.org/wiki/True_Confessions_Tour,website,2026-12-20
+src-wd-q2117272,Wikidata entity Q2117272 (Tom Petty and the Heartbreakers),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q2117272.json,website,2026-12-20
+src-wp-wilburys,Traveling Wilburys,Wikipedia,https://en.wikipedia.org/wiki/Traveling_Wilburys,website,2026-12-20
+src-wd-q332399,Wikidata entity Q332399 (Traveling Wilburys),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q332399.json,website,2026-12-20
+src-wd-q1811198,Wikidata entity Q1811198 (Mudcrutch),Wikidata,https://www.wikidata.org/wiki/Special:EntityData/Q1811198.json,website,2026-12-20
+src-wp-syd-barrett,Syd Barrett,Wikipedia,https://en.wikipedia.org/wiki/Syd_Barrett,website,2026-12-20
+src-wp-roger-waters,Roger Waters,Wikipedia,https://en.wikipedia.org/wiki/Roger_Waters,website,2026-12-20
+src-wp-richard-wright,Richard Wright (musician),Wikipedia,https://en.wikipedia.org/wiki/Richard_Wright_(musician),website,2026-12-20
+src-wp-nick-mason,Nick Mason,Wikipedia,https://en.wikipedia.org/wiki/Nick_Mason,website,2026-12-20
+src-wp-david-gilmour,David Gilmour,Wikipedia,https://en.wikipedia.org/wiki/David_Gilmour,website,2026-12-20
+src-wp-alan-parsons,Alan Parsons,Wikipedia,https://en.wikipedia.org/wiki/Alan_Parsons,website,2026-12-20
+src-wp-eric-woolfson,Eric Woolfson,Wikipedia,https://en.wikipedia.org/wiki/Eric_Woolfson,website,2026-12-20
+src-wp-tom-petty,Tom Petty,Wikipedia,https://en.wikipedia.org/wiki/Tom_Petty,website,2026-12-20
+src-wp-mike-campbell,Mike Campbell (musician),Wikipedia,https://en.wikipedia.org/wiki/Mike_Campbell_(musician),website,2026-12-20
+src-wp-benmont-tench,Benmont Tench,Wikipedia,https://en.wikipedia.org/wiki/Benmont_Tench,website,2026-12-20
+src-wp-ron-blair,Ron Blair,Wikipedia,https://en.wikipedia.org/wiki/Ron_Blair,website,2026-12-20
+src-wp-stan-lynch,Stan Lynch,Wikipedia,https://en.wikipedia.org/wiki/Stan_Lynch,website,2026-12-20
+src-wp-howie-epstein,Howie Epstein,Wikipedia,https://en.wikipedia.org/wiki/Howie_Epstein,website,2026-12-20
+src-wp-george-harrison,George Harrison,Wikipedia,https://en.wikipedia.org/wiki/George_Harrison,website,2026-12-20
+src-wp-jeff-lynne,Jeff Lynne,Wikipedia,https://en.wikipedia.org/wiki/Jeff_Lynne,website,2026-12-20
+src-wp-roy-orbison,Roy Orbison,Wikipedia,https://en.wikipedia.org/wiki/Roy_Orbison,website,2026-12-20
+src-wp-elo,Electric Light Orchestra,Wikipedia,https://en.wikipedia.org/wiki/Electric_Light_Orchestra,website,2026-12-20
+src-wp-wywh-song,Wish You Were Here (Pink Floyd song),Wikipedia,https://en.wikipedia.org/wiki/Wish_You_Were_Here_(Pink_Floyd_song),website,2026-12-20
+src-wp-money,Money (Pink Floyd song),Wikipedia,https://en.wikipedia.org/wiki/Money_(Pink_Floyd_song),website,2026-12-20
+src-wp-time,Time (Pink Floyd song),Wikipedia,https://en.wikipedia.org/wiki/Time_(Pink_Floyd_song),website,2026-12-20
+src-wp-comfortably-numb,Comfortably Numb,Wikipedia,https://en.wikipedia.org/wiki/Comfortably_Numb,website,2026-12-20
+src-wp-eye-in-the-sky,Eye in the Sky (song),Wikipedia,https://en.wikipedia.org/wiki/Eye_in_the_Sky_(song),website,2026-12-20
+src-wp-iwwtbly,I Wouldn't Want to Be Like You,Wikipedia,https://en.wikipedia.org/wiki/I_Wouldn%27t_Want_to_Be_Like_You,website,2026-12-20
+src-wp-games-people-play,Games People Play (The Alan Parsons Project song),Wikipedia,https://en.wikipedia.org/wiki/Games_People_Play_(The_Alan_Parsons_Project_song),website,2026-12-20
+src-wp-hurricane,Hurricane (Bob Dylan song),Wikipedia,https://en.wikipedia.org/wiki/Hurricane_(Bob_Dylan_song),website,2026-12-20
+src-wp-lars,Like a Rolling Stone,Wikipedia,https://en.wikipedia.org/wiki/Like_a_Rolling_Stone,website,2026-12-20
+src-wp-blowin,Blowin' in the Wind,Wikipedia,https://en.wikipedia.org/wiki/Blowin%27_in_the_Wind,website,2026-12-20
+src-wp-tphb-album,Tom Petty and the Heartbreakers (album),Wikipedia,https://en.wikipedia.org/wiki/Tom_Petty_and_the_Heartbreakers_(album),website,2026-12-20
+src-wp-refugee,Refugee (Tom Petty and the Heartbreakers song),Wikipedia,https://en.wikipedia.org/wiki/Refugee_(Tom_Petty_and_the_Heartbreakers_song),website,2026-12-20
+src-wp-damn-the-torpedoes,Damn the Torpedoes (album),Wikipedia,https://en.wikipedia.org/wiki/Damn_the_Torpedoes_(album),website,2026-12-20
+src-wp-dsotm,The Dark Side of the Moon,Wikipedia,https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon,website,2026-12-20
+src-wp-temples-in-flames,Temples in Flames Tour,Wikipedia,https://en.wikipedia.org/wiki/Temples_in_Flames_Tour,website,2026-12-20
