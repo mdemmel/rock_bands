@@ -1,0 +1,2 @@
+event_id,year,month,day,title,description,artist_ids,certainty,source_ids
+ev-0001,1966,7,,Cream forms,,cream; eric-clapton,,src-test

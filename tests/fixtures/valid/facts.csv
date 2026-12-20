@@ -1,0 +1,2 @@
+fact_id,artist_id,text,certainty,source_ids
+fact-0001,cream,A test fact.,,src-test

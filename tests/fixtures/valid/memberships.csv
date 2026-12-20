@@ -1,0 +1,2 @@
+membership_id,person_id,artist_id,role,start_year,end_year,is_founding,notes,certainty,source_ids
+mem-0001,eric-clapton,cream,guitar,1966,1968,TRUE,,,src-test

@@ -1,0 +1,2 @@
+relationship_id,from_kind,from_id,to_kind,to_id,relationship_type,start_year,end_year,description,certainty,source_ids
+rel-0001,person,eric-clapton,artist,cream,collaboration,,,,uncertain,

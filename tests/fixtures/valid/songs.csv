@@ -1,0 +1,3 @@
+song_id,title,version_note,artist_id,year,album,album_on_playlist,release_date_on_playlist,spotify_track_id,isrc,spotify_url,is_essential,original_song_id,notes,source_ids
+white-room-cream,White Room,,cream,1968,Wheels of Fire,,,trk1,,https://open.spotify.com/track/trk1,yes,,,src-test
+crossroads-cream,Crossroads,,cream,1968,Wheels of Fire,,,,,,,,,

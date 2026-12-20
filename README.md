@@ -6,8 +6,8 @@ history, and explore the documented connections between them.
 Built with React, TypeScript and Vite. It is a fully static site with no
 backend, hosted on GitHub Pages.
 
-> **Status:** M0 (scaffold). The pages are placeholders. See the milestone
-> plan for what comes next.
+> **Status:** M1 (data pipeline and first data batch). The pages are still
+> placeholders; the artist explorer comes in M3.
 
 ## Requirements
 
@@ -28,12 +28,20 @@ Other commands:
 | `npm run build` | Type-checks, then builds the production site into `dist/` |
 | `npm run preview` | Serves the built `dist/` at http://localhost:4173/rock_bands/ |
 | `npm run typecheck` | Type-checks only |
+| `npm test` | Runs the unit tests |
+| `npm run data` | Validates `data/*.csv` and writes `src/generated/dataset.json` (also runs before `dev` and `build`) |
+| `npm run data:check` | Validates only, listing every warning |
+| `npm run import:playlist` | Merges `spotify_playlist.csv` into the data (see below) |
 
 ## Project structure
 
 ```
-data/                 (M1) CSV source tables — the single source of truth for content
-public/               static files copied as-is (favicon; artist photos from M1)
+data/                 CSV source tables: the single source of truth for content
+public/images/        artist and people photos (credited in data/images.csv)
+scripts/              data validation, JSON build and playlist import
+src/data/schema.ts    the table definitions (columns, types, links between tables)
+src/generated/        dataset.json built from data/ (not committed)
+tests/                unit tests and small fixture datasets
 src/
   main.tsx            entry point: fonts, global CSS, mounts <App>
   App.tsx             route table (HashRouter)
@@ -49,9 +57,64 @@ on GitHub Pages without server configuration.
 
 ## Editing the data
 
-_Coming in M1._ Content will live in CSV files under `data/`, which can be
-edited in Excel, Numbers or Google Sheets. A validation step will check them
-before every build.
+All content lives in CSV files in `data/`. Open them in Excel, Numbers or
+Google Sheets, edit, and save as CSV (UTF-8). Then run `npm run data`: it
+checks everything and tells you the file, row and column of any problem.
+Errors stop the build; warnings (such as "no photo yet") do not.
+
+| File | One row per |
+|---|---|
+| `artists.csv` | band or solo act |
+| `people.csv` | musician (a solo artist is both a person and an artist, linked by `solo_artist_id`) |
+| `memberships.csv` | person in a band, with years and role |
+| `songs.csv` | recording (`original_song_id` marks a cover) |
+| `credits.csv` | person credited on a song: songwriter, performer, guest_performer, producer, engineer |
+| `relationships.csv` | documented link: influence, toured_with, answer_song, family, married, collaboration… |
+| `facts.csv` | interesting fact about an artist |
+| `sources.csv` | book, article or web page that backs up a claim |
+| `images.csv` | photo, with its creator and license |
+| `categories.csv` | musical category and its color |
+| `playlists.csv`, `playlist_tracks.csv` | playlists and their songs |
+| `timeline_events.csv` | dated event for the timeline |
+
+Rules the checker enforces:
+
+- **Ids** are lowercase with hyphens (`eric-clapton`, `cream`) and must never
+  change once created, because other files point to them.
+- **Empty cell = unknown.** Never fill a gap with a guess.
+- **Every membership, credit, relationship, fact and timeline event needs a
+  source** in `source_ids` (several ids separated by `;`), unless its
+  `certainty` column says `uncertain`. Certainty is `confirmed` (blank also
+  means confirmed), `reported` or `uncertain`.
+- Years are four digits; dates are `YYYY-MM-DD`; true/false columns accept
+  `true`/`false` or `yes`/`no`. If a spreadsheet reformats dates, set those
+  columns to text.
+- `profile_status` is `complete`, `partial` or `stub`. Every artist except a
+  stub needs a `category_id`.
+
+### Adding a photo
+
+Put the file in `public/images/artists/` (or `people/`), add a row to
+`images.csv` with the creator, license and source page (photos from
+[Wikimedia Commons](https://commons.wikimedia.org) list all three), and put
+its `image_id` on the artist. Artists without a photo get a lettered tile in
+their category color.
+
+### Updating from the Spotify playlist
+
+Export the playlist to `spotify_playlist.csv` (same columns as the current
+file) and run `npm run import:playlist`. It is safe to run any number of times:
+
+- New tracks become draft rows in `songs.csv` and new artists become stub rows
+  in `artists.csv`. Existing rows are never changed, so your edits are kept.
+- The original release `year` and `album` are left blank: the export's dates
+  often belong to a compilation or remaster, so they are stored separately
+  (`album_on_playlist`, `release_date_on_playlist`) and the real ones need a source.
+- Tracks taken off the playlist are marked `removed` in `playlist_tracks.csv`,
+  not deleted.
+- When a track lists several artists ("Santana,Rob Thomas"), the first is the
+  performer and the others are listed for you to turn into credits. Band names
+  that contain commas are listed in `scripts/import-config.ts`.
 
 ## Deploying
 
