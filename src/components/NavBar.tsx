@@ -46,10 +46,6 @@ export function NavBar() {
 
           <div className="navbar__tools">
             <GlobalSearch />
-            {/* Placeholder: random artist discovery arrives in M6. */}
-            <button type="button" className="navbar__random" disabled title="Random artist arrives in a later milestone">
-              Random artist
-            </button>
           </div>
         </div>
       </div>

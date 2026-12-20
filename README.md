@@ -7,7 +7,7 @@ Built with React, TypeScript and Vite. It is a fully static site with no
 backend, hosted on GitHub Pages.
 
 > **Status:** M7. The Artist Explorer, Network Explorer and Timeline work;
-> the playlists and quiz pages are still placeholders.
+> the playlists page is still a placeholder.
 
 
 ## Sharing a network view
