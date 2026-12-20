@@ -31,7 +31,7 @@ export interface EdgeData {
 const UNCATEGORIZED = '#B8B0A0';
 
 export function edgeWidth(weight: number): number {
-  return Math.min(1.6 + Math.log2(weight) * 1.4, 6);
+  return Math.min(2.4 + Math.log2(weight) * 1.4, 7);
 }
 
 export function toElements(index: DataIndex, imageBase = '/'): ElementDefinition[] {

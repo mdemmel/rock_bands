@@ -71,7 +71,7 @@ export function networkStyle(): StylesheetJson {
         width: 'data(width)',
         'curve-style': 'bezier',
         'control-point-step-size': 14,
-        opacity: 0.72,
+        opacity: 0.9,
         'line-cap': 'round',
         'target-arrow-shape': 'none',
         'arrow-scale': 0.85,
@@ -97,7 +97,7 @@ export function networkStyle(): StylesheetJson {
       selector: 'edge.selected',
       style: { opacity: 1, 'z-index': 30, 'underlay-color': NAV, 'underlay-opacity': 0.15, 'underlay-padding': 4 },
     },
-    { selector: '.faded', style: { opacity: 0.12 } },
+    { selector: '.faded', style: { opacity: 0.1 } },
     { selector: 'node.faded', style: { 'text-opacity': 0.35 } },
     { selector: '.hidden', style: { display: 'none' } },
   ];

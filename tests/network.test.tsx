@@ -19,6 +19,13 @@ describe('link types', () => {
     expect(new Set(LINK_TYPE_IDS).size).toBe(LINK_TYPE_IDS.length);
   });
 
+  it('describes every type, and gives every directed type a verb', () => {
+    for (const type of LINK_TYPE_IDS) {
+      expect(LINK_TYPES[type].description.length).toBeGreaterThan(10);
+      if (LINK_TYPES[type].directed) expect(LINK_TYPES[type].verb).toBeTruthy();
+    }
+  });
+
   it('has a drawing style for every type', () => {
     for (const type of LINK_TYPE_IDS) expect(LINK_STYLES[type]).toBeDefined();
   });
@@ -55,9 +62,9 @@ describe('toElements', () => {
   });
 
   it('widens edges gently with evidence, up to a limit', () => {
-    expect(edgeWidth(1)).toBeCloseTo(1.6);
+    expect(edgeWidth(1)).toBeCloseTo(2.4);
     expect(edgeWidth(4)).toBeGreaterThan(edgeWidth(2));
-    expect(edgeWidth(1000)).toBe(6);
+    expect(edgeWidth(1000)).toBe(7);
   });
 });
 
@@ -96,6 +103,7 @@ describe('NetworkPanel', () => {
     const edge = index.dataset.edges.find((e) => e.type === 'shared_member')!;
     renderPanel({ kind: 'edge', id: edge.id });
     expect(screen.getByText('Shared member')).toBeTruthy();
+    expect(screen.getByText('The same musician was a member of both.')).toBeTruthy();
     expect(screen.getByText(/David Crosby: The Byrds \(1964–1967\)/)).toBeTruthy();
     expect(screen.getByText(/^1 piece of evidence · from 1964$/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Source A' }).getAttribute('href')).toBe('https://example.org/a');

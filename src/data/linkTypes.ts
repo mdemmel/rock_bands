@@ -14,23 +14,38 @@ export interface LinkTypeSpec {
   derived: boolean;
   /** How to read a directed edge: "<source> {verb} <target>". */
   verb?: string;
+  /** One short line saying what the connection means. */
+  description: string;
 }
 
 export const DERIVED_LINK_TYPES = {
-  shared_member: { label: 'Shared member', directed: false, derived: true },
+  shared_member: {
+    label: 'Shared member',
+    directed: false,
+    derived: true,
+    description: 'The same musician was a member of both.',
+  },
   recording_credit: {
     label: 'Recording credit',
     directed: true,
     derived: true,
     verb: 'has a member credited on a recording by',
+    description: 'A member of one played on, produced or engineered a recording by the other.',
   },
   songwriting: {
     label: 'Songwriting',
     directed: true,
     derived: true,
     verb: 'has a member who wrote a song recorded by',
+    description: 'A member of one wrote or co-wrote a song the other recorded.',
   },
-  covered: { label: 'Cover version', directed: true, derived: true, verb: 'covered' },
+  covered: {
+    label: 'Cover version',
+    directed: true,
+    derived: true,
+    verb: 'covered',
+    description: 'One artist recorded a song first recorded by the other.',
+  },
 } as const satisfies Record<string, LinkTypeSpec>;
 
 export type DerivedLinkType = keyof typeof DERIVED_LINK_TYPES;
@@ -44,7 +59,10 @@ export const LINK_TYPES: Record<LinkType, LinkTypeSpec> = {
   ...Object.fromEntries(
     Object.entries(RELATIONSHIP_TYPES)
       .filter(([id]) => !(id in DERIVED_LINK_TYPES))
-      .map(([id, spec]) => [id, { label: spec.label, directed: spec.directed, derived: false }]),
+      .map(([id, spec]) => [
+        id,
+        { label: spec.label, directed: spec.directed, derived: false, description: spec.description, verb: 'verb' in spec ? spec.verb : undefined },
+      ]),
   ),
 } as Record<LinkType, LinkTypeSpec>;
 

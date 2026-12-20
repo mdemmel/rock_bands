@@ -8,6 +8,7 @@ import { LINK_TYPE_IDS, type LinkType } from '../data/linkTypes';
 import { NetworkCanvas, type Selection } from '../components/network/NetworkCanvas';
 import { NetworkControls } from '../components/network/NetworkControls';
 import { NetworkPanel } from '../components/network/NetworkPanel';
+import { INITIALLY_HIDDEN } from '../graph/linkStyles';
 import { linkTypeCounts, toElements } from '../graph/toElements';
 import './NetworkPage.css';
 
@@ -22,8 +23,10 @@ export default function NetworkExplorer() {
   const unconnectedCount = useMemo(() => elements.filter((e) => e.group === 'nodes' && e.data.unconnected).length, [elements]);
   const categoryOrder = useMemo(() => data.categories.map((c) => c.category_id), [data]);
 
-  const [visibleTypes, setVisibleTypes] = useState<Set<LinkType>>(() => new Set(typeCounts.keys()));
-  const [showUnconnected, setShowUnconnected] = useState(false);
+  const [visibleTypes, setVisibleTypes] = useState<Set<LinkType>>(
+    () => new Set([...typeCounts.keys()].filter((t) => !INITIALLY_HIDDEN.includes(t))),
+  );
+  const [showUnconnected, setShowUnconnected] = useState(true);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [rearrangeToken, setRearrangeToken] = useState(0);
   const [fitToken, setFitToken] = useState(0);

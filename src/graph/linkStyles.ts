@@ -1,8 +1,8 @@
 /**
- * How each kind of connection is drawn. Colors are muted so they sit quietly
- * on the ivory background and don't compete with the category colors on the
- * nodes. Personal ties (family, romance, friendship…) are dotted; *uncertain*
- * links are dashed regardless of type (see style.ts).
+ * How each kind of connection is drawn. The colors are deliberately strong
+ * and far apart in hue so that lines can be told apart at a glance; personal
+ * ties (family, romance, friendship, rivalry) are also dotted. Uncertain links
+ * are dashed regardless of type (see style.ts).
  */
 import type { LinkType } from '../data/linkTypes';
 
@@ -12,18 +12,21 @@ export interface LinkStyle {
 }
 
 export const LINK_STYLES: Record<LinkType, LinkStyle> = {
-  shared_member: { color: '#4F5D4A', line: 'solid' },
-  recording_credit: { color: '#9A7440', line: 'solid' },
-  songwriting: { color: '#7A5C8C', line: 'solid' },
-  covered: { color: '#3F6F86', line: 'solid' },
-  collaboration: { color: '#A0674B', line: 'solid' },
-  toured_with: { color: '#5A8A9A', line: 'solid' },
-  opened_for: { color: '#6B8F71', line: 'solid' },
-  influence: { color: '#B08A3E', line: 'solid' },
-  answer_song: { color: '#9B4D4D', line: 'solid' },
-  family: { color: '#6D5A8A', line: 'dotted' },
-  married: { color: '#8B5F7A', line: 'dotted' },
-  romantic: { color: '#B0607A', line: 'dotted' },
-  friendship: { color: '#7D8A5A', line: 'dotted' },
-  rivalry: { color: '#A05A3A', line: 'dotted' },
+  shared_member: { color: '#1E2A1C', line: 'solid' }, // near-black green
+  recording_credit: { color: '#E07B00', line: 'solid' }, // orange
+  songwriting: { color: '#7B2FB0', line: 'solid' }, // violet
+  covered: { color: '#1565C0', line: 'solid' }, // blue
+  collaboration: { color: '#C62828', line: 'solid' }, // red
+  toured_with: { color: '#00897B', line: 'solid' }, // teal
+  opened_for: { color: '#5B9E1F', line: 'solid' }, // leaf green
+  influence: { color: '#C9A000', line: 'solid' }, // mustard
+  answer_song: { color: '#D81B7A', line: 'solid' }, // magenta
+  family: { color: '#795030', line: 'dotted' }, // brown
+  married: { color: '#AD1457', line: 'dotted' }, // crimson
+  romantic: { color: '#EC5F8E', line: 'dotted' }, // pink
+  friendship: { color: '#2E7D32', line: 'dotted' }, // green
+  rivalry: { color: '#616161', line: 'dotted' }, // grey
 };
+
+/** Connection types switched off when the network first opens. */
+export const INITIALLY_HIDDEN: readonly LinkType[] = ['collaboration'];

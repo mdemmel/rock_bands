@@ -44,7 +44,7 @@ export function NetworkControls(props: NetworkControlsProps) {
         <ul className="network-controls__types">
           {types.map((type) => (
             <li key={type}>
-              <label>
+              <label title={LINK_TYPES[type].description}>
                 <input type="checkbox" checked={visibleTypes.has(type)} onChange={(e) => toggle(type, e.target.checked)} />
                 <LineSwatch type={type} />
                 <span className="network-controls__label">{LINK_TYPES[type].label}</span>
@@ -100,7 +100,7 @@ function LineSwatch({ type }: { type: LinkType }) {
         x2={LINK_TYPES[type].directed ? 19 : 25}
         y2="5"
         stroke={style.color}
-        strokeWidth="2.5"
+        strokeWidth="3"
         strokeLinecap="round"
         strokeDasharray={style.line === 'dotted' ? '0.5 4' : undefined}
       />

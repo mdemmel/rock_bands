@@ -114,6 +114,7 @@ function EdgeEvidence({ id, onSelect }: { id: string; onSelect: NetworkPanelProp
         <span className="network-panel__joiner">{edge.directed ? ` ${spec.verb ?? '→'} ` : ' and '}</span>
         {artistButton(target.artist_id, target.name)}
       </h2>
+      <p className="network-panel__description">{spec.description}</p>
       <p className="network-panel__meta">{edgeMeta(edge)}</p>
 
       <h3 className="network-panel__heading">Evidence</h3>
