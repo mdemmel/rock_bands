@@ -46,3 +46,278 @@ rel-0044,person,jeff-lynne,person,george-harrison,collaboration,1987,1987,"Lynne
 rel-0045,person,george-harrison,person,tom-petty,friendship,1987,,"Harrison and Petty became friends in 1987 when the Heartbreakers were touring Europe with Dylan, bonding over 1950s rock and roll.",,src-wp-wilburys
 rel-0046,person,stan-lynch,artist,eagles,collaboration,1994,,"After leaving the Heartbreakers, Stan Lynch helped assemble the Eagles' reunion album Hell Freezes Over with Don Henley and later toured with the Eagles.",,src-wp-stan-lynch
 rel-0047,person,tom-leadon,person,bernie-leadon,family,,,Mudcrutch guitarist Tom Leadon is the brother of Eagles founder Bernie Leadon.,,src-wp-mudcrutch
+rel-0048,person,george-harrison,person,pattie-boyd,married,1966,1977,George Harrison married model Pattie Boyd in 1966; they separated in 1974 and divorced in 1977.,,src-wp-george-harrison; src-wp-boyd
+rel-0049,person,eric-clapton,person,pattie-boyd,married,1979,1989,"Pattie Boyd married Eric Clapton, a friend of George Harrison, in 1979; they divorced in 1989.",,src-wp-boyd; src-wp-clapton
+rel-0050,person,ronnie-wood,person,pattie-boyd,romantic,1973,1973,"Pattie Boyd had an affair with Faces guitarist Ronnie Wood in 1973, while still married to George Harrison.",,src-wp-boyd; src-wp-wood
+rel-0051,person,george-harrison,person,krissy-wood,romantic,1973,1973,George Harrison had a relationship with Ronnie Wood's wife Krissy in 1973.,,src-wp-boyd
+rel-0052,person,ronnie-wood,person,krissy-wood,married,1971,1978,Ronnie Wood was married to former model Krissy Findlay from 1971 to 1978.,,src-wp-wood
+rel-0053,person,george-harrison,person,maureen-starkey,romantic,,,"George Harrison had an affair with Maureen Starkey, Ringo Starr's wife, which Pattie Boyd cited as the final straw in her marriage.",,src-wp-boyd; src-wp-maureen; src-wp-george-harrison
+rel-0054,person,george-harrison,person,olivia-harrison,married,1978,2001,"George Harrison married Olivia Arias, a record-company marketing executive, in 1978; they were together until his death.",,src-wp-george-harrison
+rel-0055,person,ringo-starr,person,maureen-starkey,married,1965,1975,Ringo Starr married Maureen Cox in 1965; they divorced in 1975.,,src-wp-ringo; src-wp-maureen
+rel-0056,person,ringo-starr,person,nancy-lee-andrews,romantic,,,"Ringo Starr had a relationship with American model Nancy Lee Andrews, cited as the grounds for his 1975 divorce.",,src-wp-maureen
+rel-0057,person,ringo-starr,person,barbara-bach,married,1981,,Ringo Starr married actress Barbara Bach in 1981.,,src-wp-ringo; src-wp-bach
+rel-0058,person,paul-mccartney,person,jane-asher,romantic,1963,1968,"Paul McCartney had a five-year relationship with actress Jane Asher, who inspired several of his Beatles songs; their engagement ended in 1968.",,src-wp-asher
+rel-0059,person,paul-mccartney,person,linda-mccartney,married,1969,1998,Paul McCartney married photographer Linda Eastman in 1969; she later played keyboards in Wings and they stayed married until her death in 1998.,,src-wp-mccartney; src-wp-linda
+rel-0060,person,paul-mccartney,person,heather-mills,married,2002,2008,Paul McCartney was married to Heather Mills from 2002 to 2008.,,src-wp-mccartney
+rel-0061,person,paul-mccartney,person,nancy-shevell,married,2011,,Paul McCartney married Nancy Shevell in 2011.,,src-wp-mccartney
+rel-0062,person,john-lennon,person,cynthia-lennon,married,1962,1968,John Lennon was married to Cynthia Powell from 1962 to 1968.,,src-wp-lennon; src-wp-cynthia
+rel-0063,person,john-lennon,person,yoko-ono,married,1969,1980,John Lennon married artist Yoko Ono in March 1969; they remained married until his death in 1980.,,src-wp-lennon; src-wp-yoko
+rel-0064,person,john-lennon,person,may-pang,romantic,1973,1975,"During his separation from Yoko Ono, John Lennon was in a relationship with May Pang.",,src-wp-lennon; src-wp-pang
+rel-0065,person,eric-clapton,person,paula-boyd,romantic,,,Eric Clapton briefly dated Pattie Boyd's sister Paula.,,src-wp-boyd
+rel-0066,person,denny-laine,person,jo-jo-laine,married,,,Denny Laine was briefly married to singer and model Jo Jo Laine while he was a member of Wings.,,src-wp-laine; src-wp-jojo
+rel-0067,person,denny-laine,person,helen-grant,romantic,,,"Denny Laine had a relationship with Helen Grant, daughter of Led Zeppelin manager Peter Grant.",,src-wp-laine
+rel-0068,person,linda-mccartney,person,joseph-see-jr,married,1962,1965,Linda Eastman was married to Joseph Melville See Jr. from 1962 to 1965.,,src-wp-linda
+rel-0069,person,linda-mccartney,person,david-dalton,romantic,1965,,In 1965 Linda Eastman became romantically involved with photographer David Dalton.,,src-wp-linda
+rel-0070,person,joe-walsh,person,marjorie-bach,married,2008,,"Joe Walsh married Marjorie Bach, sister of Barbara Bach, in 2008, making him Ringo Starr's brother-in-law.",,src-wp-walsh
+rel-0071,person,pattie-boyd,person,jenny-boyd,family,,,Pattie Boyd and Jenny Boyd are sisters.,,src-wp-boyd; src-wp-jenny-boyd; src-wp-fleetwood-mac; src-wp-mick-fleetwood
+rel-0072,person,pattie-boyd,person,paula-boyd,family,,,Paula Boyd is Pattie Boyd's youngest sister.,,src-wp-boyd
+rel-0073,person,barbara-bach,person,marjorie-bach,family,,,Barbara Bach and Marjorie Bach are sisters.,,src-wp-walsh
+rel-0074,person,ringo-starr,person,zak-starkey,family,,,"Zak Starkey, later the Who's drummer, is the son of Ringo Starr and Maureen Starkey.",,src-wp-zak
+rel-0075,person,maureen-starkey,person,zak-starkey,family,,,Zak Starkey is the son of Maureen Starkey and Ringo Starr.,,src-wp-zak
+rel-0076,person,jane-asher,person,peter-asher,family,,,Jane Asher is the sister of singer and record producer Peter Asher.,,src-wp-asher
+rel-0077,person,george-harrison,person,eric-clapton,friendship,,,George Harrison and Eric Clapton became close friends in the late 1960s and wrote and recorded music together.,,src-wp-boyd; src-wp-wmggw
+rel-0078,person,ringo-starr,person,keith-moon,friendship,,,The Who's Keith Moon was one of Ringo Starr's closest friends and godfather to his son Zak.,,src-wp-zak
+rel-0079,person,gary-wright,person,george-harrison,collaboration,1970,1970,"Gary Wright played piano, organ and electric piano on George Harrison's All Things Must Pass.",,src-wp-atmp; src-wp-gary-wright
+rel-0080,person,peter-frampton,person,george-harrison,collaboration,1970,1970,Peter Frampton played uncredited acoustic guitar on George Harrison's All Things Must Pass at Harrison's invitation.,,src-wp-atmp; src-wp-peter-frampton
+rel-0081,person,eric-clapton,person,george-harrison,collaboration,1970,1970,"Eric Clapton played guitar on George Harrison's All Things Must Pass, and formed Derek and the Dominos with musicians from the sessions.",,src-wp-atmp
+rel-0082,person,george-harrison,person,ronnie-wood,collaboration,1974,1974,"George Harrison appeared on Ronnie Wood's first solo album, I've Got My Own Album to Do.",,src-wp-wood
+rel-0083,person,alan-parsons,artist,beatles,collaboration,1969,1970,"Alan Parsons worked as an assistant engineer on Abbey Road and Let It Be, and was a tape operator during the Get Back sessions.",,src-wp-abbey; src-wp-lib; src-wp-alan-parsons
+rel-0084,person,joe-walsh,person,ringo-starr,collaboration,1982,,Joe Walsh produced Ringo Starr's 1982 album Old Wave and was in the first All-Starr Band in 1989.,,src-wp-ringo; src-wp-walsh
+rel-0085,person,peter-asher,artist,linda-ronstadt,collaboration,,,"Peter Asher, Jane Asher's brother, became Linda Ronstadt's manager and record producer.",,src-wp-pasher
+rel-0086,person,rod-stewart,person,susannah-boffey,romantic,1963,1964,London art student Susannah Boffey was Rod Stewart's first serious girlfriend.,,src-wp-rod-stewart
+rel-0087,person,rod-stewart,person,jenny-rylance,romantic,1965,1967,Model Jenny Rylance had an on-off relationship with Rod Stewart before marrying Small Faces' Steve Marriott.,,src-wp-rod-stewart; src-wp-steve-marriott
+rel-0088,person,steve-marriott,person,jenny-rylance,married,1968,1973,"Steve Marriott wrote ""Tin Soldier"" to win over Jenny Rylance and married her in 1968.",,src-wp-steve-marriott
+rel-0089,person,rod-stewart,person,dee-harrington,romantic,1971,1975,Dee Harrington was Rod Stewart's partner in the early Faces years.,,src-wp-rod-stewart
+rel-0090,person,rod-stewart,person,britt-ekland,romantic,1975,1977,"Swedish actress Britt Ekland lived with Rod Stewart for more than two years and appears on ""Tonight's the Night"".",,src-wp-rod-stewart; src-wp-britt-ekland
+rel-0091,person,rod-stewart,person,alana-stewart,married,1979,1984,Rod Stewart was married to actress and model Alana Stewart (née Collins) from 1979 to 1984.,,src-wp-rod-stewart; src-wp-alana-stewart
+rel-0092,person,rod-stewart,person,kelly-emberg,romantic,1983,1990,"Model Kelly Emberg was Rod Stewart's partner for seven years; they have a daughter, Ruby.",,src-wp-rod-stewart; src-wp-kelly-emberg
+rel-0093,person,rod-stewart,person,rachel-hunter,married,1990,2006,Rod Stewart married New Zealand model Rachel Hunter in 1990; they separated in 1999 and divorced in 2006.,,src-wp-rod-stewart; src-wp-rachel-hunter
+rel-0094,person,rod-stewart,person,penny-lancaster,married,2007,,Rod Stewart met photographer and model Penny Lancaster in 1999 and married her in 2007.,,src-wp-rod-stewart; src-wp-penny-lancaster
+rel-0095,person,ronnie-wood,person,jo-wood,married,1985,2009,Ronnie Wood married model Jo Karslake in 1985; they divorced in 2009.,,src-wp-wood; src-wp-jo-wood
+rel-0096,person,ronnie-wood,person,katia-ivanova,romantic,2008,,Ronnie Wood left his wife Jo in 2008 for Katia Ivanova.,,src-wp-wood
+rel-0097,person,ronnie-wood,person,sally-humphreys,married,2012,,Ronnie Wood married theatre producer Sally Humphreys in December 2012.,,src-wp-wood
+rel-0098,person,keith-moon,person,kim-mclagan,married,1966,1975,Keith Moon married model Kim Kerrigan in 1966; she left him in 1973 and divorced him in 1975.,,src-wp-keith-moon; src-wp-kim-mclagan
+rel-0099,person,ian-mclagan,person,kim-mclagan,married,1978,2006,"After leaving Keith Moon, Kim Kerrigan began a relationship with Faces keyboardist Ian McLagan and married him in 1978, a month after Moon's death.",,src-wp-ian-mclagan; src-wp-kim-mclagan
+rel-0100,person,keith-moon,person,annette-walter-lax,romantic,1975,1978,Swedish model Annette Walter-Lax was Keith Moon's partner for the last years of his life.,,src-wp-keith-moon
+rel-0101,person,ian-mclagan,person,sandy-sarjeant,married,1968,1972,Ian McLagan was married to Ready Steady Go! dancer Sandy Sarjeant from 1968 to 1972.,,src-wp-ian-mclagan
+rel-0102,person,pete-townshend,person,karen-astley,married,1968,1994,"Pete Townshend married Karen Astley, daughter of composer Edwin Astley, in 1968; they separated in 1994.",,src-wp-pete-townshend
+rel-0103,person,pete-townshend,person,rachel-fuller,married,2016,,"Pete Townshend's long-time partner, musician Rachel Fuller, became his wife in 2016.",,src-wp-pete-townshend
+rel-0104,person,roger-daltrey,person,jacqueline-rickman,married,1964,1968,"Roger Daltrey's first marriage, to Jacqueline Rickman, lasted from 1964 to 1968.",,src-wp-roger-daltrey
+rel-0105,person,roger-daltrey,person,heather-taylor,married,1971,,Roger Daltrey has been married to model Heather Taylor since 1971.,,src-wp-roger-daltrey
+rel-0106,person,john-entwistle,person,alison-wise,married,1967,,John Entwistle married his childhood sweetheart Alison Wise in 1967.,,src-wp-john-entwistle
+rel-0107,person,kenney-jones,person,jan-osborne,married,,,Kenney Jones was previously married to singer Jan Osborne.,,src-wp-kenney-jones
+rel-0108,person,kenney-jones,person,jayne-andrew,married,,,Kenney Jones is married to retired model Jayne Andrew.,,src-wp-kenney-jones
+rel-0109,person,steve-marriott,person,pam-stephens,married,1977,,Steve Marriott married Pam Stephens in 1977.,,src-wp-steve-marriott
+rel-0110,person,pete-townshend,person,ronnie-lane,collaboration,1977,1977,Pete Townshend and ex-Faces bassist Ronnie Lane recorded the duet album Rough Mix.,,src-wp-pete-townshend; src-wp-ronnie-lane
+rel-0111,person,pete-townshend,person,eric-clapton,collaboration,1973,1973,Pete Townshend organised and played Eric Clapton's 1973 Rainbow Concert to help revive Clapton's career.,,src-wp-pete-townshend
+rel-0112,person,keith-moon,artist,jeff-beck-group,collaboration,1968,1968,"Keith Moon drummed on Jeff Beck's ""Beck's Bolero"" and on sessions for the Jeff Beck Group album Truth.",,src-wp-jeff-beck-group; src-wp-who
+rel-0113,person,john-paul-jones,artist,jeff-beck-group,collaboration,1968,1968,"Future Led Zeppelin bassist John Paul Jones played on ""Beck's Bolero"" and on the Truth sessions.",,src-wp-jeff-beck-group
+rel-0114,person,jimmy-page,artist,jeff-beck-group,collaboration,,,"Jimmy Page played rhythm guitar on ""Beck's Bolero"", the B-side of a Jeff Beck single.",,src-wp-jeff-beck-group
+rel-0115,person,jimmy-page,artist,who,collaboration,1964,1964,"Session guitarist Jimmy Page played fuzz guitar on ""Bald Headed Woman"", the B-side of the Who's first single ""I Can't Explain"".",,src-wp-who; src-wp-page
+rel-0116,person,ronnie-wood,person,jon-lord,collaboration,1967,1967,"Before joining Jeff Beck, Ronnie Wood briefly played in Santa Barbara Machine Head with future Deep Purple co-founder Jon Lord.",,src-wp-wood
+rel-0117,person,ian-mclagan,artist,rolling-stones,collaboration,,,"After Faces split, Ian McLagan worked as a sideman for the Rolling Stones, including electric piano on ""Miss You"".",,src-wp-ian-mclagan
+rel-0118,person,ian-mclagan,artist,bob-dylan,collaboration,1984,1984,Ian McLagan played keyboards in Bob Dylan's band on his 1984 European tour with Santana.,,src-wp-ian-mclagan
+rel-0119,person,kenney-jones,artist,who,collaboration,1975,1975,"Before joining the Who, Kenney Jones played with Townshend, Daltrey and Entwistle on the soundtrack of the 1975 film Tommy.",uncertain,src-wp-kenney-jones
+rel-0120,artist,rod-stewart,artist,bob-dylan,covered,1971,1971,"Rod Stewart covered Bob Dylan's ""Tomorrow Is a Long Time"" on Every Picture Tells a Story.",,src-wp-every-picture
+rel-0121,person,steve-marriott,person,terry-elias,romantic,,,"During a separation from Pam Stephens, Marriott had a relationship with Terry Elias, with whom he had a child.",,src-wp-steve-marriott
+rel-0122,person,steve-marriott,person,manon-piercey,romantic,,1985,Marriott lived with his longtime friend Manon Piercey in the mid-1980s; they had a daughter in 1985.,,src-wp-steve-marriott
+rel-0123,person,steve-marriott,person,toni-poulton,married,1989,1991,Marriott married Toni Poulton in July 1989; they were married until his death in 1991.,,src-wp-steve-marriott
+rel-0124,person,peter-frampton,person,mary-lovett,married,1972,1976,"Peter Frampton's first marriage, to Mary Lovett, lasted from 1972 to 1976.",,src-wp-peter-frampton
+rel-0125,person,peter-frampton,person,barbara-gold,married,1983,1993,Frampton was married to Barbara Gold from 1983 to 1993; they had two children.,,src-wp-peter-frampton
+rel-0126,person,peter-frampton,person,tina-elfers,married,1996,,Frampton married Tina Elfers in January 1996 and filed for divorce in 2011.,,src-wp-peter-frampton
+rel-0127,person,rod-price,person,robyn-renzi,married,,1979,Foghat guitarist Rod Price was married to Robyn Renzi in the 1970s; they divorced in 1979.,,src-wp-rod-price
+rel-0128,person,steve-marriott,person,peter-frampton,collaboration,1990,1991,Former Humble Pie partners Marriott and Frampton reunited to write and record together shortly before Marriott's death; two of the songs appeared on Frampton's Shine On collection.,,src-wp-humble-pie; src-wp-peter-frampton
+rel-0129,person,peter-frampton,person,john-entwistle,collaboration,1972,1972,Frampton played on John Entwistle's 1972 solo album Whistle Rymes.,,src-wp-peter-frampton
+rel-0130,person,ringo-starr,person,peter-frampton,collaboration,1972,,Ringo Starr guested on Frampton's solo debut Wind of Change (1972); Frampton later toured in Starr's All-Starr Band.,,src-wp-peter-frampton
+rel-0131,person,mick-jones,person,peter-frampton,collaboration,1972,1972,Future Foreigner founder Mick Jones played guitar on Frampton's debut solo album Wind of Change.,,src-wp-mick-jones
+rel-0132,person,mick-jones,person,gary-wright,collaboration,1971,1974,Mick Jones joined Gary Wright in the band Wonderwheel in 1971 and then in the re-formed Spooky Tooth.,,src-wp-mick-jones; src-wp-gary-wright
+rel-0133,person,peter-frampton,person,david-bowie,friendship,,,Frampton and David Bowie were schoolmates (Frampton's father taught Bowie art); Frampton later played on Bowie's Never Let Me Down and the 1987 Glass Spider Tour.,,src-wp-peter-frampton
+rel-0134,person,roger-daltrey,person,peter-frampton,friendship,2024,2024,"Roger Daltrey, described as a long-time friend, inducted Frampton into the Rock and Roll Hall of Fame in 2024.",,src-wp-peter-frampton
+rel-0135,person,don-felder,person,peter-frampton,collaboration,2013,2013,Don Felder was a guest performer on Frampton's Guitar Circus Tour in 2013.,,src-wp-peter-frampton
+rel-0136,person,rick-derringer,person,peter-frampton,collaboration,2013,2013,Rick Derringer was a guest performer on Frampton's Guitar Circus Tour in 2013.,,src-wp-peter-frampton
+rel-0137,person,roger-mcguinn,person,peter-frampton,collaboration,2013,2013,Roger McGuinn was a guest performer on Frampton's Guitar Circus Tour in 2013.,,src-wp-peter-frampton
+rel-0138,person,peter-frampton,artist,small-faces,collaboration,1968,1968,Frampton guested at several Small Faces shows in October 1968 and joined them on sessions for a Johnny Hallyday album in Paris.,,src-wp-humble-pie
+rel-0139,person,jerry-shirley,person,syd-barrett,collaboration,1970,1970,"Jerry Shirley drummed on both of Syd Barrett's 1970 solo albums, The Madcap Laughs and Barrett.",,src-wp-jerry-shirley
+rel-0140,person,clem-clempson,artist,manfred-manns-earth-band,collaboration,,,Clem Clempson has appeared as a guest musician with Manfred Mann's Earth Band.,,src-wp-clem-clempson
+rel-0141,person,clem-clempson,person,roger-waters,collaboration,,,Clem Clempson has appeared as a guest musician with Roger Waters.,,src-wp-clem-clempson
+rel-0142,person,clem-clempson,person,bob-dylan,collaboration,,,Clem Clempson has appeared as a guest musician with Bob Dylan.,,src-wp-clem-clempson
+rel-0143,person,charlie-huhn,person,gary-moore,collaboration,1981,1982,"Charlie Huhn sang in Gary Moore's band, touring the UK and recording on Dirty Fingers.",,src-wp-charlie-huhn
+rel-0144,artist,gary-wright,artist,peter-frampton,opened_for,1976,1976,"Gary Wright supported Peter Frampton on a European tour in 1976, after sharing a bill with him at the JFK Stadium Bicentennial concert.",,src-wp-gary-wright
+rel-0145,artist,small-faces,artist,led-zeppelin,influence,,,"Led Zeppelin's ""Whole Lotta Love"" closely follows the Small Faces' arrangement of ""You Need Lovin'""; Robert Plant was a fan who attended their early gigs.",,src-wp-steve-marriott
+rel-0146,person,david-coverdale,person,tawny-kitaen,married,1989,1991,"David Coverdale married actress Tawny Kitaen, who had starred in Whitesnake's 1987 videos; they divorced in 1991.",,src-wp-david-coverdale; src-wp-tawny-kitaen; src-wp-is-this-love
+rel-0147,person,robbin-crosby,person,tawny-kitaen,romantic,,1984,Ratt guitarist Robbin Crosby and Tawny Kitaen were a couple for about six years; she appeared on Ratt's early record covers.,,src-wp-robbin-crosby; src-wp-tawny-kitaen
+rel-0148,person,david-coverdale,person,julia-borkowski,married,1974,,David Coverdale married Julia Borkowski in 1974.,,src-wp-david-coverdale
+rel-0149,person,david-coverdale,person,cindy-coverdale,married,1997,,"David Coverdale married his third wife, Cindy, in 1997.",,src-wp-david-coverdale
+rel-0150,person,jon-lord,person,judith-feldman,married,1969,1975,Jon Lord's first marriage was to Judith Feldman.,,src-wp-jon-lord
+rel-0151,person,jon-lord,person,vicky-gibbs,married,,,"Jon Lord's second wife was Vicky Gibbs, twin sister of Ian Paice's wife.",,src-wp-jon-lord
+rel-0152,person,glenn-hughes,person,vicky-gibbs,romantic,,,"Vicky Gibbs, later Jon Lord's wife, was a former girlfriend of his Deep Purple bandmate Glenn Hughes.",,src-wp-jon-lord
+rel-0153,person,ian-paice,person,jacky-paice,married,,,"Ian Paice is married to Jacky, twin sister of Jon Lord's wife Vicky.",,src-wp-ian-paice
+rel-0154,person,vicky-gibbs,person,jacky-paice,family,,,Vicky and Jacky are twin sisters.,,src-wp-ian-paice; src-wp-jon-lord
+rel-0155,person,jon-lord,person,ian-paice,family,,,"The Deep Purple bandmates married twin sisters, making them brothers-in-law.",,src-wp-ian-paice; src-wp-jon-lord
+rel-0156,person,tommy-bolin,person,karen-ulibarri,romantic,,,Karen Ulibarri was Tommy Bolin's long-time girlfriend.,,src-wp-tommy-bolin; src-louder-bolin
+rel-0157,person,glenn-hughes,person,karen-ulibarri,married,,,"After she left Tommy Bolin, Karen Ulibarri became involved with his Deep Purple bandmate Glenn Hughes, and the two married a year later.",,src-louder-bolin
+rel-0158,person,ritchie-blackmore,person,margit-volkmar,married,1964,1969,"Ritchie Blackmore's first marriage, to Margit Volkmar.",,src-wp-ritchie-blackmore
+rel-0159,person,ritchie-blackmore,person,amy-rothman,married,1981,1983,Ritchie Blackmore was married to Amy Rothman from 1981 to 1983.,,src-wp-ritchie-blackmore
+rel-0160,person,ritchie-blackmore,person,tammi-williams,romantic,,,"After his marriage to Amy Rothman ended, Blackmore began a relationship with Tammi Williams.",,src-wp-ritchie-blackmore
+rel-0161,person,ritchie-blackmore,person,candice-night,married,2008,,"Blackmore and Candice Night lived together from 1991, married in 2008, and perform together as Blackmore's Night.",,src-wp-ritchie-blackmore; src-wp-candice-night
+rel-0162,person,phil-lynott,person,caroline-crowther,married,1980,1984,"Phil Lynott married Caroline Crowther, daughter of comedian Leslie Crowther, on 14 February 1980; the marriage broke down in 1984.",,src-wp-phil-lynott
+rel-0163,person,ian-gillan,person,zoe-dean,romantic,1969,1978,Ian Gillan was in a relationship with Zoe Dean through the 1970s.,,src-wp-ian-gillan
+rel-0164,person,gary-moore,person,jo-rendle,romantic,,,"Gary Moore had a daughter, Lily, during a relationship with Jo Rendle.",,src-wp-gary-moore
+rel-0165,person,scott-gorham,person,bob-siebenberg,family,,,"Scott Gorham's sister Vicki married Supertramp drummer Bob Siebenberg, making them brothers-in-law.",,src-wp-scott-gorham
+rel-0166,person,phil-lynott,person,gary-moore,collaboration,,,"Lynott regularly worked with his former bandmate Gary Moore, including on the singles ""Parisienne Walkways"" and ""Out in the Fields"".",,src-wp-phil-lynott
+rel-0167,person,glenn-hughes,person,gary-moore,collaboration,1985,1985,Glenn Hughes sang guest vocals on Gary Moore's album Run for Cover.,,src-wp-gary-moore; src-wp-glenn-hughes
+rel-0168,person,ian-paice,person,gary-moore,collaboration,1982,1984,Ian Paice played drums in Gary Moore's band until the 1984 Deep Purple reunion.,,src-wp-ian-paice; src-wp-gary-moore
+rel-0169,person,gary-moore,person,george-harrison,collaboration,1990,1990,"George Harrison contributed to Gary Moore's 1990 album Still Got the Blues, and Moore guested on the Traveling Wilburys' third album.",,src-wp-gary-moore; src-wp-wilburys-vol3
+rel-0170,person,gary-moore,person,peter-green,friendship,,,Gary Moore called Peter Green his friend and mentor; Green sold him his 1959 Les Paul and Moore recorded the tribute album Blues for Greeny (1995).,,src-wp-gary-moore
+rel-0171,person,snowy-white,artist,pink-floyd,collaboration,1977,1980,Snowy White was Pink Floyd's backing guitarist on tour from 1977 to 1980.,,src-wp-snowy-white
+rel-0172,person,snowy-white,person,peter-green,friendship,,,Snowy White and Peter Green formed a lifelong friendship.,,src-wp-snowy-white
+rel-0173,person,eric-bell,artist,van-morrison,collaboration,1966,1966,"Before Thin Lizzy, Eric Bell played in the last version of Them to include Van Morrison.",,src-wp-eric-bell
+rel-0174,person,ian-paice,person,paul-mccartney,collaboration,1999,1999,"Ian Paice played on Paul McCartney's Run Devil Run, recorded at Abbey Road in 1999.",,src-wp-ian-paice
+rel-0175,person,david-coverdale,person,jimmy-page,collaboration,1990,1993,"Coverdale and Led Zeppelin's Jimmy Page worked together from 1990, releasing the album Coverdale–Page in 1993.",,src-wp-david-coverdale; src-wp-page
+rel-0176,person,cozy-powell,person,jeff-beck,collaboration,1970,1972,"Cozy Powell was the drummer in the Jeff Beck Group, playing on Rough and Ready and Jeff Beck Group.",,src-wp-cozy-powell
+rel-0177,person,cozy-powell,person,brian-may,collaboration,,,Cozy Powell and Neil Murray played in Brian May's band on Back to the Light and Another World.,,src-wp-cozy-powell
+rel-0178,person,neil-murray,person,brian-may,collaboration,,,Neil Murray played bass in the Brian May Band.,,src-wp-cozy-powell; src-wp-neil-murray
+rel-0179,artist,thin-lizzy,artist,bob-seger,opened_for,1975,1975,Thin Lizzy toured the US in 1975 supporting Bob Seger and Bachman–Turner Overdrive.,,src-wp-thin-lizzy
+rel-0180,artist,thin-lizzy,artist,queen,opened_for,1977,1977,Thin Lizzy's 1977 US tour was as support act for Queen.,,src-wp-thin-lizzy
+rel-0181,artist,thin-lizzy,artist,bob-seger,covered,1975,1975,"Thin Lizzy opened their album Fighting with a cover of Bob Seger's ""Rosalie"".",,src-wp-thin-lizzy; src-wp-fighting; src-wp-back-in-72
+rel-0182,person,lindsey-buckingham,person,stevie-nicks,romantic,1972,1976,Buckingham and Nicks were a couple and musical duo before joining Fleetwood Mac together; the relationship ended during the making of Rumours.,,src-wp-stevie-nicks; src-wp-lindsey-buckingham; src-wp-fleetwood-mac
+rel-0183,person,john-mcvie,person,christine-mcvie,married,1968,1976,John McVie married Christine Perfect in 1968; they divorced in 1976 but kept working together in Fleetwood Mac.,,src-wp-john-mcvie; src-wp-christine-mcvie
+rel-0184,person,mick-fleetwood,person,jenny-boyd,married,1970,1976,Mick Fleetwood married model Jenny Boyd in June 1970; they divorced in 1976.,,src-wp-mick-fleetwood; src-wp-jenny-boyd
+rel-0185,person,bob-weston,person,jenny-boyd,romantic,1973,1973,"Guitarist Bob Weston had an affair with Jenny Boyd, Mick Fleetwood's wife, in 1973, which led to his dismissal from Fleetwood Mac.",,src-wp-fleetwood-mac; src-wp-fm-members; src-wp-bob-weston
+rel-0186,person,mick-fleetwood,person,stevie-nicks,romantic,1977,1979,Fleetwood and Nicks began an affair in November 1977 that continued on and off for about two years.,,src-wp-mick-fleetwood; src-wp-stevie-nicks
+rel-0187,person,stevie-nicks,person,don-henley,romantic,1977,1978,Nicks was romantically involved with Eagles drummer and singer Don Henley in the late 1970s.,,src-wp-stevie-nicks
+rel-0188,person,stevie-nicks,person,jd-souther,romantic,,,Nicks was briefly linked with Eagles songwriter JD Souther.,reported,src-wp-stevie-nicks
+rel-0189,person,stevie-nicks,person,jimmy-iovine,romantic,1980,1981,"Nicks was involved with producer Jimmy Iovine, who produced her debut solo album Bella Donna.",,src-wp-stevie-nicks
+rel-0190,person,stevie-nicks,person,joe-walsh,romantic,1983,1986,Nicks and Eagles and James Gang guitarist Joe Walsh were a couple from 1983 to 1986.,,src-wp-stevie-nicks
+rel-0191,person,stevie-nicks,person,kim-anderson,married,1983,1983,"Nicks's only marriage, to Kim Anderson, widower of her late best friend Robin Anderson, lasted about three months.",,src-wp-stevie-nicks
+rel-0192,person,christine-mcvie,person,curry-grant,romantic,1976,,"Christine McVie had a relationship with the band's lighting director Curry Grant, which inspired ""You Make Loving Fun"".",,src-wp-christine-mcvie
+rel-0193,person,christine-mcvie,person,dennis-wilson,romantic,1979,1982,Christine McVie dated Beach Boys drummer Dennis Wilson from 1979 to 1982.,,src-wp-christine-mcvie
+rel-0194,person,christine-mcvie,person,eddy-quintela,married,1986,2003,"Christine McVie married Portuguese keyboardist and songwriter Eddy Quintela, a co-writer of ""Little Lies"".",,src-wp-christine-mcvie
+rel-0195,person,john-mcvie,person,julie-ann,married,1978,2024,"John McVie's second marriage, to Julie Ann, lasted until her death in 2024.",,src-wp-john-mcvie
+rel-0196,person,mick-fleetwood,person,sara-recor,married,1988,1995,"Fleetwood married Sara Recor, a friend of Stevie Nicks, after living with her from 1978.",,src-wp-mick-fleetwood; src-wp-stevie-nicks
+rel-0197,person,mick-fleetwood,person,lynn-frankel,married,1995,2015,"Fleetwood's third marriage, to Lynn Frankel.",,src-wp-mick-fleetwood
+rel-0198,person,mick-fleetwood,person,elizabeth-jordan,married,2026,,"Fleetwood married his fourth wife, Elizabeth Jordan, in March 2026.",,src-wp-mick-fleetwood
+rel-0199,person,lindsey-buckingham,person,carol-ann-harris,romantic,,1984,Buckingham ended a seven-year relationship with Carol Ann Harris in 1984.,,src-wp-lindsey-buckingham
+rel-0200,person,lindsey-buckingham,person,kristen-messner,married,2000,,Buckingham married photographer and designer Kristen Messner in 2000.,,src-wp-lindsey-buckingham
+rel-0201,person,bob-welch,person,wendy-armistead,married,1985,2012,Bob Welch married Wendy Armistead in December 1985; they remained married until his death.,,src-wp-bob-welch
+rel-0202,person,dave-mason,person,winifred-wilson,married,2018,2026,"Dave Mason married his fourth wife, Winifred Wilson, in 2018.",,src-wp-dave-mason
+rel-0203,person,neil-finn,person,sharon-finn,married,1982,,Neil Finn married Sharon Johnson in February 1982; they later formed the side project Pajama Club together.,,src-wp-neil-finn
+rel-0204,person,stevie-nicks,artist,tom-petty-and-the-heartbreakers,collaboration,1981,2017,"Nicks recorded the hit duet ""Stop Draggin' My Heart Around"" with Tom Petty and the Heartbreakers in 1981 and made guest appearances with them, last performing the song with Petty in 2017.",,src-wp-stevie-nicks; src-wp-stop-draggin
+rel-0205,person,mick-fleetwood,person,rod-stewart,collaboration,1966,1966,"Fleetwood and Rod Stewart played together in Peter Bardens's band, which became Shotgun Express.",,src-wp-mick-fleetwood; src-wp-fleetwood-mac
+rel-0206,person,mick-fleetwood,person,bob-welch,collaboration,,,"After Welch left Fleetwood Mac, Mick Fleetwood managed his solo career into the 1980s.",,src-wp-bob-welch
+rel-0207,person,rick-vito,person,roger-mcguinn,collaboration,,,"Before joining Fleetwood Mac, Rick Vito played in Roger McGuinn's band Thunderbyrd.",,src-wp-fleetwood-mac; src-wp-rick-vito
+rel-0208,person,rick-vito,artist,bob-seger,collaboration,1986,,"Vito has been a featured player on Bob Seger's albums since 1986 and played the slide guitar solo on ""Like a Rock"".",,src-wp-rick-vito
+rel-0209,person,dave-mason,person,george-harrison,collaboration,,,"After leaving Traffic, Dave Mason recorded with George Harrison, among many others.",,src-wp-dave-mason
+rel-0210,person,dave-mason,artist,wings,collaboration,,,"After leaving Traffic, Dave Mason recorded with Paul McCartney and Wings.",,src-wp-dave-mason
+rel-0211,person,joni-mitchell,person,chuck-mitchell,married,1965,1967,Joni Mitchell married folk singer Chuck Mitchell in 1965 and took his surname; they divorced in 1967.,,src-wp-joni-mitchell
+rel-0212,person,joni-mitchell,person,larry-klein,married,1982,1994,Joni Mitchell married bassist and engineer Larry Klein in 1982; the marriage ended in 1994.,,src-wp-joni-mitchell
+rel-0213,person,joni-mitchell,person,brad-macmath,romantic,,1965,"Brad MacMath, a boyfriend from Calgary, was the father of the daughter Joni Mitchell gave birth to in 1965 and gave up for adoption.",,src-wp-joni-mitchell
+rel-0214,person,joni-mitchell,person,james-taylor,romantic,,,Joni Mitchell and James Taylor were a couple around 1970 and performed together.,,src-wp-james-taylor
+rel-0215,person,joni-mitchell,person,leonard-cohen,romantic,,,Leonard Cohen and Joni Mitchell had a well-known romantic relationship.,,src-wp-leonard-cohen
+rel-0216,person,linda-ronstadt,person,john-boylan,romantic,,,Producer John Boylan was Linda Ronstadt's boyfriend when he began producing her records in the early 1970s.,,src-wp-ronstadt
+rel-0217,person,linda-ronstadt,person,j-d-souther,romantic,,,Linda Ronstadt dated songwriter J. D. Souther in the 1970s; he co-produced her album Don't Cry Now.,,src-wp-ronstadt; src-wp-j-d-souther
+rel-0218,person,linda-ronstadt,person,jerry-brown,romantic,,,Linda Ronstadt had a high-profile relationship with Jerry Brown in the late 1970s while he was governor of California.,,src-wp-ronstadt
+rel-0219,person,linda-ronstadt,person,jim-carrey,romantic,1983,1983,Linda Ronstadt dated comedian Jim Carrey for eight months in 1983.,,src-wp-ronstadt
+rel-0220,person,linda-ronstadt,person,george-lucas,romantic,1983,1988,Linda Ronstadt was engaged to film director George Lucas from late 1983 to 1988.,,src-wp-ronstadt
+rel-0221,person,j-d-souther,person,alexandra-sliwin,married,1969,1972,J. D. Souther married Alexandra Sliwin of the group Honey Ltd. in 1969; they divorced in 1972.,,src-wp-j-d-souther; src-wp-honey-ltd
+rel-0222,person,j-d-souther,person,stevie-nicks,romantic,,,J. D. Souther and Stevie Nicks dated briefly in the 1970s.,,src-wp-j-d-souther; src-wp-stevie-nicks
+rel-0223,person,j-d-souther,person,judee-sill,romantic,,,"J. D. Souther briefly dated Judee Sill, whose romance with him inspired her song ""Jesus Was a Cross Maker.""",,src-wp-j-d-souther; src-wp-judee-sill
+rel-0224,person,stephen-stills,person,judy-collins,romantic,1968,1969,"Stephen Stills and Judy Collins were a couple in 1968–69; she is the subject of his song ""Suite: Judy Blue Eyes.""",,src-wp-stephen-stills; src-wp-judy-collins
+rel-0225,person,stephen-stills,person,nancy-priddy,romantic,,,Stephen Stills dated actress and singer-songwriter Nancy Priddy.,,src-wp-stephen-stills
+rel-0226,person,stephen-stills,person,rita-coolidge,romantic,,,"Stephen Stills had a short relationship with singer Rita Coolidge, around the time of Crosby, Stills, Nash & Young's 1970 split.",,src-wp-stephen-stills; src-wp-rita-coolidge
+rel-0227,person,stephen-stills,person,veronique-sanson,married,1973,1979,Stephen Stills married French singer Véronique Sanson in 1973; they divorced in 1979.,,src-wp-stephen-stills
+rel-0228,person,stephen-stills,person,pamela-ann-jordan,married,1987,1995,Stephen Stills married model Pamela Ann Jordan in 1987; they divorced in 1995.,,src-wp-stephen-stills
+rel-0229,person,stephen-stills,person,kristen-hathaway,married,1996,,"Stephen Stills married his third wife, Kristen Hathaway, in 1996.",,src-wp-stephen-stills
+rel-0230,person,graham-nash,person,rose-eccles,married,1964,1966,"Graham Nash was married to his first wife, Rose Eccles, from 1964 to 1966.",,src-wp-graham-nash
+rel-0231,person,graham-nash,person,rita-coolidge,romantic,,,"Graham Nash had a brief relationship with Rita Coolidge, who was also involved with his bandmate Stephen Stills.",,src-wp-graham-nash; src-wp-rita-coolidge
+rel-0232,person,graham-nash,person,susan-sennett,married,1978,2016,Graham Nash was married to actress Susan Sennett from 1978 until they separated in 2016.,,src-wp-graham-nash
+rel-0233,person,graham-nash,person,amy-grantham,married,2019,,Graham Nash married artist Amy Grantham in 2019.,,src-wp-graham-nash
+rel-0234,person,rita-coolidge,person,kris-kristofferson,married,1973,1980,Rita Coolidge was married to Kris Kristofferson from 1973 to 1980.,,src-wp-rita-coolidge; src-wp-kris-kristofferson
+rel-0235,person,kris-kristofferson,person,janis-joplin,romantic,,1970,Kris Kristofferson briefly dated Janis Joplin before her death in 1970.,,src-wp-kris-kristofferson; src-wp-janis-joplin
+rel-0236,person,johnny-winter,person,janis-joplin,romantic,,,Johnny Winter had a short-lived affair with Janis Joplin in the late 1960s.,,src-wp-johnny-winter
+rel-0237,person,johnny-winter,person,susan-warford,married,1993,2014,"Johnny Winter married Susan Warford in 1993, after many years together; they were married until his death in 2014.",,src-wp-johnny-winter
+rel-0238,person,neil-young,person,susan-acevedo,married,1968,1970,Neil Young was married to Susan Acevedo from 1968 to 1970.,,src-wp-neil-young
+rel-0239,person,neil-young,person,carrie-snodgress,romantic,1970,1975,"Neil Young lived with actress Carrie Snodgress from 1970 to 1975; she inspired ""A Man Needs a Maid.""",,src-wp-carrie-snodgress; src-wp-neil-young
+rel-0240,person,neil-young,person,pegi-young,married,1978,2014,Neil Young married Pegi Morton in 1978; he filed for divorce in 2014.,,src-wp-pegi-young; src-wp-neil-young
+rel-0241,person,neil-young,person,daryl-hannah,married,2018,,Neil Young and actress Daryl Hannah began a relationship in 2014 and married in 2018.,,src-wp-daryl-hannah; src-wp-neil-young
+rel-0242,person,jackson-browne,person,daryl-hannah,romantic,1983,1992,"Jackson Browne and Daryl Hannah were a couple from 1983 to 1992, years before she married Neil Young.",,src-wp-daryl-hannah; src-wp-jackson-browne
+rel-0243,person,david-crosby,person,christine-hinton,romantic,,1969,Christine Hinton was David Crosby's long-time girlfriend until her death in a car accident in 1969.,,src-wp-david-crosby
+rel-0244,person,david-crosby,person,debbie-donovan,romantic,,,Debbie Donovan was a former girlfriend of David Crosby.,reported,src-wp-david-crosby
+rel-0245,person,david-crosby,person,jan-dance,married,1987,,David Crosby married Jan Dance in May 1987.,,src-wp-david-crosby
+rel-0246,person,bob-dylan,person,echo-helstrom,romantic,,,Echo Helstrom was Bob Dylan's high school girlfriend in Minnesota.,,src-wp-bob-dylan
+rel-0247,person,bob-dylan,person,suze-rotolo,romantic,,1964,Suze Rotolo was Bob Dylan's first serious relationship in early-1960s New York; they parted in 1964.,,src-wp-bob-dylan
+rel-0248,person,bob-dylan,person,joan-baez,romantic,1961,1965,"Joan Baez met Bob Dylan in 1961, championed his songs and became his lover; the relationship faded around his 1965 UK tour.",,src-wp-bob-dylan; src-wp-joan-baez
+rel-0249,person,bob-dylan,person,sara-dylan,married,1965,1977,Bob Dylan married former model Sara Lownds in 1965; they divorced in 1977.,,src-wp-bob-dylan
+rel-0250,person,bob-dylan,person,carolyn-dennis,married,1986,1992,Bob Dylan was secretly married to his backing singer Carolyn Dennis from 1986 to 1992.,,src-wp-bob-dylan
+rel-0251,person,glenn-frey,person,joan-sliwin,romantic,,,In late-1960s Detroit Glenn Frey dated Joan Sliwin of the Mama Cats (later Honey Ltd.) and followed her to Los Angeles.,,src-wp-frey; src-wp-honey-ltd
+rel-0252,person,joan-sliwin,person,alexandra-sliwin,family,,,Joan and Alexandra Sliwin were sisters and bandmates in Honey Ltd.; Alexandra introduced Glenn Frey to J. D. Souther.,,src-wp-honey-ltd
+rel-0253,person,glenn-frey,person,janie-beggs,married,1983,1988,Glenn Frey was married to artist Janie Beggs from 1983 to 1988.,,src-wp-frey
+rel-0254,person,glenn-frey,person,cindy-millican,married,1990,2016,Glenn Frey married dancer and choreographer Cindy Millican in 1990; they were together until his death in 2016.,,src-wp-frey
+rel-0255,person,don-henley,person,lorelei-shellist,romantic,1974,,"Don Henley's relationship with Lorelei Shellist began in 1974; its end inspired ""Wasted Time.""",,src-wp-henley
+rel-0256,person,don-henley,person,lois-chiles,romantic,,,"After Stevie Nicks, Don Henley had a three-year relationship with model and actress Lois Chiles.",,src-wp-henley
+rel-0257,person,don-henley,person,maren-jensen,romantic,,1986,Don Henley was engaged to actress Maren Jensen in the early 1980s; they separated in 1986.,,src-wp-henley
+rel-0258,person,don-henley,person,sharon-summerall,married,1995,,Don Henley married Sharon Summerall in 1995.,,src-wp-henley
+rel-0259,person,gram-parsons,person,gretchen-burrell,married,1971,1973,Gram Parsons married Gretchen Burrell in 1971; they separated in 1973.,,src-wp-gram-parsons
+rel-0260,person,gram-parsons,person,margaret-fisher,romantic,,,Gram Parsons rekindled a relationship with his high-school sweetheart Margaret Fisher late in his life.,,src-wp-gram-parsons
+rel-0261,person,pamela-des-barres,person,gram-parsons,romantic,,,"Pamela Des Barres, the Los Angeles groupie and later author, was romantically linked with Gram Parsons of the Byrds and the Flying Burrito Brothers.",reported,src-wp-pamela-des-barres
+rel-0262,person,pamela-des-barres,person,chris-hillman,romantic,,,"Pamela Des Barres, the Los Angeles groupie and later author, was romantically linked with Chris Hillman of the Byrds and the Flying Burrito Brothers.",reported,src-wp-pamela-des-barres
+rel-0263,person,pamela-des-barres,person,jimmy-page,romantic,,,"Pamela Des Barres, the Los Angeles groupie and later author, was romantically linked with Jimmy Page of Led Zeppelin.",reported,src-wp-pamela-des-barres
+rel-0264,person,pamela-des-barres,person,mick-jagger,romantic,,,"Pamela Des Barres, the Los Angeles groupie and later author, was romantically linked with Mick Jagger of the Rolling Stones.",reported,src-wp-pamela-des-barres
+rel-0265,person,pamela-des-barres,person,keith-moon,romantic,,,"Pamela Des Barres, the Los Angeles groupie and later author, was romantically linked with Keith Moon of the Who.",reported,src-wp-pamela-des-barres
+rel-0266,person,gene-clark,person,michelle-phillips,romantic,1966,1966,Michelle Phillips of the Mamas & the Papas had an affair with Gene Clark of the Byrds in 1966.,,src-wp-michelle-phillips
+rel-0267,person,gene-clark,person,carlie-lynn-mccummings,married,1970,,Gene Clark married Carlie Lynn McCummings in June 1970; the marriage broke down in the mid-1970s.,,src-wp-gene-clark
+rel-0268,person,gene-clark,person,terri-messina,romantic,,,"Terri Messina had an on-again, off-again relationship with Gene Clark lasting two decades.",,src-wp-gene-clark
+rel-0269,person,bernie-leadon,person,patti-davis,romantic,,,"In the mid-1970s Bernie Leadon lived with Patti Davis, daughter of Ronald Reagan.",,src-wp-leadon; src-wp-patti-davis
+rel-0270,person,joe-walsh,person,margie-walsh,married,1967,1970,Joe Walsh was briefly married to Margie Walsh in the 1960s.,,src-wp-walsh
+rel-0271,person,joe-walsh,person,stefany-rhodes,married,1971,1978,Joe Walsh's second wife was Stefany Rhodes (married 1971–1978).,,src-wp-walsh
+rel-0272,person,joe-walsh,person,juanita-boyer,married,1980,1988,Joe Walsh was married to Juanita Boyer from 1980 to 1988.,,src-wp-walsh
+rel-0273,person,joe-walsh,person,denise-driscoll,married,1999,2006,Joe Walsh was married to Denise Driscoll from 1999 to 2006.,,src-wp-walsh
+rel-0274,person,marjorie-bach,person,ringo-starr,family,,,"Marjorie Bach is Ringo Starr's sister-in-law (sister of his wife Barbara Bach), making Joe Walsh and Starr brothers-in-law.",,src-wp-walsh
+rel-0275,person,tom-petty,person,jane-benyo,married,1974,1996,Tom Petty married Jane Benyo in 1974; they divorced in 1996.,,src-wp-tom-petty
+rel-0276,person,tom-petty,person,dana-york,married,2001,2017,Tom Petty married Dana York in 2001; she was his wife at his death in 2017.,,src-wp-tom-petty
+rel-0277,person,carlos-santana,person,deborah-king,married,1973,2007,"Carlos Santana was married to Deborah King, daughter of blues musician Saunders King, from 1973 to 2007.",,src-wp-carlos-santana
+rel-0278,person,carlos-santana,person,cindy-blackman,married,2010,,Carlos Santana proposed onstage to his touring drummer Cindy Blackman in 2010 and they married that December.,,src-wp-carlos-santana
+rel-0279,person,sammy-hagar,person,betsy-berardi,married,1968,1994,Sammy Hagar married Betsy Berardi in 1968; they divorced in 1994.,,src-wp-sammy-hagar
+rel-0280,person,sammy-hagar,person,kari-hagar,married,1995,,"Sammy Hagar married his current wife, Kari, in 1995.",,src-wp-sammy-hagar
+rel-0281,person,steve-perry,person,sherrie-swafford,romantic,,,"Steve Perry dated Sherrie Swafford in the 1980s and wrote ""Oh Sherrie"" (1984) for her.",,src-wp-steve-perry
+rel-0282,person,steve-perry,person,kellie-nash,romantic,2011,2012,Steve Perry was in a relationship with psychologist Kellie Nash from 2011 until her death in 2012.,,src-wp-steve-perry
+rel-0283,person,neal-schon,person,tena-austin,married,1976,1986,"Neal Schon's first marriage, to Tena Austin, lasted from 1976 to 1986.",,src-wp-neal-schon
+rel-0284,person,neal-schon,person,beth-buckley,married,1987,,Neal Schon married Beth Buckley in 1987; they were together about five years.,,src-wp-neal-schon
+rel-0285,person,neal-schon,person,dina-gioeli,married,1993,1999,Neal Schon was married to Dina Gioeli from 1993 to 1999.,,src-wp-neal-schon
+rel-0286,person,neal-schon,person,amber-kozan,married,2001,2008,Neal Schon was married to Amber Kozan from 2001 to 2008.,,src-wp-neal-schon
+rel-0287,person,neal-schon,person,michaele-salahi,married,2013,,Neal Schon married Michaele Salahi in a televised wedding in 2013.,,src-wp-neal-schon
+rel-0288,artist,fleetwood-mac,artist,yardbirds,covered,1973,1973,"Fleetwood Mac recorded the Yardbirds' ""For Your Love"" on Mystery to Me and issued it as a single.",,src-wp-for-your-love
+rel-0289,person,jimmy-page,person,jeff-beck,friendship,,,"Page, Beck's friend, recommended him as Clapton's replacement in the Yardbirds.",,src-wp-yardbirds
+rel-0290,person,jimmy-page,person,eric-clapton,collaboration,,,"Page recorded and produced tracks with Clapton at Immediate Records and later jammed ""Layla"" with Clapton and Beck on a charity tour.",,src-wp-page
+rel-0291,person,jimmy-page,artist,van-morrison,collaboration,,,"As a session guitarist Page played on recordings by Van Morrison's band Them, including ""Baby, Please Don't Go"" and ""Here Comes the Night"".",,src-wp-page
+rel-0292,person,john-paul-jones,artist,wings,collaboration,1979,1979,Jones played bass and piano in Paul McCartney's all-star Rockestra on Wings' Back to the Egg.,,src-wp-jpj; src-wp-egg
+rel-0293,person,john-bonham,artist,wings,collaboration,1979,1979,"Bonham drummed on ""Rockestra Theme"" and ""So Glad to See You Here"" on Wings' Back to the Egg.",,src-wp-bonham
+rel-0294,person,eric-clapton,person,alice-ormsby-gore,romantic,,1974,Aristocrat Alice Ormsby-Gore was Clapton's partner from the late 1960s until 1974.,,src-wp-clapton
+rel-0295,person,eric-clapton,person,betty-davis,romantic,,,Clapton briefly dated funk singer Betty Davis.,,src-wp-clapton
+rel-0296,person,eric-clapton,person,yvonne-kelly,romantic,1984,,Clapton began a relationship with AIR Studios Montserrat manager Yvonne Kelly in 1984; they had a daughter.,,src-wp-clapton
+rel-0297,person,eric-clapton,person,lory-del-santo,romantic,,,"Clapton had a relationship with Italian model Lory Del Santo, mother of his son Conor (born 1986).",,src-wp-clapton
+rel-0298,person,eric-clapton,person,sheryl-crow,romantic,1996,1996,Clapton had a relationship with singer-songwriter Sheryl Crow in 1996.,,src-wp-clapton
+rel-0299,person,eric-clapton,person,melia-mcenery,married,2002,,Clapton married Melia McEnery in 2002 after going public with the relationship in 1999.,,src-wp-clapton
+rel-0300,person,eric-clapton,person,carla-bruni,romantic,,,"Carla Bruni dated Clapton during her modelling career, before dating Mick Jagger.",,src-wp-bruni
+rel-0301,person,mick-jagger,person,carla-bruni,romantic,,,Carla Bruni dated Mick Jagger after Eric Clapton.,,src-wp-bruni
+rel-0302,person,jimmy-page,person,jackie-deshannon,romantic,,,"In the 1960s Page was romantically involved with singer Jackie DeShannon, with whom he also wrote songs.",,src-wp-page
+rel-0303,person,jimmy-page,person,charlotte-martin,romantic,1970,1983,French model Charlotte Martin was Page's partner from 1970 to about 1982–83; they have a daughter.,,src-wp-page
+rel-0304,person,jimmy-page,person,bebe-buell,romantic,,,Bebe Buell dated Jimmy Page; her article lists him among her partners.,,src-wp-buell; src-wp-mattix
+rel-0305,person,jimmy-page,person,patricia-ecker,married,1986,1995,Page was married to model Patricia Ecker from 1986 to 1995.,,src-wp-page
+rel-0306,person,jimmy-page,person,jimena-gomez-paratcha,married,,2008,"Page married Jimena Gómez-Paratcha, whom he met in Brazil; they divorced in 2008.",,src-wp-page
+rel-0307,person,jimmy-page,person,scarlett-sabet,romantic,2014,,Page began a relationship with actress and poet Scarlett Sabet in 2014.,,src-wp-page
+rel-0308,person,mick-jagger,person,bebe-buell,romantic,,,Bebe Buell dated Mick Jagger.,,src-wp-buell
+rel-0309,person,robert-plant,person,maureen-wilson,married,1968,1983,Plant married Maureen Wilson in November 1968; they divorced in 1983.,,src-wp-plant
+rel-0310,person,robert-plant,person,shirley-wilson,romantic,,,"Plant and Shirley Wilson, his former wife's sister, had a son in 1991.",,src-wp-plant
+rel-0311,person,robert-plant,person,patty-griffin,romantic,,,Plant told The Independent in 2012 that he had run off to Texas with singer Patty Griffin.,reported,src-wp-plant
+rel-0312,person,jeff-beck,person,patricia-brown,married,1963,1967,Beck was married to Patricia Brown from 1963 to 1967.,,src-wp-jeff-beck
+rel-0313,person,jeff-beck,person,mary-hughes,romantic,,,During his Yardbirds years Beck had an affair with American model and actress Mary Hughes.,,src-wp-jeff-beck
+rel-0314,person,jeff-beck,person,celia-hammond,romantic,1968,,"Beck had a relationship of nearly 18 years with model Celia Hammond, beginning in 1968.",,src-wp-jeff-beck
+rel-0315,person,jeff-beck,person,sandra-cash,married,2005,2023,Beck married Sandra Cash in 2005.,,src-wp-jeff-beck
+rel-0316,person,jack-bruce,person,janet-godfrey,married,1964,,"Bruce married Janet Godfrey, secretary of the Graham Bond Organisation fan club, in 1964.",,src-wp-bruce
+rel-0317,person,jack-bruce,person,margrit-seyffer,married,1982,2014,Bruce married Margrit Seyffer in 1982; she survived him.,,src-wp-bruce
+rel-0318,person,ginger-baker,person,liz-finch,married,,,Liz Finch was Ginger Baker's first wife.,,src-wp-baker
+rel-0319,person,john-paul-jones,person,maureen-hegarty,married,1966,,Jones married Maureen Hegarty in 1966.,,src-wp-jpj
+rel-0320,person,john-bonham,person,pat-phillips,married,1966,1980,Bonham married Pat Phillips in 1966.,,src-wp-bonham
+rel-0321,person,keith-relf,person,april-liversidge,married,1966,,Relf married April Liversidge in 1966.,,src-wp-relf
+rel-0322,person,chris-dreja,person,pat-lally,married,,,In the 1960s Dreja married Pat Lally from New Jersey.,,src-wp-dreja

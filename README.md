@@ -127,6 +127,7 @@ documented ones in `relationships.csv`. `npm run data` derives the rest
 | Songwriting | the same, for songwriter credits |
 | Cover version | a song whose `original_song_id` points to another artist's recording |
 | Relationships | rows in `relationships.csv`; a row about a *person* connects the artists that person belonged to at the time (`start_year`) |
+| Romantic (shared partner) | two people who each have a `romantic` or `married` row with the *same* person. Their artists are linked as romantic even if that partner was never in a band (e.g. Pattie Boyd, married to George Harrison and then Eric Clapton). Add the partner to `people.csv` with no memberships. |
 
 So **membership years matter**: if someone left a band and came back, enter
 one membership row per stint. When no band of a person matches the year,

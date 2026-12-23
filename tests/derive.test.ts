@@ -208,6 +208,32 @@ describe('deriveLinks + aggregateLinks', () => {
     expect(e.certainty).toBe('uncertain'); // Cy's Gamma membership is uncertain
   });
 
+  it('links the artists of two people who had the same partner as romantic', () => {
+    const t = fixture();
+    // Dee (no band) dated Bob in 1965 and married Cy in 1975.
+    t.relationships.push(
+      row('relationships', { relationship_id: 'p1', from_kind: 'person', from_id: 'bob', to_kind: 'person', to_id: 'dee', relationship_type: 'romantic', start_year: 1965, end_year: 1966, source_ids: ['s4'] }),
+      row('relationships', { relationship_id: 'p2', from_kind: 'person', from_id: 'dee', to_kind: 'person', to_id: 'cy', relationship_type: 'married', start_year: 1975, source_ids: ['s5'], certainty: 'reported' }),
+    );
+    const e = new Map(aggregateLinks(deriveLinks(t)).map((x) => [x.id, x]));
+    // Bob in 1965: Alpha + solo; Cy in 1975: Gamma.
+    expect(e.has('romantic:alpha|gamma')).toBe(true);
+    expect(e.has('romantic:bob|gamma')).toBe(true);
+    const ev = e.get('romantic:alpha|gamma')!.evidence[0]!;
+    expect(ev).toMatchObject({
+      kind: 'shared_partner',
+      certainty: 'reported',
+      source_ids: ['s4', 's5'],
+      year: 1965,
+      person_ids: ['bob', 'cy', 'dee'],
+      relationship_ids: ['p1', 'p2'],
+      via: ['Bob (then of Alpha)', 'Cy (then of Gamma)'],
+    });
+    expect(ev.summary).toBe('Dee was the partner of both Bob (together 1965–1966) and Cy (married 1975–).');
+    // Ann (Beta) married Cy in 1972: Ann and Dee share Cy, but Dee has no artist.
+    expect([...e.keys()].filter((k) => k.startsWith('romantic:'))).toEqual(['romantic:alpha|gamma', 'romantic:bob|gamma']);
+  });
+
   it('records the earliest year on each edge', () => {
     expect(byId().get('recording_credit:beta>delta')!.year).toBe(1972);
     expect(byId().get('toured_with:alpha|gamma')!.year).toBeNull();

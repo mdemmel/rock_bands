@@ -62,7 +62,7 @@ export const RELATIONSHIP_TYPES = {
     label: 'Romantic partners',
     directed: false,
     endpoints: ['person'],
-    description: 'Members of the two artists were a couple, without marrying.',
+    description: 'Members of the two artists were a couple without marrying, or each had a relationship with the same person.',
   },
   friendship: {
     label: 'Friendship',

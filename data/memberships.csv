@@ -67,7 +67,7 @@ mem-0060,bill-church,montrose,bass,1973,1974,true,Replaced by Alan Fitzgerald fo
 mem-0061,denny-carmassi,montrose,drums,1973,1977,true,"Played in the first four lineups; later in Gamma, Heart and Whitesnake.",,src-wp-montrose; src-wp-denny-carmassi
 mem-0062,peter-green,fleetwood-mac,"guitar, vocals",1967,1970,true,Founder and original leader.,,src-wp-peter-green
 mem-0063,aynsley-dunbar,jefferson-starship,drums,,,false,Joined soon after leaving Journey (September 1978); played on three albums including Modern Times (1981) and Winds of Change (1982). Exact years not stated.,,src-wp-aynsley-dunbar
-mem-0064,aynsley-dunbar,whitesnake,drums,1985,,false,Played on the 1987 album Whitesnake.,,src-wp-aynsley-dunbar
+mem-0064,aynsley-dunbar,whitesnake,drums,1985,1986,false,Played on the 1987 album Whitesnake.,,src-wp-aynsley-dunbar; src-wp-whitesnake; src-wp-whitesnake-album
 mem-0065,denny-carmassi,whitesnake,drums,,,false,"Credited on the 1987 ""Here I Go Again"" radio edit and Restless Heart (1997); membership years not stated.",,src-wp-denny-carmassi
 mem-0066,syd-barrett,pink-floyd,"guitar, vocals; principal early songwriter",1965,1968,true,Left in 1968 due to deteriorating mental health.,,src-wp-pink-floyd; src-wp-syd-barrett
 mem-0067,roger-waters,pink-floyd,"bass guitar, vocals; primary lyricist from the early 1970s",1965,1985,true,Rejoined bandmates for Live 8 in 2005.,,src-wp-pink-floyd; src-wp-roger-waters
@@ -100,3 +100,146 @@ mem-0087,roy-orbison,traveling-wilburys,"vocals, guitar (as Lefty Wilbury)",1988
 mem-0088,tom-petty,traveling-wilburys,"guitar, vocals (as Charlie T. Wilbury Jr.)",1988,1991,true,,,src-wp-wilburys
 mem-0089,jeff-lynne,electric-light-orchestra,"vocals, guitar; leader, songwriter, producer",1970,,true,Co-founded ELO in 1970 with Roy Wood and Bev Bevan; the only consistent member.,,src-wp-elo; src-wp-jeff-lynne
 mem-0090,mike-campbell,fleetwood-mac,lead guitar,2018,2022,false,Joined in April 2018 with Neil Finn for the 2018-19 world tour; said in March 2022 he had not worked with the band after 2019.,,src-wp-mike-campbell
+mem-0102,john-lennon,beatles,"vocals, guitars, keyboards, harmonica, bass",1960,1969,true,"Lennon had led the Quarrymen, from which the Beatles evolved",,src-wp-beatles
+mem-0103,paul-mccartney,beatles,"vocals, bass, guitars, keyboards, drums",1960,1970,true,,,src-wp-beatles
+mem-0104,george-harrison,beatles,"guitars, vocals, sitar, keyboards, bass",1960,1970,true,,,src-wp-beatles
+mem-0105,ringo-starr,beatles,"drums, percussion, vocals",1962,1970,false,Previously in Rory Storm & the Hurricanes,,src-wp-beatles; src-wp-ringo
+mem-0106,stuart-sutcliffe,beatles,"bass, vocals",1960,1961,true,,,src-wp-beatles
+mem-0107,pete-best,beatles,"drums, vocals",1960,1962,true,,,src-wp-beatles
+mem-0108,paul-mccartney,wings,"lead vocals, bass, guitars, piano, keyboards, drums",1971,1981,true,,,src-wp-wings
+mem-0109,linda-mccartney,wings,"vocals, keyboards, piano, percussion",1971,1981,true,,,src-wp-wings
+mem-0110,denny-laine,wings,"vocals, guitars, bass, piano, harmonica",1971,1981,true,,,src-wp-wings
+mem-0111,denny-seiwell,wings,"drums, percussion, trumpet",1971,1973,true,Played in Wings reunion appearances at Beatles fan conventions from 2007,,src-wp-wings
+mem-0112,henry-mccullough,wings,"guitar, backing vocals, percussion",1972,1973,false,,,src-wp-wings
+mem-0113,jimmy-mcculloch,wings,"guitar, vocals, bass",1974,1977,false,,,src-wp-wings
+mem-0114,geoff-britton,wings,"drums, percussion",1974,1975,false,,,src-wp-wings
+mem-0115,joe-english,wings,"drums, percussion, vocals",1975,1977,false,,,src-wp-wings
+mem-0116,laurence-juber,wings,"guitar, backing vocals, synthesizers",1978,1981,false,,,src-wp-wings
+mem-0117,steve-holley,wings,"drums, percussion, backing vocals",1978,1981,false,,,src-wp-wings
+mem-0118,denny-laine,moody-blues,"guitar, vocals",1964,1966,true,"Sang lead on their hit cover of ""Go Now""",,src-wp-moody; src-wp-laine
+mem-0119,zak-starkey,who,drums,1996,2025,false,Touring and recording drummer with the Who,,src-wp-zak; src-wp-who
+mem-0120,rod-stewart,faces,"lead vocals, harmonica",1969,1975,true,"reunions 1986, 1993, 2012, 2015, 2019, 2020; current member since 2021",,src-wp-faces; src-wp-rod-stewart
+mem-0121,ronnie-wood,faces,"guitar, vocals, bass",1969,1975,true,reunions 2009–2011 and later; current member since 2021,,src-wp-faces; src-wp-wood
+mem-0122,ronnie-lane,faces,"bass, vocals, guitar",1969,1973,true,replaced by Tetsu Yamauchi,,src-wp-faces; src-wp-ronnie-lane
+mem-0123,ian-mclagan,faces,"keyboards, backing vocals",1969,1975,true,reunions 2009–2011,,src-wp-faces
+mem-0124,kenney-jones,faces,"drums, percussion",1969,1975,true,reunions; current member since 2021,,src-wp-faces
+mem-0125,tetsu-yamauchi,faces,bass,1973,1975,false,replaced Ronnie Lane; previously replaced Andy Fraser in Free,,src-wp-faces
+mem-0126,steve-marriott,small-faces,"vocals, guitar",1965,1969,true,left in 1969 to form Humble Pie with Peter Frampton; reunion 1975–1978,,src-wp-small-faces; src-wp-steve-marriott; src-wp-humble-pie
+mem-0127,ronnie-lane,small-faces,bass,1965,1969,true,left soon after the 1975 reunion,,src-wp-small-faces
+mem-0128,kenney-jones,small-faces,drums,1965,1969,true,reunion 1975–1978,,src-wp-small-faces
+mem-0129,jimmy-winston,small-faces,"keyboards, organ, guitar",1965,1965,true,replaced by Ian McLagan,uncertain,src-wp-small-faces
+mem-0130,ian-mclagan,small-faces,keyboards,1965,1969,false,replaced Jimmy Winston (first gig 2 November 1965; lead says 1966); reunion 1975–1978,,src-wp-small-faces
+mem-0131,roger-daltrey,who,lead vocals,1964,,true,founded the predecessor group the Detours in 1961,,src-wp-who
+mem-0132,pete-townshend,who,"guitar, vocals, keyboards",1964,,true,principal songwriter,,src-wp-who
+mem-0133,john-entwistle,who,"bass, vocals, horns",1964,2002,true,died 2002,,src-wp-who; src-wp-john-entwistle
+mem-0134,keith-moon,who,drums,1964,1978,true,died September 1978,,src-wp-who; src-wp-keith-moon
+mem-0135,kenney-jones,who,drums,1978,1988,false,joined November 1978 after Keith Moon's death; last regular appearance at the 1988 BPI awards,,src-wp-who; src-wp-kenney-jones
+mem-0136,jeff-beck,jeff-beck-group,guitar,1967,1972,true,formed the band in January 1967 after leaving the Yardbirds; two incarnations 1967–1969 and 1970–1972,,src-wp-jeff-beck-group; src-wp-jeff-beck; src-wp-jbg
+mem-0137,rod-stewart,jeff-beck-group,vocals,1967,1969,true,joined February 1967,,src-wp-jeff-beck-group; src-wp-rod-stewart; src-wp-jbg
+mem-0138,ronnie-wood,jeff-beck-group,"rhythm guitar, then bass",1967,1969,true,first line-up (1967–1969),,src-wp-jeff-beck-group; src-wp-wood; src-wp-jbg
+mem-0139,aynsley-dunbar,jeff-beck-group,drums,1967,1968,false,left over the band's blues direction; replaced by Micky Waller,uncertain,src-wp-jeff-beck-group; src-wp-jbg; src-wp-aynsley-dunbar
+mem-0140,micky-waller,jeff-beck-group,drums,1968,1969,false,recommended by Rod Stewart from Steampacket,,src-wp-jeff-beck-group
+mem-0141,ronnie-wood,rolling-stones,guitar,1975,,false,joined for the 1975 Tour of the Americas; announced as an official member in 1976,,src-wp-rolling-stones; src-wp-wood
+mem-0142,mick-jagger,rolling-stones,lead vocals,1962,,true,,,src-wp-rolling-stones
+mem-0143,keith-richards,rolling-stones,guitar,1962,,true,,,src-wp-rolling-stones
+mem-0144,steve-marriott,humble-pie,"vocals, guitars, keyboards, harmonica",1969,1975,true,Led later Humble Pie line-ups 1979–1983.,,src-wp-humble-pie
+mem-0145,peter-frampton,humble-pie,"guitars, vocals, keyboards",1969,1971,true,Rejoined original members for a one-off Steve Marriott tribute concert in 2001.,,src-wp-humble-pie
+mem-0146,greg-ridley,humble-pie,"bass, vocals",1969,1975,true,Returned 2001–2002 (Back on Track).,,src-wp-humble-pie; src-wp-greg-ridley
+mem-0147,jerry-shirley,humble-pie,"drums, percussion",1969,1975,true,"Also 1979–1981, 1988–1999, 2001–2002; owns the band name and directs the line-up from 2018.",,src-wp-humble-pie; src-wp-jerry-shirley
+mem-0148,clem-clempson,humble-pie,"guitars, vocals, keyboards",1971,1975,false,Replaced Peter Frampton; previously in Colosseum.,,src-wp-humble-pie; src-wp-clem-clempson
+mem-0149,charlie-huhn,humble-pie,"lead vocals, guitar",1988,2000,false,Sang in Jerry Shirley's revived Humble Pie (Cleveland-based) and kept it touring in 2000 before joining Foghat.,,src-wp-humble-pie; src-wp-charlie-huhn
+mem-0150,greg-ridley,spooky-tooth,bass,1967,1969,true,Left to join Humble Pie in 1969.,,src-wp-spooky-tooth; src-wp-greg-ridley
+mem-0151,gary-wright,spooky-tooth,"keyboards, vocals",1967,1970,true,Left January 1970 for a solo career; re-formed the band 1972–1974 and took part in reunions from 2004.,,src-wp-spooky-tooth; src-wp-gary-wright
+mem-0152,gary-wright,spooky-tooth,"keyboards, vocals",1972,1974,false,Second stint after re-forming the band with Mike Harrison in 1972; disbanded it in 1974.,,src-wp-gary-wright; src-wp-spooky-tooth
+mem-0153,mick-jones,spooky-tooth,guitar,1972,1974,false,Joined when Gary Wright re-formed the band in 1972; end year is when the band disbanded (November 1974).,,src-wp-mick-jones; src-wp-spooky-tooth; src-wp-gary-wright
+mem-0154,mick-jones,foreigner,guitar,1976,,true,Founder and leader of Foreigner; stopped touring with the band in 2023.,,src-wp-mick-jones; src-wp-spooky-tooth
+mem-0155,dave-peverett,foghat,"lead vocals, rhythm guitar",1971,1984,true,"Rejoined 1993–2000; led ""Lonesome Dave's Foghat"" around 1990.",,src-wp-foghat; src-wp-dave-peverett
+mem-0156,roger-earl,foghat,drums,1971,,true,Absent 1984–1993 per the band's member list (he led his own Foghat line-up in that period); the only member in every line-up.,uncertain,src-wp-foghat; src-wp-roger-earl
+mem-0157,rod-price,foghat,"lead guitar, slide guitar",1971,1980,true,Rejoined 1993–1999.,,src-wp-foghat; src-wp-rod-price
+mem-0158,tony-stevens,foghat,bass,1971,1975,true,Rejoined 1993–2005. His own article says he announced his departure in 1974.,,src-wp-foghat; src-wp-tony-stevens
+mem-0159,nick-jameson,foghat,"bass, keyboards",1975,1976,false,Also 1982–1983; produced Fool for the City.,,src-wp-foghat; src-wp-fool-for-the-city
+mem-0160,charlie-huhn,foghat,"lead vocals, guitar",2000,2022,false,Replaced Dave Peverett.,,src-wp-foghat; src-wp-charlie-huhn
+mem-0161,dave-peverett,savoy-brown,"rhythm guitar, later lead vocals",,1970,false,Joined in the late 1960s (no year given in source); played on five albums; left December 1970 to form Foghat.,,src-wp-savoy-brown; src-wp-dave-peverett
+mem-0162,roger-earl,savoy-brown,drums,1968,1970,false,Left December 1970 to form Foghat.,,src-wp-roger-earl; src-wp-savoy-brown
+mem-0163,tony-stevens,savoy-brown,bass,1968,1970,false,Savoy Brown article dates his arrival to the 1969 album A Step Further; his own article says 1968.,uncertain,src-wp-tony-stevens; src-wp-savoy-brown
+mem-0164,rod-evans,deep-purple,vocals,1968,1969,true,Mark I,,src-wp-deep-purple; src-wp-rod-evans
+mem-0165,ritchie-blackmore,deep-purple,guitar,1968,1993,true,Left 1975; returned with the 1984 Mark II reunion; quit for good November 1993,,src-wp-deep-purple; src-wp-ritchie-blackmore
+mem-0166,nick-simper,deep-purple,bass,1968,1969,true,Mark I,,src-wp-deep-purple; src-wp-nick-simper
+mem-0167,jon-lord,deep-purple,keyboards,1968,2002,true,1968–1976 and 1984–2002 (retired),,src-wp-deep-purple; src-wp-jon-lord
+mem-0168,ian-paice,deep-purple,drums,1968,,true,Only member in every line-up; 1968–1976 and 1984–present,,src-wp-deep-purple; src-wp-ian-paice
+mem-0169,ian-gillan,deep-purple,vocals,1969,,false,"1969–1973, 1984–1989, 1992–present (Mark II and later)",,src-wp-deep-purple; src-wp-ian-gillan
+mem-0170,roger-glover,deep-purple,bass,1969,,false,1969–1973 and 1984–present,,src-wp-deep-purple; src-wp-roger-glover
+mem-0171,david-coverdale,deep-purple,vocals,1973,1976,false,Mark III and Mark IV,,src-wp-deep-purple; src-wp-david-coverdale
+mem-0172,glenn-hughes,deep-purple,bass; vocals,1973,1976,false,Mark III and Mark IV; joined from Trapeze,,src-wp-deep-purple; src-wp-glenn-hughes
+mem-0173,tommy-bolin,deep-purple,guitar,1975,1976,false,Mark IV; replaced Blackmore,,src-wp-deep-purple; src-wp-tommy-bolin
+mem-0174,joe-lynn-turner,deep-purple,vocals,1989,1992,false,Mark V; previously in Rainbow,,src-wp-deep-purple; src-wp-joe-lynn-turner
+mem-0175,steve-morse,deep-purple,guitar,1994,2022,false,Previously in Kansas,,src-wp-deep-purple; src-wp-steve-morse
+mem-0176,don-airey,deep-purple,keyboards,2002,,false,Filled in for Lord in 2001; full member from March 2002,,src-wp-deep-purple; src-wp-don-airey
+mem-0177,david-coverdale,whitesnake,vocals,1978,2025,true,Only constant member; band inactive 1990–2003 apart from 1994 and 1997,,src-wp-whitesnake; src-wp-david-coverdale
+mem-0178,micky-moody,whitesnake,guitar,1978,1983,true,"Left December 1981, returned for Saints & Sinners, left 1983",,src-wp-whitesnake; src-wp-micky-moody
+mem-0179,bernie-marsden,whitesnake,guitar,1978,1981,true,Fired late 1981 (his own article gives 1978–1982),,src-wp-whitesnake; src-wp-bernie-marsden
+mem-0180,neil-murray,whitesnake,bass,1978,1987,true,"Fired late 1981, reconfirmed January 1984, officially a member until January 1987",,src-wp-whitesnake; src-wp-neil-murray
+mem-0181,jon-lord,whitesnake,keyboards,1978,1984,false,Joined during the Trouble sessions in 1978; final show 16 April 1984,,src-wp-whitesnake; src-wp-jon-lord
+mem-0182,ian-paice,whitesnake,drums,1979,1982,false,"Joined August 1979, left January 1982",,src-wp-whitesnake; src-wp-ian-paice
+mem-0183,mel-galley,whitesnake,guitar,1982,1984,false,Ex-Trapeze; left after an arm injury,,src-wp-whitesnake; src-wp-trapeze; src-wp-mel-galley
+mem-0184,cozy-powell,whitesnake,drums,1982,1985,false,Ex-Rainbow; late 1982 to January 1985,,src-wp-whitesnake; src-wp-cozy-powell
+mem-0185,john-sykes,whitesnake,guitar,1984,1986,false,"Confirmed January 1984; fired after the 1986 recording sessions, before the 1987 album was released (exact year not stated)",,src-wp-whitesnake; src-wp-john-sykes
+mem-0186,adrian-vandenberg,whitesnake,guitar,1987,1990,false,Session player on the 1987 album then member; rejoined for 1994 tour and the 1997 album Restless Heart,,src-wp-whitesnake; src-wp-adrian-vandenberg
+mem-0187,vivian-campbell,whitesnake,guitar,1987,1988,false,1987 touring line-up; left December 1988,,src-wp-whitesnake
+mem-0188,rudy-sarzo,whitesnake,bass,1987,1990,false,Ex-Quiet Riot; rejoined 1994,,src-wp-whitesnake
+mem-0189,tommy-aldridge,whitesnake,drums,1987,1990,false,Returned 2003–2007 and from 2013,,src-wp-whitesnake
+mem-0190,denny-carmassi,whitesnake,drums,1994,1994,false,"Drummer for the 1994 Greatest Hits tour; also on the 1987 ""Here I Go Again"" radio mix and Restless Heart (1997)",,src-wp-whitesnake; src-wp-whitesnake-album
+mem-0191,phil-lynott,thin-lizzy,bass; lead vocals,1969,1983,true,Principal songwriter,,src-wp-thin-lizzy; src-wp-phil-lynott
+mem-0192,brian-downey,thin-lizzy,drums,1969,1983,true,,,src-wp-thin-lizzy; src-wp-brian-downey
+mem-0193,eric-bell,thin-lizzy,guitar,1969,1973,true,Left after a New Year's Eve concert in 1973,,src-wp-thin-lizzy; src-wp-eric-bell
+mem-0194,scott-gorham,thin-lizzy,guitar,1974,2019,false,"1974–1983, then led revived line-ups 1996–2019",,src-wp-thin-lizzy; src-wp-scott-gorham
+mem-0195,brian-robertson,thin-lizzy,guitar,1974,1978,false,Twin lead guitarist with Gorham,,src-wp-thin-lizzy; src-wp-brian-robertson
+mem-0196,gary-moore,thin-lizzy,guitar,1974,1979,false,"Three stints: early 1974 (replacing Bell), 1977 US tour, 1978 to July 1979",,src-wp-thin-lizzy; src-wp-gary-moore
+mem-0197,snowy-white,thin-lizzy,guitar,1980,1982,false,Left August 1982,,src-wp-thin-lizzy; src-wp-snowy-white
+mem-0198,john-sykes,thin-lizzy,guitar; vocals,1982,2009,false,1982–1983; fronted the revived band 1994/1996–2009,,src-wp-thin-lizzy; src-wp-john-sykes
+mem-0199,ritchie-blackmore,rainbow,guitar,1975,2019,true,"Active 1975–1984, 1993–1997, 2015–2019",,src-wp-rainbow; src-wp-ritchie-blackmore
+mem-0200,ronnie-james-dio,rainbow,vocals,1975,1979,true,Previously singer of Elf,,src-wp-rainbow; src-wp-dio
+mem-0201,cozy-powell,rainbow,drums,1975,1980,false,,,src-wp-rainbow; src-wp-cozy-powell
+mem-0202,roger-glover,rainbow,bass; producer,1979,1984,false,,,src-wp-rainbow; src-wp-roger-glover
+mem-0203,don-airey,rainbow,keyboards,1979,1981,false,Deep Purple article gives 1979–1982,uncertain,src-wp-rainbow; src-wp-don-airey; src-wp-deep-purple
+mem-0204,joe-lynn-turner,rainbow,vocals,1980,1984,false,,,src-wp-rainbow; src-wp-joe-lynn-turner
+mem-0205,candice-night,rainbow,backing vocals,1994,1997,false,Also 2015–2019,,src-wp-candice-night
+mem-0206,tommy-bolin,james-gang,guitar,1973,1974,false,"Replaced Domenic Troiano, who had replaced Joe Walsh; lead guitar on Bang (1973) and Miami (1974)",,src-wp-tommy-bolin; src-wp-deep-purple
+mem-0207,steve-morse,kansas,guitar,1986,,false,Left after the In the Spirit of Things tour; rejoined for part of the 1991 tour (end year not stated),,src-wp-steve-morse; src-wp-deep-purple
+mem-0208,bob-siebenberg,supertramp,drums,,,false,Identified as Supertramp's drummer in Scott Gorham's article; years not checked,,src-wp-scott-gorham
+mem-0209,mick-fleetwood,fleetwood-mac,"drums, percussion",1967,2022,true,Co-founder with Peter Green; member 1967–1995 and 1997–2022.,,src-wp-fleetwood-mac; src-wp-fm-members
+mem-0210,john-mcvie,fleetwood-mac,bass,1967,2022,false,"Joined in September 1967, replacing original bassist Bob Brunning a few weeks after the band formed; member 1967–1995 and 1997–2022. The band was named partly after him.",,src-wp-fleetwood-mac; src-wp-fm-members
+mem-0211,jeremy-spencer,fleetwood-mac,"slide guitar, vocals, piano",1967,1971,true,Left abruptly during a US tour in February 1971 to join the Children of God.,,src-wp-fleetwood-mac; src-wp-fm-members; src-wp-jeremy-spencer
+mem-0212,danny-kirwan,fleetwood-mac,"guitar, vocals",1968,1972,false,Joined in August 1968 as third guitarist; fired in August 1972.,,src-wp-fleetwood-mac; src-wp-fm-members
+mem-0213,christine-mcvie,fleetwood-mac,"keyboards, vocals",1970,2022,false,"Session player from 1968; official member 1970–1995, 1997–1998 and 2014–2022 (until her death).",,src-wp-fleetwood-mac; src-wp-fm-members; src-wp-christine-mcvie
+mem-0214,bob-welch,fleetwood-mac,"guitar, vocals",1971,1974,false,Joined after the 1971 US tour; left at the end of 1974 for a solo career.,,src-wp-fleetwood-mac; src-wp-fm-members; src-wp-bob-welch
+mem-0215,bob-weston,fleetwood-mac,"guitar, slide guitar, backing vocals",1972,1973,false,Joined September 1972; fired in October 1973.,,src-wp-fleetwood-mac; src-wp-fm-members; src-wp-bob-weston
+mem-0216,lindsey-buckingham,fleetwood-mac,"guitar, vocals",1974,2018,false,"Joined on New Year's Eve 1974; left in August 1987, rejoined 1997, fired in April 2018.",,src-wp-fleetwood-mac; src-wp-fm-members
+mem-0217,stevie-nicks,fleetwood-mac,vocals,1974,2022,false,Joined on New Year's Eve 1974 with Lindsey Buckingham; member 1974–1990 (left the band altogether in 1991) and 1997–2022.,,src-wp-fleetwood-mac; src-wp-fm-members
+mem-0218,billy-burnette,fleetwood-mac,"guitar, vocals",1987,1995,false,Joined with Rick Vito after Buckingham left in 1987; briefly left in 1993 and returned for the album Time (1995). His own article gives 1987–1996.,,src-wp-fleetwood-mac; src-wp-fm-members; src-wp-billy-burnette
+mem-0219,rick-vito,fleetwood-mac,"guitar, vocals",1987,1991,false,"Joined in 1987; the band article lists him as a member until 1990, and the members list says he left in October 1991.",uncertain,src-wp-fleetwood-mac; src-wp-fm-members
+mem-0220,dave-mason,fleetwood-mac,"guitar, vocals",1993,1995,false,Joined after the 1993 reunion performance; played on Time (1995). Main band article gives 1994–1995.,,src-wp-fleetwood-mac; src-wp-fm-members
+mem-0221,bekka-bramlett,fleetwood-mac,vocals,1993,1995,false,Joined after the 1993 reunion performance; sang on Time (1995). Main band article gives 1994–1995.,,src-wp-fleetwood-mac; src-wp-fm-members
+mem-0222,neil-finn,fleetwood-mac,"rhythm guitar, vocals",2018,2022,false,"Joined in April 2018 with Mike Campbell, replacing Lindsey Buckingham.",,src-wp-fleetwood-mac; src-wp-fm-members; src-wp-neil-finn
+mem-0223,dave-mason,traffic,"guitar, vocals",1967,1968,true,"Founding member; left after the 1968 album Traffic, and rejoined for part of the band's 1971 summer tour (Welcome to the Canteen).",,src-wp-traffic; src-wp-dave-mason
+mem-0224,peter-green,john-mayall-bluesbreakers,"guitar, vocals",1966,1967,false,Filled in for Eric Clapton for four gigs in October 1965; full-time member from July 1966 until he left in June 1967 to form Fleetwood Mac.,,src-wp-peter-green; src-wp-mick-fleetwood
+mem-0225,john-mcvie,john-mayall-bluesbreakers,bass,1964,1967,false,"His own article gives 1964–1967, while the Fleetwood Mac article says he was in the Bluesbreakers from their 1963 formation; left to join Fleetwood Mac in 1967.",,src-wp-john-mcvie; src-wp-fleetwood-mac; src-wp-bluesbreakers
+mem-0226,mick-fleetwood,john-mayall-bluesbreakers,drums,1967,1967,false,"Joined in April 1967, replacing Aynsley Dunbar; dismissed a few weeks later.",,src-wp-mick-fleetwood; src-wp-fleetwood-mac
+mem-0227,eric-clapton,cream,guitar; vocals,1966,1968,true,"reunions 1993, 2005",,src-wp-cream
+mem-0228,jack-bruce,cream,bass; lead vocals,1966,1968,true,"reunions 1993, 2005",,src-wp-cream
+mem-0229,ginger-baker,cream,drums,1966,1968,true,"reunions 1993, 2005",,src-wp-cream
+mem-0230,keith-relf,yardbirds,lead vocals; harmonica,1963,1968,true,,,src-wp-yardbirds
+mem-0231,chris-dreja,yardbirds,rhythm guitar; bass,1963,1968,true,switched to bass when Samwell-Smith left in 1966; in the re-formed band 1992–2012,,src-wp-yardbirds
+mem-0232,jim-mccarty,yardbirds,drums,1963,1968,true,re-formed the band in 1992 and remains a member,,src-wp-yardbirds
+mem-0233,paul-samwell-smith,yardbirds,bass,1963,1966,true,,,src-wp-yardbirds
+mem-0234,eric-clapton,yardbirds,lead guitar,1963,1965,false,replaced original guitarist Anthony Topham in October 1963,,src-wp-yardbirds
+mem-0235,jeff-beck,yardbirds,lead guitar,1965,1966,false,,,src-wp-yardbirds
+mem-0236,jimmy-page,yardbirds,bass; lead guitar,1966,1968,false,"joined on bass, then shared lead guitar with Beck",,src-wp-yardbirds; src-wp-ledzep
+mem-0237,jimmy-page,led-zeppelin,guitar,1968,1980,true,"reunions 1985, 1988, 2007",,src-wp-ledzep
+mem-0238,robert-plant,led-zeppelin,vocals,1968,1980,true,"reunions 1985, 1988, 2007",,src-wp-ledzep
+mem-0239,john-paul-jones,led-zeppelin,bass; keyboards,1968,1980,true,"reunions 1985, 1988, 2007",,src-wp-ledzep
+mem-0240,john-bonham,led-zeppelin,drums,1968,1980,true,died 1980,,src-wp-ledzep
+mem-0241,john-mayall,john-mayall-bluesbreakers,vocals; keyboards; harmonica; guitar,1963,2024,true,"band name used 1963–1970, 1982–2008 and 2020–2024",,src-wp-bluesbreakers
+mem-0242,eric-clapton,john-mayall-bluesbreakers,guitar,1965,1966,false,,,src-wp-bluesbreakers; src-wp-clapton
+mem-0243,jack-bruce,john-mayall-bluesbreakers,bass,1965,1965,false,brief stint in November 1965,,src-wp-cream; src-wp-bruce
+mem-0244,aynsley-dunbar,john-mayall-bluesbreakers,drums,,1967,false,played on A Hard Road; left spring 1967 (start year not stated),,src-wp-aynsley-dunbar; src-wp-bluesbreakers

@@ -11,12 +11,16 @@
  *   covered           songs.original_song_id: cover artist → original artist
  *   relationships     artist rows pass through; a person end is lifted to
  *                     that person's artists. Self-pairs are dropped.
+ *   romantic (shared partner)
+ *                     two people who each dated or married the same person
+ *                     (romantic or married rows) link their artists as
+ *                     romantic, even when that partner is not a musician.
  */
 import type { Certainty } from '../schema.ts';
 import type { Artist, Membership, Person, Song, Tables } from '../types.ts';
 import { LINK_TYPES, type LinkType } from '../linkTypes.ts';
 
-export type EvidenceKind = 'membership' | 'credit' | 'cover' | 'relationship';
+export type EvidenceKind = 'membership' | 'credit' | 'cover' | 'relationship' | 'shared_partner';
 
 export interface Evidence {
   kind: EvidenceKind;
@@ -30,6 +34,8 @@ export interface Evidence {
   song_id?: string;
   credit_id?: string;
   relationship_id?: string;
+  /** For a shared partner: the two romantic/married rows behind the link. */
+  relationship_ids?: string[];
   membership_ids?: string[];
   /** For relationships between people: who the link runs through, e.g. "Steve Perry (formerly of Journey)". */
   via?: string[];
@@ -285,6 +291,60 @@ export function deriveLinks(tables: Tables): Link[] {
             : {}),
           ...(from.inferred || to.inferred ? { year_inferred: true } : {}),
         });
+      }
+    }
+  }
+
+  // Shared partners: two people who each had a romantic or married
+  // relationship with the same person. Lifted to their artists as "romantic".
+  const PARTNER_TYPES = new Set(['romantic', 'married']);
+  const partnersOf = new Map<string, { partner: string; rel: (typeof tables.relationships)[number] }[]>();
+  for (const rel of tables.relationships) {
+    if (!PARTNER_TYPES.has(rel.relationship_type) || rel.from_kind !== 'person' || rel.to_kind !== 'person') continue;
+    for (const [hub, partner] of [
+      [rel.to_id, rel.from_id],
+      [rel.from_id, rel.to_id],
+    ] as const) {
+      partnersOf.set(hub, [...(partnersOf.get(hub) ?? []), { partner, rel }]);
+    }
+  }
+  const tie = (rel: (typeof tables.relationships)[number]) => {
+    const kind = rel.relationship_type === 'married' ? 'married' : 'together';
+    const years = yearRange(rel.start_year, rel.end_year);
+    return years ? `${kind} ${years}` : kind;
+  };
+  for (const [hub, entries] of partnersOf) {
+    for (let i = 0; i < entries.length; i++) {
+      for (let j = i + 1; j < entries.length; j++) {
+        const x = entries[i]!;
+        const y = entries[j]!;
+        if (x.partner === y.partner) continue;
+        const ax = artistsOf(lookup, x.partner, x.rel.start_year);
+        const ay = artistsOf(lookup, y.partner, y.rel.start_year);
+        const years = [x.rel.start_year, y.rel.start_year].filter((v): v is number => v !== null);
+        const summary = `${personName(hub)} was the partner of both ${personName(x.partner)} (${tie(x.rel)}) and ${personName(y.partner)} (${tie(y.rel)}).`;
+        const seen = new Set<string>();
+        for (const a of ax.affiliations) {
+          for (const b of ay.affiliations) {
+            const pair = [a.artist_id, b.artist_id].sort().join('|');
+            if (seen.has(pair)) continue;
+            seen.add(pair);
+            const viaA = a.membership ? via(x.partner, a, x.rel.start_year) : null;
+            const viaB = b.membership ? via(y.partner, b, y.rel.start_year) : null;
+            const vias = [viaA, viaB].filter((v): v is string => v !== null);
+            push('romantic', a.artist_id, b.artist_id, {
+              kind: 'shared_partner',
+              summary,
+              certainty: weakest(x.rel.certainty, y.rel.certainty),
+              source_ids: unique([...x.rel.source_ids, ...y.rel.source_ids]),
+              year: years.length ? Math.min(...years) : null,
+              person_ids: [x.partner, y.partner, hub],
+              relationship_ids: [x.rel.relationship_id, y.rel.relationship_id],
+              ...(vias.length ? { via: vias } : {}),
+              ...(ax.inferred || ay.inferred ? { year_inferred: true } : {}),
+            });
+          }
+        }
       }
     }
   }
