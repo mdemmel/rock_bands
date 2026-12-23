@@ -5,6 +5,7 @@
  */
 import type { ElementDefinition } from 'cytoscape';
 import type { DataIndex } from '../data/index';
+import type { Dataset } from '../data/types';
 import type { LinkType } from '../data/linkTypes';
 import { NODE_SIZE, UNCONNECTED_SIZE } from './style';
 
@@ -79,4 +80,18 @@ export function linkTypeCounts(index: DataIndex): Map<LinkType, number> {
   const counts = new Map<LinkType, number>();
   for (const e of index.dataset.edges) counts.set(e.type, (counts.get(e.type) ?? 0) + 1);
   return counts;
+}
+
+/** A connection type needs at least this many links to appear in the network. */
+export const MIN_LINKS_PER_TYPE = 3;
+
+/**
+ * The dataset as the Network page sees it: connection types with fewer than
+ * MIN_LINKS_PER_TYPE links are left out (they stay on artist profiles).
+ */
+export function withoutRareLinkTypes(dataset: Dataset): Dataset {
+  const counts = new Map<LinkType, number>();
+  for (const e of dataset.edges) counts.set(e.type, (counts.get(e.type) ?? 0) + 1);
+  const edges = dataset.edges.filter((e) => (counts.get(e.type) ?? 0) >= MIN_LINKS_PER_TYPE);
+  return edges.length === dataset.edges.length ? dataset : { ...dataset, edges };
 }

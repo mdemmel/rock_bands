@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router';
 import { DataProvider } from '../src/context/DataContext';
 import { LINK_TYPES, LINK_TYPE_IDS } from '../src/data/linkTypes';
 import { NetworkPanel, firstSentences } from '../src/components/network/NetworkPanel';
-import { edgeWidth, linkTypeCounts, toElements } from '../src/graph/toElements';
+import { edgeWidth, linkTypeCounts, toElements, withoutRareLinkTypes } from '../src/graph/toElements';
 import { LINK_STYLES } from '../src/graph/linkStyles';
 import { explorerIndex } from './helpers/explorerFixture.ts';
 
@@ -59,6 +59,15 @@ describe('toElements', () => {
 
   it('counts edges per type', () => {
     expect(Object.fromEntries(linkTypeCounts(index))).toEqual({ shared_member: 1, covered: 1, songwriting: 1 });
+  });
+
+  it('leaves connection types with fewer than three links out of the network', () => {
+    const [shared] = index.dataset.edges.filter((e) => e.type === 'shared_member');
+    const copies = [1, 2].map((n) => ({ ...shared!, id: `${shared!.id}-${n}` }));
+    const dataset = { ...index.dataset, edges: [...index.dataset.edges, ...copies] };
+    expect(withoutRareLinkTypes(dataset).edges.map((e) => e.type)).toEqual(['shared_member', 'shared_member', 'shared_member']);
+    const common = { ...index.dataset, edges: [...index.dataset.edges.filter((e) => e.type === 'shared_member'), ...copies] };
+    expect(withoutRareLinkTypes(common)).toBe(common);
   });
 
   it('widens edges gently with evidence, up to a limit', () => {

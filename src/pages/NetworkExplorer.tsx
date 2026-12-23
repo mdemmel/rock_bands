@@ -8,7 +8,8 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { useData } from '../context/DataContext';
+import { DataProvider, useData } from '../context/DataContext';
+import { createIndex } from '../data/index';
 import { LINK_TYPE_IDS } from '../data/linkTypes';
 import { NetworkCanvas, type Highlight, type Selection } from '../components/network/NetworkCanvas';
 import { NetworkControls, type PathDraft } from '../components/network/NetworkControls';
@@ -18,11 +19,25 @@ import { NetworkPanel } from '../components/network/NetworkPanel';
 import { ViewBanner } from '../components/network/ViewBanner';
 import { buildAdjacency, connectionCounts, edgesWithin, neighbourhood, shortestPath, sizeForCount } from '../graph/explore';
 import { INITIALLY_HIDDEN } from '../graph/linkStyles';
-import { linkTypeCounts, toElements } from '../graph/toElements';
+import { linkTypeCounts, toElements, withoutRareLinkTypes } from '../graph/toElements';
 import { parseView, serializeView, type ViewState } from '../graph/viewState';
 import './NetworkPage.css';
 
+/** The network leaves out connection types with too few links to be worth a switch. */
 export default function NetworkExplorer() {
+  const all = useData();
+  const data = useMemo(() => {
+    const dataset = withoutRareLinkTypes(all.dataset);
+    return dataset === all.dataset ? all : createIndex(dataset);
+  }, [all]);
+  return (
+    <DataProvider index={data}>
+      <NetworkView />
+    </DataProvider>
+  );
+}
+
+function NetworkView() {
   const data = useData();
   const elements = useMemo(() => toElements(data, import.meta.env.BASE_URL), [data]);
   const typeCounts = useMemo(() => {
