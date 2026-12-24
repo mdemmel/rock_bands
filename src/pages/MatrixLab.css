@@ -53,12 +53,45 @@
   font-style: italic;
 }
 
+/* ---- Tabs ---------------------------------------------------------------- */
+
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--color-rule);
+  margin-bottom: var(--space-4);
+}
+.lab-tabs__tab {
+  margin-bottom: -1px;
+  padding: 0.45rem 1rem 0.5rem 0.6rem;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font: inherit;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  cursor: pointer;
+}
+.lab-tabs__tab:hover {
+  color: var(--color-nav);
+}
+.lab-tabs__tab.is-active {
+  border-color: var(--color-rule);
+  background: var(--color-bg);
+  color: var(--color-nav);
+  font-weight: 600;
+}
+.lab-tabs__tab .lab-section__number {
+  min-width: 1.3rem;
+}
+
 /* ---- Sections ------------------------------------------------------------ */
 
 .lab-section {
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--color-rule);
-  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
 }
 .lab-section h2 {
   margin: 0 0 var(--space-2);
@@ -119,9 +152,14 @@
 }
 .lab-pair {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--space-5);
   align-items: flex-start;
+  /* Plots shrink to share the row and to fit the window height under the controls. */
+  --spy-fit: max(16rem, calc(100vh - 23rem));
+}
+.lab-pair > .lab-figure {
+  flex: 0 1 var(--spy-fit);
+  min-width: 0;
 }
 .lab-compare {
   min-width: 22rem;
@@ -200,10 +238,11 @@
 .spy {
   position: relative;
   max-width: 100%;
-  overflow-x: auto;
 }
 .spy svg {
   display: block;
+  height: auto;
+  aspect-ratio: 1;
 }
 .spy__empty {
   color: var(--color-ink-muted);
@@ -267,7 +306,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-width: 1100px) {
+  .lab-structure {
+    flex-wrap: wrap;
+  }
+}
 @media (max-width: 900px) {
+  .lab-pair {
+    flex-wrap: wrap;
+  }
+  .lab-pair--three > .lab-figure {
+    flex: 1 1 14rem;
+  }
   .lab-page__body {
     grid-template-columns: 1fr;
   }
@@ -298,6 +348,46 @@
 }
 .lab-pair--three {
   gap: var(--space-4);
+  --spy-fit: max(14rem, calc(100vh - 25rem));
+}
+.lab-pair--three > .lab-figure {
+  flex: 1 1 0;
+}
+
+/* Structure: the plot beside the metrics, sized to the window height. */
+.lab-structure {
+  flex-wrap: nowrap;
+  --spy-fit: max(20rem, calc(100vh - 20rem));
+}
+.lab-structure > .lab-figure {
+  flex: 0 1 var(--spy-fit);
+  min-width: 0;
+}
+.lab-structure > .lab-metrics {
+  flex: 1 1 22rem;
+  min-width: 18rem;
+  max-width: 34rem;
+}
+/* Beside the plot, each definition goes on its own line under the name and value. */
+.lab-structure .lab-metrics,
+.lab-structure .lab-metrics tbody {
+  display: block;
+}
+.lab-structure .lab-metrics tr {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  column-gap: var(--space-3);
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.lab-structure .lab-metrics th,
+.lab-structure .lab-metrics td {
+  padding: 0;
+  border-bottom: 0;
+}
+.lab-structure .lab-metrics__definition {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
 }
 .lab-legend {
   display: flex;

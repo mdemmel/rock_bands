@@ -73,7 +73,13 @@ export function SpyPlot({ labels, entries, describe, size = 680, label, names = 
 
   return (
     <div className="spy" onMouseLeave={() => setHover(null)}>
-      <svg width={width} height={width} viewBox={`0 0 ${width} ${width}`} role="img" aria-label={label}>
+      <svg
+        viewBox={`0 0 ${width} ${width}`}
+        // Scales down to fit the column and the --spy-fit height the page sets; never above its natural size.
+        style={{ width: `min(100%, ${width}px, var(--spy-fit, ${width}px))` }}
+        role="img"
+        aria-label={label}
+      >
         {/* Category ticks and names: rows on the left, columns on top. */}
         {labels.map((l, k) => (
           <g key={k}>

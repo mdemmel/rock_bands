@@ -6,7 +6,7 @@
  * The controls live in the page address, like the Network page:
  *   #/lab?types=shared_member,romantic&weights=binary&isolated=0&order=amd
  */
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { LinkTypeChecklist } from '../components/network/LinkTypeChecklist';
 import { SpyPlot, type SpyEntry, type SpyLabel } from '../components/lab/SpyPlot';
@@ -23,7 +23,17 @@ import { permuteSymmetric } from '../lab/symbolic';
 import { structureMetrics, type StructureMetrics } from '../lab/structure';
 import './MatrixLab.css';
 
+type LabTab = 'structure' | 'reordering' | 'factorization';
+const LAB_TABS: { id: LabTab; label: string }[] = [
+  { id: 'structure', label: 'Matrix Structure' },
+  { id: 'reordering', label: 'Matrix Reordering' },
+  { id: 'factorization', label: 'Sparse Factorization' },
+];
+const isLabTab = (value: string | null): value is LabTab => LAB_TABS.some((t) => t.id === value);
+
 interface LabState {
+  /** The section shown. */
+  tab: LabTab;
   types: Set<LinkType>;
   weighting: Weighting;
   includeIsolated: boolean;
@@ -49,7 +59,9 @@ const isLinkType = (value: string): value is LinkType => (LINK_TYPE_IDS as strin
 
 function parseLab(params: URLSearchParams, defaultTypes: ReadonlySet<LinkType>): LabState {
   const types = params.get('types');
+  const tab = params.get('tab');
   return {
+    tab: isLabTab(tab) ? tab : 'structure',
     types: types === null ? new Set(defaultTypes) : new Set(types === 'none' ? [] : types.split(',').filter(isLinkType)),
     weighting: params.get('weights') === 'binary' ? 'binary' : 'count',
     includeIsolated: params.get('isolated') !== '0',
@@ -61,6 +73,7 @@ function parseLab(params: URLSearchParams, defaultTypes: ReadonlySet<LinkType>):
 
 function serializeLab(state: LabState, defaultTypes: ReadonlySet<LinkType>): URLSearchParams {
   const params = new URLSearchParams();
+  if (state.tab !== 'structure') params.set('tab', state.tab);
   const same = state.types.size === defaultTypes.size && [...state.types].every((t) => defaultTypes.has(t));
   if (!same) params.set('types', state.types.size === 0 ? 'none' : LINK_TYPE_IDS.filter((t) => state.types.has(t)).join(','));
   if (state.weighting === 'binary') params.set('weights', 'binary');
@@ -84,6 +97,18 @@ export default function MatrixLab() {
   const [params, setParams] = useSearchParams();
   const state = useMemo(() => parseLab(params, defaultTypes), [params, defaultTypes]);
   const update = (change: Partial<LabState>) => setParams(serializeLab({ ...state, ...change }, defaultTypes), { replace: true });
+  // Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern).
+  const onTabKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    const k = LAB_TABS.findIndex((t) => t.id === state.tab);
+    const n = LAB_TABS.length;
+    const moves: Record<string, number> = { ArrowRight: (k + 1) % n, ArrowLeft: (k + n - 1) % n, Home: 0, End: n - 1 };
+    const next = moves[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const id = LAB_TABS[next]!.id;
+    update({ tab: id });
+    document.getElementById(`lab-tab-${id}`)?.focus();
+  };
 
   const matrix = useMemo(
     () =>
@@ -144,25 +169,51 @@ export default function MatrixLab() {
         </aside>
 
         <main className="lab-page__main">
-          <StructureSection matrix={matrix} metrics={metrics} labels={labels} weighting={state.weighting} />
-          <ReorderingSection
-            matrix={matrix}
-            labels={labels}
-            orderings={orderings}
-            ordering={state.ordering}
-            seed={state.seed}
-            onOrderingChange={(ordering) => update({ ordering })}
-            onSeedChange={(seed) => update({ seed })}
-          />
-          <FactorizationSection
-            matrix={matrix}
-            labels={labels}
-            orderings={orderings}
-            ordering={state.ordering}
-            alpha={state.alpha}
-            onOrderingChange={(ordering) => update({ ordering })}
-            onAlphaChange={(alpha) => update({ alpha })}
-          />
+          <div className="lab-tabs" role="tablist" aria-label="Matrix Lab sections" onKeyDown={onTabKey}>
+            {LAB_TABS.map((t, k) => (
+              <button
+                key={t.id}
+                id={`lab-tab-${t.id}`}
+                type="button"
+                role="tab"
+                className={`lab-tabs__tab${state.tab === t.id ? ' is-active' : ''}`}
+                aria-selected={state.tab === t.id}
+                aria-controls={`lab-panel-${t.id}`}
+                tabIndex={state.tab === t.id ? 0 : -1}
+                onClick={() => update({ tab: t.id })}
+              >
+                <span className="lab-section__number">{k + 1}</span>
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <div className="lab-tabs__panel" role="tabpanel" id={`lab-panel-${state.tab}`} aria-labelledby={`lab-tab-${state.tab}`}>
+            {state.tab === 'structure' && (
+              <StructureSection matrix={matrix} metrics={metrics} labels={labels} weighting={state.weighting} />
+            )}
+            {state.tab === 'reordering' && (
+              <ReorderingSection
+                matrix={matrix}
+                labels={labels}
+                orderings={orderings}
+                ordering={state.ordering}
+                seed={state.seed}
+                onOrderingChange={(ordering) => update({ ordering })}
+                onSeedChange={(seed) => update({ seed })}
+              />
+            )}
+            {state.tab === 'factorization' && (
+              <FactorizationSection
+                matrix={matrix}
+                labels={labels}
+                orderings={orderings}
+                ordering={state.ordering}
+                alpha={state.alpha}
+                onOrderingChange={(ordering) => update({ ordering })}
+                onAlphaChange={(alpha) => update({ alpha })}
+              />
+            )}
+          </div>
         </main>
       </div>
     </div>
@@ -228,8 +279,8 @@ function StructureSection({
 
   return (
     <section className="lab-section" aria-labelledby="lab-structure">
-      <h2 id="lab-structure">
-        <span className="lab-section__number">1</span> Matrix Structure
+      <h2 id="lab-structure" className="visually-hidden">
+        Matrix Structure
       </h2>
       <p className="lab-section__definition">
         <var>a</var>
@@ -239,7 +290,13 @@ function StructureSection({
         <sub>ji</sub>; a directed type i → j sets <var>a</var>
         <sub>ij</sub> only. The amount of evidence behind a link does not enter <var>A</var>. diag(<var>A</var>) = 0.
       </p>
-      <div className="lab-section__grid">
+      <div className="lab-section__grid lab-structure">
+        <figure className="lab-figure">
+          <SpyPlot labels={labels} entries={spy} describe={describe} label={`Sparsity pattern of A: ${n} by ${n}, ${m.nnz} nonzeros`} />
+          <figcaption>
+            Sparsity pattern of <var>A</var>. Ticks show each artist’s category; hover for the entry.
+          </figcaption>
+        </figure>
         <table className="lab-metrics">
           <tbody>
             {rows.map(([name, value, definition], k) => (
@@ -251,12 +308,6 @@ function StructureSection({
             ))}
           </tbody>
         </table>
-        <figure className="lab-figure">
-          <SpyPlot labels={labels} entries={spy} describe={describe} label={`Sparsity pattern of A: ${n} by ${n}, ${m.nnz} nonzeros`} />
-          <figcaption>
-            Sparsity pattern of <var>A</var>. Ticks show each artist’s category; hover for the entry.
-          </figcaption>
-        </figure>
       </div>
     </section>
   );
@@ -317,8 +368,8 @@ function ReorderingSection({ matrix, labels, orderings: all, ordering, seed, onO
 
   return (
     <section className="lab-section" aria-labelledby="lab-reordering">
-      <h2 id="lab-reordering">
-        <span className="lab-section__number">2</span> Matrix Reordering
+      <h2 id="lab-reordering" className="visually-hidden">
+        Matrix Reordering
       </h2>
       <p className="lab-section__definition">
         A permutation p places artist p<sub>k</sub> at position k; its matrix <var>P</var> has <var>P</var>
@@ -596,8 +647,8 @@ function FactorizationSection({ matrix, labels, orderings, ordering, alpha, onOr
 
   return (
     <section className="lab-section" aria-labelledby="lab-factorization">
-      <h2 id="lab-factorization">
-        <span className="lab-section__number">3</span> Sparse Factorization
+      <h2 id="lab-factorization" className="visually-hidden">
+        Sparse Factorization
       </h2>
       <p className="lab-section__definition">
         <var>M</var> = <var>D</var> − <var>Â</var> + α<var>I</var>, with <var>Â</var> = max(<var>A</var>, <var>A</var>
@@ -632,7 +683,7 @@ function FactorizationSection({ matrix, labels, orderings, ordering, alpha, onOr
           />
           <output>{alpha}</output>
         </label>
-        <span className="lab-toolbar__note">shared with section 2; α changes the values of <var>L</var>, not its structure</span>
+        <span className="lab-toolbar__note">ordering shared with the Reordering tab; α changes the values of <var>L</var>, not its structure</span>
       </div>
 
       {'error' in chosen ? (
@@ -792,7 +843,7 @@ function FactorizationSection({ matrix, labels, orderings, ordering, alpha, onOr
             Bandwidth here is that of <var>PMP</var>
             <sup>T</sup> (symmetric, so <var>b</var>
             <sub>l</sub> = <var>b</var>
-            <sub>u</sub>); it can differ from section 2, where directed connections make <var>A</var> unsymmetric. Structural counts do not
+            <sub>u</sub>); it can differ from the Reordering tab, where directed connections make <var>A</var> unsymmetric. Structural counts do not
             depend on α.
           </p>
         </>
