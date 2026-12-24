@@ -10,7 +10,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { DataProvider, useData } from '../context/DataContext';
 import { createIndex } from '../data/index';
-import { LINK_TYPE_IDS } from '../data/linkTypes';
 import { NetworkCanvas, type Highlight, type Selection } from '../components/network/NetworkCanvas';
 import { NetworkControls, type PathDraft } from '../components/network/NetworkControls';
 import { NetworkMatrix } from '../components/network/NetworkMatrix';
@@ -19,7 +18,7 @@ import { NetworkPanel } from '../components/network/NetworkPanel';
 import { ViewBanner } from '../components/network/ViewBanner';
 import { buildAdjacency, connectionCounts, edgesWithin, neighbourhood, shortestPath, sizeForCount } from '../graph/explore';
 import { INITIALLY_HIDDEN } from '../graph/linkStyles';
-import { linkTypeCounts, toElements, withoutRareLinkTypes } from '../graph/toElements';
+import { orderedTypeCounts, toElements, withoutRareLinkTypes } from '../graph/toElements';
 import { parseView, serializeView, type ViewState } from '../graph/viewState';
 import './NetworkPage.css';
 
@@ -40,10 +39,7 @@ export default function NetworkExplorer() {
 function NetworkView() {
   const data = useData();
   const elements = useMemo(() => toElements(data, import.meta.env.BASE_URL), [data]);
-  const typeCounts = useMemo(() => {
-    const counts = linkTypeCounts(data);
-    return new Map(LINK_TYPE_IDS.filter((t) => counts.has(t)).map((t) => [t, counts.get(t)!]));
-  }, [data]);
+  const typeCounts = useMemo(() => orderedTypeCounts(data), [data]);
   const defaultTypes = useMemo(() => new Set([...typeCounts.keys()].filter((t) => !INITIALLY_HIDDEN.includes(t))), [typeCounts]);
   const unconnectedCount = useMemo(() => elements.filter((e) => e.group === 'nodes' && e.data.unconnected).length, [elements]);
   const categoryOrder = useMemo(() => data.categories.map((c) => c.category_id), [data]);

@@ -6,7 +6,7 @@
 import type { ElementDefinition } from 'cytoscape';
 import type { DataIndex } from '../data/index';
 import type { Dataset } from '../data/types';
-import type { LinkType } from '../data/linkTypes';
+import { LINK_TYPE_IDS, type LinkType } from '../data/linkTypes';
 import { NODE_SIZE, UNCONNECTED_SIZE } from './style';
 
 export interface NodeData {
@@ -94,4 +94,10 @@ export function withoutRareLinkTypes(dataset: Dataset): Dataset {
   for (const e of dataset.edges) counts.set(e.type, (counts.get(e.type) ?? 0) + 1);
   const edges = dataset.edges.filter((e) => (counts.get(e.type) ?? 0) >= MIN_LINKS_PER_TYPE);
   return edges.length === dataset.edges.length ? dataset : { ...dataset, edges };
+}
+
+/** linkTypeCounts in the canonical type order, for the Connections checklist. */
+export function orderedTypeCounts(index: DataIndex): Map<LinkType, number> {
+  const counts = linkTypeCounts(index);
+  return new Map(LINK_TYPE_IDS.filter((t) => counts.has(t)).map((t) => [t, counts.get(t)!]));
 }

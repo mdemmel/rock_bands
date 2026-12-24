@@ -4,11 +4,11 @@
  * buttons, and the legends.
  */
 import { useData } from '../../context/DataContext';
-import { LINK_TYPES, type LinkType } from '../../data/linkTypes';
+import type { LinkType } from '../../data/linkTypes';
 import type { Artist } from '../../data/types';
-import { LINK_STYLES } from '../../graph/linkStyles';
 import { MATRIX_ORDERS, type MatrixOrder } from '../../graph/matrix';
 import type { ViewMode } from '../../graph/viewState';
+import { LinkTypeChecklist } from './LinkTypeChecklist';
 
 /** The two ends of a path while they are being chosen. */
 export type PathDraft = [string | null, string | null];
@@ -36,44 +36,20 @@ interface NetworkControlsProps {
 export function NetworkControls(props: NetworkControlsProps) {
   const { typeCounts, visibleTypes, onVisibleTypesChange, unconnectedCount, showUnconnected, onShowUnconnectedChange } = props;
   const data = useData();
-  const types = [...typeCounts.keys()];
-
-  const toggle = (type: LinkType, on: boolean) => {
-    const next = new Set(visibleTypes);
-    if (on) next.add(type);
-    else next.delete(type);
-    onVisibleTypesChange(next);
-  };
 
   return (
     <div className="network-controls">
-      <fieldset className="network-controls__group">
-        <legend>Connections</legend>
-        <div className="network-controls__quick">
-          <button type="button" className="link-button" onClick={() => onVisibleTypesChange(new Set(types))}>
-            All
-          </button>
-          <button type="button" className="link-button" onClick={() => onVisibleTypesChange(new Set())}>
-            None
-          </button>
-        </div>
-        <ul className="network-controls__types">
-          {types.map((type) => (
-            <li key={type}>
-              <label title={LINK_TYPES[type].description}>
-                <input type="checkbox" checked={visibleTypes.has(type)} onChange={(e) => toggle(type, e.target.checked)} />
-                <LineSwatch type={type} />
-                <span className="network-controls__label">{LINK_TYPES[type].label}</span>
-                <span className="network-controls__count">{typeCounts.get(type)}</span>
-              </label>
-            </li>
-          ))}
-        </ul>
-        <p className="network-controls__note">
-          Arrows show direction (e.g. who covered whom). <span className="network-controls__dash" aria-hidden="true" /> Dashed:
-          uncertain.
-        </p>
-      </fieldset>
+      <LinkTypeChecklist
+        typeCounts={typeCounts}
+        visibleTypes={visibleTypes}
+        onVisibleTypesChange={onVisibleTypesChange}
+        note={
+          <>
+            Arrows show direction (e.g. who covered whom). <span className="network-controls__dash" aria-hidden="true" /> Dashed:
+            uncertain.
+          </>
+        }
+      />
 
       <fieldset className="network-controls__group">
         <legend>Find a path</legend>
@@ -135,25 +111,6 @@ export function NetworkControls(props: NetworkControlsProps) {
         </ul>
       </fieldset>
     </div>
-  );
-}
-
-function LineSwatch({ type }: { type: LinkType }) {
-  const style = LINK_STYLES[type];
-  return (
-    <svg className="network-controls__swatch" width="26" height="10" aria-hidden="true">
-      <line
-        x1="1"
-        y1="5"
-        x2={LINK_TYPES[type].directed ? 19 : 25}
-        y2="5"
-        stroke={style.color}
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeDasharray={style.line === 'dotted' ? '0.5 4' : undefined}
-      />
-      {LINK_TYPES[type].directed && <path d="M18 1 L25 5 L18 9 Z" fill={style.color} />}
-    </svg>
   );
 }
 

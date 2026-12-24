@@ -26,6 +26,46 @@ bookmarked or sent. For example:
 Settings left at their defaults don't appear in the address. Which connection
 types start switched off is set by `INITIALLY_HIDDEN` in `src/graph/linkStyles.ts`.
 
+## Matrix Lab
+
+`#/lab` treats the network as a sparse matrix *A* for readers who know
+numerical linear algebra. Row and column *k* is the *k*-th artist in
+`artists.csv` order. *a<sub>ij</sub>* is the number of switched-on connection
+types from artist *i* to artist *j* (or 1, with "pattern" entries). An
+undirected type fills both (*i*, *j*) and (*j*, *i*); a directed type *i* → *j*
+fills (*i*, *j*) only. The amount of evidence behind a link does not enter *A*,
+and the diagonal is zero. The same rare types as on the Network page are left
+out. Numerical rank counts singular values above *n*·ε·σ<sub>1</sub>.
+
+Orderings (Reordering section) are permutations *p* with *p<sub>k</sub>* the
+artist at position *k*, so (*PAP*<sup>T</sup>)<sub>*kl*</sub> = *a*<sub>*p<sub>k</sub>p<sub>l</sub>*</sub>.
+The graph orderings use *Â* = max(*A*, *A*<sup>T</sup>). Two are checked
+against R in `tests/orderings.test.ts`:
+
+- **AMD** (`src/lab/amd.ts`) is a port of SuiteSparse AMD (BSD-3, notice kept
+  in the file), followed by the column-count-weighted elimination-tree
+  postorder CHOLMOD applies. It reproduces the permutation of R's
+  `Matrix::Cholesky(perm = TRUE)` exactly.
+- **RCM** follows SPARSPAK's GENRCM. With `spamCompatible` it reproduces the
+  GENRCM routine in R's spam package exactly. That routine never re-sorts
+  the first neighbour it adds; the lab itself sorts all of them, as SPARSPAK
+  does.
+
+The Sparse Factorization section factors *PMP*<sup>T</sup> = *LL*<sup>T</sup>
+with *M* = *D* − *Â* + α*I* (`src/lab/cholesky.ts`). It is an up-looking
+sparse Cholesky over the symbolic structure from the elimination tree, with
+no reordering of its own. The tests check *L* entry by entry against R's
+`Cholesky(PMPᵀ, perm = FALSE)`. They also confirm that R's
+`Cholesky(M, perm = TRUE)` holds the factor of `M[perm, perm]`, the same
+convention the lab uses. Fill-in is counted in permuted coordinates and
+checked against dense elimination.
+
+The reference results are in `tests/fixtures/`. To regenerate them, run
+`Rscript scripts/lab-reference.R` (needs R with Matrix and jsonlite), then
+`node scripts/lab-reference-rcm.mjs <genrcm>` (instructions for compiling
+spam's GENRCM are at the top of that script). Neither is needed to run the
+tests or build the site.
+
 ## Requirements
 
 - Node.js **22.22 or newer** (`node -v`). With nvm: `nvm install 22 && nvm use 22`.
@@ -62,6 +102,9 @@ src/data/index.ts     lookups the pages use (members, songs, related artists…)
 src/data/search.ts    search and filtering
 src/graph/            turning the data into the network graph, and how it is drawn
                       (linkStyles.ts sets each connection type's line color)
+src/lab/             Matrix Lab numerics: CSC sparse matrices, the artist
+                      adjacency matrix, structural metrics, dense SVD/eigen,
+                      orderings (AMD port, RCM, spectral), symbolic analysis
 src/generated/        dataset.json built from data/ (not committed)
 tests/                unit tests and small fixture datasets
 src/
