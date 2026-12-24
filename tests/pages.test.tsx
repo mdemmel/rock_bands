@@ -170,3 +170,25 @@ describe('timeline page', () => {
     expect(screen.getByText('No events match.')).toBeTruthy();
   });
 });
+
+describe('home page', () => {
+  it('links the three ways in and lists every category from the data', () => {
+    renderAt('/');
+    expect(screen.getByRole('heading', { level: 1, name: 'Who Plays This Again?' })).toBeTruthy();
+    const methods = screen.getByRole('region', { name: 'Choose your method of exploration' });
+    const hrefs = within(methods)
+      .getAllByRole('link')
+      .map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['/artists', '/network', '/lab']);
+
+    const landscape = screen.getByRole('region', { name: 'The Musical Landscape' });
+    const { categories } = explorerIndex().dataset.tables;
+    const links = within(landscape).getAllByRole('link');
+    expect(links).toHaveLength(categories.length);
+    categories.forEach((c, k) => {
+      expect(links[k]!.textContent).toContain(c.name);
+      expect(links[k]!.textContent).toContain(c.category_id);
+      expect(links[k]!.getAttribute('href')).toBe(`/artists?category=${c.category_id}`);
+    });
+  });
+});

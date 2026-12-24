@@ -147,24 +147,3 @@ a:hover {
 .site-footer p {
   margin: 0;
 }
-
-/* Temporary swatch strip on the home page (M0 only) */
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin: var(--space-6) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.swatches li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-}
-.swatches span {
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-}
