@@ -328,3 +328,17 @@
   text-underline-offset: 0.15em;
   cursor: pointer;
 }
+
+/* Playlist page */
+.playlist {
+  margin-top: var(--space-5);
+}
+.playlist__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+}
+.playlist__meta {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}

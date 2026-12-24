@@ -4,6 +4,5 @@ export const NAV_LINKS = [
   { to: '/network', label: 'Network' },
   { to: '/lab', label: 'Matrix Lab' },
   { to: '/timeline', label: 'Timeline' },
-  { to: '/playlists', label: 'Playlists' },
-  { to: '/about', label: 'About' },
+  { to: '/playlists', label: 'Playlist' },
 ] as const;

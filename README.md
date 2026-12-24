@@ -6,8 +6,9 @@ history, and explore the documented connections between them.
 Built with React, TypeScript and Vite. It is a fully static site with no
 backend, hosted on GitHub Pages.
 
-> **Status:** M7. The Artist Explorer, Network Explorer and Timeline work;
-> the playlists page is still a placeholder.
+> **Status:** The Artist Explorer, Network Explorer, Matrix Lab, Timeline and
+> Playlist pages work. The playlist's Spotify link is the `spotify_url` in
+> `data/playlists.csv`.
 
 
 ## Sharing a network view

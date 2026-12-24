@@ -1,6 +1,5 @@
 import { Route, Routes } from 'react-router';
 import { Layout } from './components/Layout';
-import { AboutPage } from './pages/AboutPage';
 import { ArtistProfilePage } from './pages/ArtistProfilePage';
 import { ArtistsPage } from './pages/ArtistsPage';
 import { HomePage } from './pages/HomePage';
@@ -22,7 +21,6 @@ export function AppRoutes() {
         <Route path="lab" element={<MatrixLabPage />} />
         <Route path="timeline" element={<TimelinePage />} />
         <Route path="playlists" element={<PlaylistsPage />} />
-        <Route path="about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
